@@ -2,6 +2,7 @@
 import { useState } from "react";
 
 const SEND_EMAIL_URL = "https://portfolio-server-indol-omega.vercel.app/send-email";
+const TIMEOUT_MS = 15000;
 
 const fieldClass =
   "mt-1 w-full rounded-lg border border-zinc-300 bg-transparent px-4 py-2.5 outline-none transition focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 dark:border-zinc-700";
@@ -18,11 +19,14 @@ export default function ContactForm() {
       message: form.message.value,
     };
     setStatus("sending");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
       const res = await fetch(SEND_EMAIL_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
+        signal: controller.signal,
       });
       const data = await res.json();
       if (!data?.success) throw new Error("Send failed");
@@ -30,6 +34,8 @@ export default function ContactForm() {
       setStatus("sent");
     } catch {
       setStatus("error");
+    } finally {
+      clearTimeout(timer);
     }
   };
 

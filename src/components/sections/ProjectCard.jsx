@@ -10,8 +10,17 @@ export default function ProjectCard({ project }) {
   const dialogRef = useRef(null);
   const features = project.features?.split("_b").map((f) => f.trim()).filter(Boolean) ?? [];
 
-  const open = () => dialogRef.current?.showModal();
+  // Lock page scroll while the dialog is open; onClose also fires for Esc.
+  const open = () => {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal(); // if this throws, scroll is never locked
+    document.body.style.overflow = "hidden";
+  };
   const close = () => dialogRef.current?.close();
+  const unlockScroll = () => {
+    document.body.style.overflow = "";
+  };
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 transition hover:shadow-lg dark:border-zinc-800 dark:hover:shadow-black/40">
@@ -50,6 +59,7 @@ export default function ProjectCard({ project }) {
       <dialog
         ref={dialogRef}
         onClick={(e) => e.target === dialogRef.current && close()}
+        onClose={unlockScroll}
         className="w-[min(40rem,calc(100%-2rem))] rounded-2xl bg-white p-0 text-zinc-900 backdrop:bg-black/60 backdrop:backdrop-blur-sm dark:bg-zinc-900 dark:text-zinc-100"
       >
         <div className="max-h-[80vh] overflow-y-auto p-6 sm:p-8">

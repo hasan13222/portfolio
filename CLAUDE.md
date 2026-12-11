@@ -27,7 +27,7 @@ Next.js 13.4 App Router, React 18, plain JavaScript (no TypeScript), Tailwind CS
 
 The contact form (`src/components/sections/ContactForm.jsx`) POSTs to a different backend: `https://portfolio-server-indol-omega.vercel.app/send-email`.
 
-**Server vs. client components:** everything is a server component except `Providers` (the `next-themes` wrapper), `Navbar`, `ThemeToggle`, `ProjectCard` (the project details are a native `<dialog>`) and `ContactForm`. Keep interactivity in those small leaf components, not in `page.js`.
+**Server vs. client components:** everything is a server component except `Providers` (the `next-themes` wrapper), `Navbar`, `ThemeToggle`, `ProjectCard` (the project details are a native `<dialog>`), `SkillIcon` and `ContactForm`. Keep interactivity in those small leaf components, not in `page.js`.
 
 **Shared config:** nav links, social links and the CV path are in `src/lib/site.js`. Date formatting and the age calculation are in `src/lib/format.js`, which uses `Intl`, not moment.
 
@@ -36,4 +36,6 @@ The contact form (`src/components/sections/ContactForm.jsx`) POSTs to a differen
 - **Accent colour** is the `accent` palette, which is an alias for indigo in `tailwind.config.js`. Change it there to restyle the whole site.
 - **Font:** Inter, loaded through `next/font` as `--font-sans`.
 
-**Images:** `next/image` with remote URLs only works for hosts listed in `images.domains` in `next.config.js`. When the backend serves images from a new host, add it there. An unlisted host causes a runtime error when the image renders, not a build failure. Skill icons are local files at `/techs/${title.toLowerCase()}.png`, so a new skill in the backend needs a matching PNG in `public/techs/`.
+**Images:** `next/image` with remote URLs only works for hosts listed in `images.domains` in `next.config.js`. When the backend serves images from a new host, add it there. An unlisted host causes a runtime error when the image renders, not a build failure. Skill icons are local files at `/techs/${title.toLowerCase()}.png`. A new skill in the backend needs a matching PNG in `public/techs/`; without one, `SkillIcon` falls back to an initials badge.
+
+**Environment:** set `NEXT_PUBLIC_SITE_URL` to the production domain in deployment. It becomes `metadataBase`, which turns relative Open Graph image paths into full URLs.
