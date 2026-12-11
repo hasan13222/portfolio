@@ -5,6 +5,21 @@ import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
 import Contact from "@/components/sections/Contact";
 
+// getData calls are deduplicated by Next's fetch cache, so this adds no extra request.
+export async function generateMetadata() {
+  const summary = await getData("dashboard/summary");
+  const title = summary?.title ? `${summary.title} — ${summary.subtitle ?? "Web Developer"}` : undefined;
+  return {
+    ...(title && { title }),
+    openGraph: {
+      title: title ?? "Jamil — Full Stack Web Developer",
+      description: summary?.description,
+      type: "website",
+      ...(summary?.picture && { images: [summary.picture] }),
+    },
+  };
+}
+
 export default async function Home() {
   const [summary, personal, education, experience, skills, projects] = await Promise.all([
     getData("dashboard/summary"),
