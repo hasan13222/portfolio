@@ -1,0 +1,67 @@
+"use client";
+import { useState } from "react";
+
+const SEND_EMAIL_URL = "https://portfolio-server-indol-omega.vercel.app/send-email";
+
+const fieldClass =
+  "mt-1 w-full rounded-lg border border-zinc-300 bg-transparent px-4 py-2.5 outline-none transition focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 dark:border-zinc-700";
+
+export default function ContactForm() {
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const body = {
+      name: form.name.value,
+      email: form.email.value,
+      message: form.message.value,
+    };
+    setStatus("sending");
+    try {
+      const res = await fetch(SEND_EMAIL_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!data?.success) throw new Error("Send failed");
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  return (
+    <form onSubmit={onSubmit} className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block text-sm font-medium">
+          Name
+          <input required name="name" type="text" autoComplete="name" className={fieldClass} />
+        </label>
+        <label className="block text-sm font-medium">
+          Email
+          <input required name="email" type="email" autoComplete="email" className={fieldClass} />
+        </label>
+      </div>
+      <label className="block text-sm font-medium">
+        Message
+        <textarea required name="message" rows={6} className={fieldClass} />
+      </label>
+      <div className="flex flex-wrap items-center gap-4">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="rounded-full bg-accent-600 px-6 py-3 text-sm font-medium text-white transition hover:bg-accent-700 disabled:opacity-60"
+        >
+          {status === "sending" ? "Sending…" : "Send message"}
+        </button>
+        <p role="status" className="text-sm">
+          {status === "sent" && <span className="text-emerald-600 dark:text-emerald-400">Thanks! Your message was sent.</span>}
+          {status === "error" && <span className="text-red-600 dark:text-red-400">Couldn&apos;t send your message. Please try again.</span>}
+        </p>
+      </div>
+    </form>
+  );
+}
