@@ -2,7 +2,17 @@ import Section, { LoadError } from "@/components/Section";
 import { age, formatDate } from "@/lib/format";
 
 function Timeline({ title, items, heading, sub }) {
-  if (!items?.length) return null;
+  if (!Array.isArray(items)) {
+    return (
+      <div>
+        <h3 className="text-lg font-semibold">{title}</h3>
+        <div className="mt-6">
+          <LoadError what={title.toLowerCase()} />
+        </div>
+      </div>
+    );
+  }
+  if (!items.length) return null;
   return (
     <div>
       <h3 className="text-lg font-semibold">{title}</h3>
