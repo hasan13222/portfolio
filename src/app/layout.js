@@ -1,21 +1,27 @@
-import HeaderTopBar from "@/components/HeaderTopBar";
+import { Inter } from "next/font/google";
+import Providers from "@/components/Providers";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+
 export const metadata = {
-  title: 'Web Developer - Jamil',
-  description: 'React/Next Developer',
-}
+  title: "Jamil — Full Stack Web Developer",
+  description: "Portfolio of Jamil, a React / Next.js and full stack web developer.",
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body>
-        <div className="full_container portfolio">
-          <HeaderTopBar/>
-          <main className="main">
-          {children}
+    <html lang="en" suppressHydrationWarning className={inter.variable}>
+      <body className="bg-white font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+        <Providers>
+          <Navbar />
+          <main id="top" className="mx-auto max-w-5xl px-6">
+            {children}
           </main>
-        </div>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );
