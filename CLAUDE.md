@@ -10,29 +10,30 @@ npm run build   # production build — run this to verify changes (no test suite
 npm run lint    # next lint (extends next/core-web-vitals)
 ```
 
-There are no tests. Verify changes with `npm run build` and `npm run lint`.
+There are no tests. Verify changes with `npm run build` and `npm run lint`. The build fetches from the backend API to prerender the page, so it needs network access. If the backend is down, the build still succeeds and the affected sections show a fallback message.
 
 ## Stack
 
-Next.js 13.4 App Router, React 18, plain JavaScript (no TypeScript). Styling is hand-written CSS, not Tailwind or CSS modules. `@/*` resolves to `src/*` (see `jsconfig.json`).
+Next.js 13.4 App Router, React 18, plain JavaScript (no TypeScript), Tailwind CSS v3 and `next-themes`. `@/*` resolves to `src/*` (see `jsconfig.json`).
 
 ## Architecture
 
-**Content comes from an external API.** Almost all page content is fetched at runtime from a separate backend, `https://portfolio-project-server.vercel.app/api/...`. It is not stored in this repo, so text changes to projects, skills, about details, education and experience are made in that backend, not here. Responses have the shape `{ data: ... }`.
+**The site is one page.** `src/app/page.js` is an async server component. It fetches everything in parallel with `getData()` and renders the section components in `src/components/sections/` (Hero, About, Skills, Projects, Contact). Each section is an anchor (`#about` and so on) that `Navbar` links to. The old routes (`/about`, `/skills`, `/projects`, `/contact`, `/services`) exist only as permanent redirects in `next.config.js`.
 
-Two fetching patterns are used, and they differ on purpose:
-- **Server components with ISR** (`about`, `skills`, `projects`) use `async` page components with `fetch(url, { next: { revalidate } })`. Projects revalidate every 10 minutes; about and skills revalidate every 24 hours.
-- **Client-side fetch** (`src/app/page.js`, the home page) is a `"use client"` page that fetches `/api/dashboard/summary` in `useEffect`. It is a client component because it lazy-loads `ParticleBg` with `next/dynamic` and `ssr: false`.
+**Content comes from an external API.** Projects, skills, about details, education and experience live in a separate backend at `https://portfolio-project-server.vercel.app/api/...`, so change content there, not in this repo. Always fetch through `getData(path, revalidate)` in `src/lib/api.js`:
+- It returns the response's `data` field.
+- On any failure it returns `null` instead of throwing, so every section must handle `null`. Use `LoadError` from `src/components/Section.jsx`.
+- The page refreshes every 600 seconds (ISR).
 
-The contact form (`src/app/contact/page.js`) POSTs to a different backend: `https://portfolio-server-indol-omega.vercel.app/send-email`.
+The contact form (`src/components/sections/ContactForm.jsx`) POSTs to a different backend: `https://portfolio-server-indol-omega.vercel.app/send-email`.
 
-**Layout:** `src/app/layout.js` wraps every page in `HeaderTopBar`, a client component that holds the `showMenu` state for the mobile menu and passes it to `TopBar` (the toggle) and `Header` (the sidebar nav). To add a route to the nav, edit `src/components/Header.jsx`.
+**Server vs. client components:** everything is a server component except `Providers` (the `next-themes` wrapper), `Navbar`, `ThemeToggle`, `ProjectCard` (the project details are a native `<dialog>`) and `ContactForm`. Keep interactivity in those small leaf components, not in `page.js`.
 
-**Styling:** Each route imports its own CSS file. Several pages reuse `src/app/about/page.css` for shared layout classes (`.about`, `.page_title`), so check the effect on other pages before you change it.
+**Shared config:** nav links, social links and the CV path are in `src/lib/site.js`. Date formatting and the age calculation are in `src/lib/format.js`, which uses `Intl`, not moment.
 
-**Images:** `next/image` with remote URLs only works for domains listed in `next.config.js` (`images.domains`). When the backend serves images from a new host, add that host there, or the build or render will fail.
+**Styling:** use Tailwind utility classes only. There are no per-component CSS files, and `globals.css` holds just the Tailwind directives.
+- **Dark mode** uses the `class` strategy, so every colour needs a `dark:` variant.
+- **Accent colour** is the `accent` palette, which is an alias for indigo in `tailwind.config.js`. Change it there to restyle the whole site.
+- **Font:** Inter, loaded through `next/font` as `--font-sans`.
 
-## Legacy / unused code
-
-- `src/constants/skill.js` and `src/constants/services.js` are static data from before the API was introduced. `services` is still used by the `/services` route, which is hidden from the nav (commented out in `Header.jsx`).
-- `src/assets/index.js` maps static images in `public/images/`. The home page imports it, but none of the images are used, because the profile picture now comes from the API.
+**Images:** `next/image` with remote URLs only works for hosts listed in `images.domains` in `next.config.js`. When the backend serves images from a new host, add it there. An unlisted host causes a runtime error when the image renders, not a build failure. Skill icons are local files at `/techs/${title.toLowerCase()}.png`, so a new skill in the backend needs a matching PNG in `public/techs/`.
