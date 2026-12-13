@@ -1,6 +1,6 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import ProjectCard, { parseFeatures, parseStack } from "@/components/sections/ProjectCard";
+import ProjectCard, { panPosition, parseFeatures, parseStack } from "@/components/sections/ProjectCard";
 import { projects } from "@tests/fixtures";
 
 const [full, minimal] = projects;
@@ -172,5 +172,91 @@ describe("parseStack", () => {
     expect(container.querySelector("article")).toHaveClass("max-sm:hidden");
     rerender(<ProjectCard project={full} />);
     expect(container.querySelector("article")).not.toHaveClass("max-sm:hidden");
+  });
+});
+
+describe("screenshot pan", () => {
+  const originalMatchMedia = window.matchMedia;
+  const allowPointer = (matches) => {
+    window.matchMedia = jest.fn(() => ({ matches }));
+  };
+  const well = () => screen.getByAltText(`Screenshot of ${full.name}`).parentElement;
+  const move = (el, init) => {
+    // jsdom has no PointerEvent, so add pointerType to a plain one.
+    const e = new MouseEvent("pointermove", { bubbles: true, ...init });
+    Object.defineProperty(e, "pointerType", { value: init.pointerType });
+    act(() => {
+      el.dispatchEvent(e);
+      jest.advanceTimersByTime(20); // one animation frame
+    });
+  };
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+    window.matchMedia = originalMatchMedia;
+  });
+
+  it("pans the screenshot toward a mouse pointer and eases back when it leaves", () => {
+    allowPointer(true);
+    render(<ProjectCard project={full} />);
+    const el = well();
+    el.getBoundingClientRect = () => ({ left: 100, top: 50, width: 400, height: 250 });
+
+    move(el, { clientX: 400, clientY: 300, pointerType: "mouse" });
+    expect(el.style.getPropertyValue("--px")).toBe("75%");
+    expect(el.style.getPropertyValue("--py")).toBe("100%");
+
+    fireEvent.pointerLeave(el);
+    expect(el.style.getPropertyValue("--px")).toBe("");
+    expect(el.style.getPropertyValue("--py")).toBe("");
+  });
+
+  it("follows a pen as well as a mouse", () => {
+    allowPointer(true);
+    render(<ProjectCard project={full} />);
+    const el = well();
+    el.getBoundingClientRect = () => ({ left: 0, top: 0, width: 200, height: 100 });
+    move(el, { clientX: 50, clientY: 50, pointerType: "pen" });
+    expect(el.style.getPropertyValue("--px")).toBe("25%");
+  });
+
+  it("doesn't pan for touch, or when reduced motion or a coarse pointer turns it off", () => {
+    allowPointer(true);
+    const { unmount } = render(<ProjectCard project={full} />);
+    move(well(), { clientX: 10, clientY: 10, pointerType: "touch" });
+    expect(well().style.getPropertyValue("--px")).toBe("");
+    unmount();
+
+    allowPointer(false);
+    render(<ProjectCard project={full} />);
+    move(well(), { clientX: 10, clientY: 10, pointerType: "mouse" });
+    expect(well().style.getPropertyValue("--px")).toBe("");
+  });
+
+  it("uses the pan position for the screenshot, starting at the left-top crop", () => {
+    render(<ProjectCard project={full} />);
+    expect(screen.getByAltText(`Screenshot of ${full.name}`).className).toContain(
+      "[object-position:var(--px,0%)_var(--py,0%)]"
+    );
+  });
+});
+
+describe("panPosition", () => {
+  const rect = { left: 100, top: 50, width: 200, height: 100 };
+
+  it("gives the pointer's place in the box as percentages", () => {
+    expect(panPosition(150, 75, rect)).toEqual({ x: 25, y: 25 });
+  });
+
+  it("clamps a pointer outside the box and rounds to 0.1%", () => {
+    expect(panPosition(0, 500, rect)).toEqual({ x: 0, y: 100 });
+    expect(panPosition(100 + 200 / 3, 50, rect)).toEqual({ x: 33.3, y: 0 });
+  });
+
+  it("returns the left-top crop for an empty box", () => {
+    expect(panPosition(10, 10, { left: 0, top: 0, width: 0, height: 0 })).toEqual({ x: 0, y: 0 });
   });
 });
