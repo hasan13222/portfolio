@@ -6,11 +6,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 npm run dev     # dev server on http://localhost:3000
-npm run build   # production build — run this to verify changes (no test suite exists)
+npm run build   # production build
 npm run lint    # next lint (extends next/core-web-vitals)
+npm test          # Jest unit + component tests (fast, offline)
+npm run test:e2e  # Playwright E2E (starts dev server, hits the live backend)
 ```
 
-There are no tests. Verify changes with `npm run build` and `npm run lint`. The build fetches from the backend API to prerender the page, so it needs network access. If the backend is down, the build still succeeds and the affected sections show a fallback message.
+**Testing rules:**
+- Before finishing a task that changes code, run `npm test` and `npm run lint`, and fix any failures.
+- Before a commit or PR, also run `npm run build` and `npm run test:e2e`. CI (`.github/workflows/ci.yml`) runs lint, unit tests, build and E2E on every PR and push to `main`.
+- When you add or change code in `src/`, add or update its tests in the same change, in the top-level `__tests__/` folder, which mirrors `src/` (a test for `src/components/sections/Hero.jsx` goes in `__tests__/components/sections/Hero.test.jsx`). Only `*.test.{js,jsx}` files run as tests. Import app code with `@/…` and test helpers with `@tests/…`. A feature or bug fix isn't done without tests. For a bug fix, first add a test that reproduces the bug.
+- Jest enforces a coverage threshold (`coverageThreshold` in `jest.config.js`) and CI runs with `--coverage`, so untested code fails the build. Check locally with `npm run test:coverage`. Don't lower the threshold to make CI pass; write the missing tests.
+- Tests mock `getData` and `fetch`. Never call the real backend or the send-email endpoint from Jest. E2E tests intercept the send-email POST with `page.route()`.
+- jsdom has no `<dialog>` or `matchMedia` support, so `jest.setup.js` stubs `showModal`/`close` and `matchMedia`. Jest runs with `TZ=UTC`. Shared test data lives in `__tests__/fixtures.js`.
+- `jest.config.js` turns off next/jest's React Server Components transform. Without that, server components that export `generateMetadata`, such as `page.js`, fail to compile under jsdom.
+
+The build fetches from the backend API to prerender the page, so it needs network access. If the backend is down, the build still succeeds and the affected sections show a fallback message.
 
 ## Stack
 

@@ -1,0 +1,28 @@
+import "@testing-library/jest-dom";
+
+// jsdom does not implement <dialog>. These stubs mirror the browser closely enough
+// for ProjectCard: showModal opens it, close closes it and fires the `close` event.
+if (typeof HTMLDialogElement !== "undefined") {
+  HTMLDialogElement.prototype.showModal = function showModal() {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function close() {
+    if (!this.open) return;
+    this.open = false;
+    this.dispatchEvent(new Event("close"));
+  };
+}
+
+// next-themes reads matchMedia when Providers mounts; jsdom does not implement it.
+if (typeof window !== "undefined" && !window.matchMedia) {
+  window.matchMedia = (query) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  });
+}
