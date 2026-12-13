@@ -1,15 +1,14 @@
-export default function Section({ id, eyebrow, title, children }) {
+export default function Section({ id, title, children }) {
   return (
     <section id={id} className="scroll-mt-20 py-20">
-      {eyebrow && (
-        <p className="text-sm font-medium uppercase tracking-widest text-accent-600 dark:text-accent-400">{eyebrow}</p>
-      )}
-      {title && <h2 className="mt-2 text-3xl font-semibold tracking-tight">{title}</h2>}
-      <div className="mt-10">{children}</div>
+      {title && <h2 className="text-3xl font-semibold tracking-tight">{title}</h2>}
+      <div className={title ? "mt-10" : undefined}>{children}</div>
     </section>
   );
 }
 
 export function LoadError({ what }) {
-  return <p className="text-zinc-500">Couldn&apos;t load {what} right now. Please try again later.</p>;
+  return (
+    <p className="text-zinc-500 dark:text-zinc-400">Couldn&apos;t load {what} right now. Please try again later.</p>
+  );
 }

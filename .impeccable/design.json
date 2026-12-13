@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T11:20:14.031369+00:00",
+  "title": "Design System: Jamil — Full Stack Web Developer",
+  "extensions": {
+    "colorMeta": {
+      "signal-indigo": {
+        "role": "primary",
+        "displayName": "Signal Indigo",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#6366f1",
+          "#a5b4fc",
+          "#e0e7ff"
+        ]
+      },
+      "signal-indigo-deep": {
+        "role": "primary",
+        "displayName": "Signal Indigo Deep",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#6366f1",
+          "#a5b4fc",
+          "#e0e7ff"
+        ]
+      },
+      "signal-indigo-bright": {
+        "role": "primary",
+        "displayName": "Signal Indigo Bright",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#6366f1",
+          "#a5b4fc",
+          "#e0e7ff"
+        ]
+      },
+      "signal-indigo-glow": {
+        "role": "primary",
+        "displayName": "Signal Indigo Glow",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#6366f1",
+          "#a5b4fc",
+          "#e0e7ff"
+        ]
+      },
+      "signal-indigo-wash": {
+        "role": "primary",
+        "displayName": "Signal Indigo Wash",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#6366f1",
+          "#a5b4fc",
+          "#e0e7ff"
+        ]
+      },
+      "signal-indigo-night": {
+        "role": "primary",
+        "displayName": "Signal Indigo Night",
+        "tonalRamp": [
+          "#1e1b4b",
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#6366f1",
+          "#a5b4fc",
+          "#e0e7ff"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
+        ]
+      },
+      "bench-black": {
+        "role": "neutral",
+        "displayName": "Bench Black",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
+        ]
+      },
+      "bench-panel": {
+        "role": "neutral",
+        "displayName": "Bench Panel",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
+        ]
+      },
+      "ink-inverse": {
+        "role": "neutral",
+        "displayName": "Ink Inverse",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
+        ]
+      },
+      "graphite-light": {
+        "role": "neutral",
+        "displayName": "Graphite Light",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
+        ]
+      },
+      "pencil": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rule Dark",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
+        ]
+      },
+      "rule-dark-strong": {
+        "role": "neutral",
+        "displayName": "Rule Dark Strong",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
+        ]
+      },
+      "surface-tint": {
+        "role": "neutral",
+        "displayName": "Surface Tint",
+        "tonalRamp": [
+          "#18181b",
+          "#27272a",
+          "#3f3f46",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#e4e4e7",
+          "#f4f4f5"
+        ]
+      },
+      "success": {
+        "role": "feedback",
+        "displayName": "Success",
+        "tonalRamp": [
+          "#022c22",
+          "#064e3b",
+          "#065f46",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#6ee7b7",
+          "#d1fae5"
+        ]
+      },
+      "error": {
+        "role": "feedback",
+        "displayName": "Error",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#ef4444",
+          "#fca5a5",
+          "#fee2e2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero name only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names, timeline headings, wordmark."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and long copy."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Card descriptions and dialog copy."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Timeline date ranges."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, form labels, nav links."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.03)",
+        "purpose": "Faint resting shadow on project cards, always with the border."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Project card hover lift (black/40 in dark mode)."
+      },
+      {
+        "name": "dialog-backdrop",
+        "value": "rgb(0 0 0 / 0.6) + blur(4px)",
+        "purpose": "Backdrop behind the project dialog."
+      },
+      {
+        "name": "focus-ring-input",
+        "value": "0 0 0 2px rgb(99 102 241 / 0.2)",
+        "purpose": "Focused input ring."
+      },
+      {
+        "name": "dialog",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Open project dialog."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default for colour, border and lift transitions."
+      },
+      {
+        "name": "screenshot-zoom",
+        "value": "500ms ease-out scale(1.03)",
+        "purpose": "Project screenshot zoom on card hover. Off under prefers-reduced-motion."
+      },
+      {
+        "name": "scroll",
+        "value": "scroll-behavior: smooth",
+        "purpose": "Anchor navigation."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call to action: Contact me, Send message.",
+      "html": "<button class=\"ds-btn-primary\">Contact me</button>",
+      "css": ".ds-btn-primary{font-family: Inter, system-ui, sans-serif;background:#4f46e5;color:#fff;border:none;border-radius:9999px;padding:12px 24px;font-size:.875rem;font-weight:500;cursor:pointer;transition:background .15s cubic-bezier(.4,0,.2,1)}.ds-btn-primary:hover{background:#4338ca}.ds-btn-primary:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-btn-primary:active{background:#3730a3}.ds-btn-primary:disabled{opacity:.6}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action: Download CV.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Download CV</a>",
+      "css": ".ds-btn-outline{font-family: Inter, system-ui, sans-serif;display:inline-block;background:transparent;color:#18181b;border:1px solid #d4d4d8;border-radius:9999px;padding:12px 24px;font-size:.875rem;font-weight:500;text-decoration:none;transition:border-color .15s}.ds-btn-outline:hover{border-color:#18181b}.ds-btn-outline:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-btn-outline:active{background:#f4f4f5}"
+    },
+    {
+      "name": "Solid Ink Button",
+      "kind": "button",
+      "refersTo": "button-solid-ink",
+      "description": "Live site: the main action on every project; inverts in dark mode.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\">Live site</a>",
+      "css": ".ds-btn-ink{display:inline-flex;text-decoration:none;font-family: Inter, system-ui, sans-serif;background:#18181b;color:#fff;border:none;border-radius:9999px;padding:8px 16px;font-size:.875rem;font-weight:500;cursor:pointer;transition:background .15s}.ds-btn-ink:hover{background:#3f3f46}.ds-btn-ink:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-btn-ink:active{background:#27272a}"
+    },
+    {
+      "name": "Link Pill",
+      "kind": "chip",
+      "refersTo": "link-pill",
+      "description": "Source code link with icon.",
+      "html": "<a class=\"ds-pill\" href=\"#\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><path d=\"M15 3h6v6\"/><path d=\"M10 14L21 3\"/></svg>Source code</a>",
+      "css": ".ds-pill{font-family: Inter, system-ui, sans-serif;display:inline-flex;align-items:center;gap:8px;color:#18181b;border:1px solid #d4d4d8;border-radius:9999px;padding:8px 16px;font-size:.875rem;font-weight:500;text-decoration:none;transition:color .15s,border-color .15s}.ds-pill:hover{border-color:#6366f1;color:#4f46e5}.ds-pill:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-pill:active{background:#e0e7ff}"
+    },
+    {
+      "name": "Skill Tile",
+      "kind": "card",
+      "refersTo": "skill-tile",
+      "description": "Icon plus display name in a bordered, content-sized tile. Not interactive.",
+      "html": "<div class=\"ds-skill\"><span class=\"ds-skill-badge\">NJ</span><span>Next.js</span></div>",
+      "css": ".ds-skill{font-family: Inter, system-ui, sans-serif;display:inline-flex;align-items:center;gap:16px;border:1px solid #e4e4e7;border-radius:12px;padding:10px 16px 10px 12px;color:#18181b;font-weight:500;}.ds-skill-badge{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:8px;background:#e0e7ff;color:#4338ca;font-size:.75rem;font-weight:600}"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Signature component: screenshot, title, clamped description, actions.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-shot\"></div><div class=\"ds-card-body\"><h3 class=\"ds-card-title\">Bike Rental Service</h3><p class=\"ds-card-desc\">Authentication, bike management, booking, coupons and payment integration.</p><div class=\"ds-card-actions\"><button class=\"ds-card-btn\">Details</button></div></div></article>",
+      "css": ".ds-card{font-family: Inter, system-ui, sans-serif;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e4e4e7;border-radius:16px;background:#fff;color:#18181b;max-width:360px;box-shadow:0 1px 2px 0 rgb(0 0 0/.03);transition:box-shadow .15s}.ds-card:hover{box-shadow:0 10px 15px -3px rgb(0 0 0/.1),0 4px 6px -4px rgb(0 0 0/.1)}.ds-card:focus-within{outline:2px solid #6366f1;outline-offset:2px}.ds-card-shot{aspect-ratio:16/9;background:#f4f4f5}.ds-card-body{padding:24px}.ds-card-title{margin:0;font-size:1.125rem;font-weight:600}.ds-card-desc{margin:8px 0 0;font-size:.875rem;line-height:1.625;color:#52525b}.ds-card-actions{margin-top:20px}.ds-card-btn{font-family: Inter, system-ui, sans-serif;background:#18181b;color:#fff;border:none;border-radius:9999px;padding:8px 16px;font-size:.875rem;font-weight:500;cursor:pointer}.ds-card-btn:hover{background:#3f3f46}.ds-card-btn:active{background:#27272a}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Contact form field with label above.",
+      "html": "<label class=\"ds-label\">Email<input class=\"ds-input\" type=\"email\"></label>",
+      "css": ".ds-label{font-family: Inter, system-ui, sans-serif;display:block;font-size:.875rem;font-weight:500;color:#18181b}.ds-input{font-family: Inter, system-ui, sans-serif;display:block;box-sizing:border-box;margin-top:4px;width:100%;border:1px solid #d4d4d8;border-radius:8px;background:transparent;padding:10px 16px;font-size:1rem;outline:none;transition:border-color .15s,box-shadow .15s}.ds-input:hover{border-color:#a1a1aa}.ds-input:focus-visible,.ds-input:focus{border-color:#6366f1;box-shadow:0 0 0 2px rgb(99 102 241/.2)}.ds-input:active{border-color:#6366f1}"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky glass header with wordmark and anchor links.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\">Jamil<span>.</span></a><div><a class=\"ds-nav-link\" aria-current=\"location\" href=\"#\">Projects</a><a class=\"ds-nav-link\" href=\"#\">About</a><a class=\"ds-nav-cta\" href=\"#\">Contact</a></div></nav>",
+      "css": ".ds-nav{font-family: Inter, system-ui, sans-serif;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 24px;background:rgb(255 255 255/.8);backdrop-filter:blur(8px);border-bottom:1px solid rgb(228 228 231/.7)}.ds-nav-mark{font-size:1.125rem;font-weight:600;letter-spacing:-.025em;color:#18181b;text-decoration:none}.ds-nav-mark span{color:#6366f1}.ds-nav-link{border-radius:6px;padding:8px 12px;font-size:.875rem;color:#52525b;text-decoration:none;transition:color .15s}.ds-nav-link:hover{color:#18181b}.ds-nav-link:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-nav-link:active{color:#4f46e5}.ds-nav-link[aria-current]{color:#18181b;font-weight:500}.ds-nav-cta{margin-left:4px;border-radius:9999px;background:#4f46e5;color:#fff;padding:8px 16px;font-size:.875rem;font-weight:500;text-decoration:none}.ds-nav-cta:hover{background:#4338ca}.ds-nav-cta:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-nav-cta:active{background:#3730a3}"
+    },
+    {
+      "name": "Section Header",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Bare headline; opens every section. No label above it.",
+      "html": "<header class=\"ds-sec\"><h2 class=\"ds-sec-title\">Selected projects</h2></header>",
+      "css": ".ds-sec{font-family: Inter, system-ui, sans-serif;}.ds-sec-title{margin:0;font-size:1.875rem;font-weight:600;letter-spacing:-.025em;color:#18181b;text-wrap:balance}"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Opens a project's dialog: 'All N features'.",
+      "html": "<button class=\"ds-btn-text\">All 9 features</button>",
+      "css": ".ds-btn-text{font-family: Inter, system-ui, sans-serif;background:none;border:none;border-radius:9999px;padding:8px 16px;font-size:.875rem;font-weight:500;color:#52525b;text-decoration:underline;text-decoration-color:#d4d4d8;text-underline-offset:4px;cursor:pointer;transition:color .15s}.ds-btn-text:hover{color:#18181b;text-decoration-color:#18181b}.ds-btn-text:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-btn-text:active{color:#09090b}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Workbench",
+    "overview": "The site is a tidy workbench where finished, working apps are laid out for inspection. Surfaces stay calm and honest: plain paper white in light mode and bench black in dark mode, divided by thin rules instead of decoration. Whatever sits on the bench (a project screenshot, a timeline entry, a skill) is the subject, and the chrome around it recedes. The workbench idea follows from the product's claim that Jamil ships complete apps. Visitors are meant to pick up each piece, open its details, and follow it to the live site or the source code.\n\nOne accent colour does all the signalling. Signal Indigo marks where to go next: the primary buttons, the Contact pill in the nav, the email link, feature bullets and the timeline dots. Everything else is a ramp of neutral greys, so the accent never competes with itself. Type is one family, Inter, at a small set of sizes with tight tracking on headings, which reads as competent and unfussy.\n\nDepth today is mostly flat, with structure carried by one-pixel borders and a shadow that appears only when you hover over a project card. The confirmed direction is **softly layered**. Future work may give cards and dialogs gentle resting shadows, as long as borders still define the structure.",
+    "keyCharacteristics": [
+      "One sans family (Inter) throughout, with tight tracking on headings.",
+      "A single accent (Signal Indigo) on neutral zinc greys.",
+      "Thin rules (1px) define every container. There are no filled panels on the page background.",
+      "Pills for actions, and rounded rectangles for content containers.",
+      "Full light and dark parity: every colour has a dark-mode counterpart.",
+      "Narrow centred column (1024px) with generous vertical rhythm (80px between sections).",
+      "The work comes first: projects follow the hero, and the first one is featured."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Indigo is the only chromatic colour outside form feedback, including status such as availability. If a screen needs a second hue to make sense, the hierarchy is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Twin Rule",
+        "body": "Every colour ships with a `dark:` counterpart. A colour with no dark-mode value is a bug.",
+        "section": "colors"
+      },
+      {
+        "name": "The Swap-in-One-Place Rule",
+        "body": "The accent is the `accent` palette in `tailwind.config.js` (an alias for Tailwind's indigo). Always reference `accent-*`, never `indigo-*`, so the whole site can be recoloured in one line.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bare Headline Rule",
+        "body": "A section opens with its headline alone (the `Section` component). Never put a small label, kicker or eyebrow above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Clean Wrap Rule",
+        "body": "Headings use balanced wrapping and running text uses pretty wrapping (set globally in `globals.css`), so no heading ends on a stub and no paragraph ends on one word.",
+        "section": "typography"
+      },
+      {
+        "name": "The Soft Layer Rule",
+        "body": "The confirmed direction is softly layered. Future work may give cards and dialogs gentle resting shadows (low, diffuse, neutral black at 10% opacity or less), but always alongside the border, never instead of it. A heavy or coloured shadow breaks the workbench calm.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** let the work lead: screenshots, project names and live links are the loudest things on the page.",
+      "**Do** use Signal Indigo (`accent-600`, and `accent-400` in dark mode) for exactly one job: showing where to act or look next.",
+      "**Do** keep the projects directly after the hero, with the first one featured full width.",
+      "**Do** rely on the global Signal Indigo Bright focus ring (`:focus-visible` in `globals.css`); don't override it per component.",
+      "**Do** give every colour a `dark:` counterpart.",
+      "**Do** outline containers with 1px Rule borders, and pair any future resting shadow with that border.",
+      "**Do** use pills (fully rounded) for actions and 12px or 16px rounded rectangles for content containers.",
+      "**Do** open every section with a bare headline from `Section`.",
+      "**Do** keep transitions short (150ms, Tailwind's default easing). Reserve the slow 500ms move for the screenshot zoom, and switch it off under reduced motion.",
+      "**Do** design every section so it still reads well when its API data is missing."
+    ],
+    "donts": [
+      "**Don't** add a second accent hue or use raw `indigo-*` classes. Go through `accent-*`.",
+      "**Don't** fill panels with colour on the page background. Structure comes from rules and white space.",
+      "**Don't** use heavy, coloured or stacked shadows.",
+      "**Don't** introduce a second typeface or decorative display type.",
+      "**Don't** use square-cornered buttons or mix pill and rectangular actions in one group.",
+      "**Don't** put a label, kicker or eyebrow above a heading.",
+      "**Don't** give non-interactive elements hover effects.",
+      "**Don't** publish a phone number, street or village address, age or nationality (see PRODUCT.md).",
+      "**Don't** write component CSS files. Use Tailwind utilities only."
+    ]
+  }
+}

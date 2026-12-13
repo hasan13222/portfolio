@@ -30,7 +30,7 @@ function resolveSiteUrl() {
 export const metadata = {
   metadataBase: resolveSiteUrl(),
   title: "Jamil — Full Stack Web Developer",
-  description: "Portfolio of Jamil, a React / Next.js and full stack web developer.",
+  description: "Portfolio of Md. Jamil Hasan, a full stack developer who builds and ships complete web apps.",
 };
 
 export default function RootLayout({ children }) {

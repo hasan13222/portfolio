@@ -1,8 +1,9 @@
-import { cvPath, navLinks, socialLinks } from "@/lib/site";
+import { cvLabel, cvPath, navLinks, socialLinks } from "@/lib/site";
 
 describe("site config", () => {
-  it("links every nav item to an in-page anchor", () => {
+  it("links every nav item to an in-page anchor, with Projects first", () => {
     expect(navLinks.length).toBeGreaterThan(0);
+    expect(navLinks[0].href).toBe("#projects");
     for (const link of navLinks) {
       expect(link.href).toMatch(/^#[a-z]+$/);
       expect(link.label).toBeTruthy();
@@ -15,10 +16,16 @@ describe("site config", () => {
       expect(link.href).toMatch(/^https:\/\//);
       expect(typeof link.Icon).toBe("function");
       expect(link.label).toBeTruthy();
+      expect(typeof link.inHero).toBe("boolean");
     }
   });
 
-  it("serves the CV from the site root", () => {
+  it("keeps Facebook out of the hero", () => {
+    expect(socialLinks.filter((l) => l.inHero).map((l) => l.label)).toEqual(["GitHub", "LinkedIn"]);
+  });
+
+  it("serves the CV from the site root and says it is a PDF", () => {
     expect(cvPath).toMatch(/^\/.+\.pdf$/);
+    expect(cvLabel).toMatch(/PDF/);
   });
 });

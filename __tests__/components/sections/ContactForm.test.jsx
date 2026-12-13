@@ -84,7 +84,7 @@ describe("ContactForm", () => {
     expect(screen.getByLabelText("Name")).toHaveValue("Ada");
   });
 
-  it("shows an error when the request fails", async () => {
+  it("shows an error without a mailto link when the request fails and no email is known", async () => {
     fetch.mockRejectedValue(new TypeError("Failed to fetch"));
     const user = userEvent.setup();
     render(<ContactForm />);
@@ -93,6 +93,7 @@ describe("ContactForm", () => {
     await submit(user);
 
     expect(await screen.findByText(ERROR)).toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
   it("aborts the request and shows an error after 15 seconds", async () => {
@@ -122,4 +123,22 @@ describe("ContactForm", () => {
     expect(await screen.findByText(ERROR)).toBeInTheDocument();
     expect(fetch.mock.calls[0][1].signal.aborted).toBe(true);
   });
+
+  it("offers an email fallback when sending fails and an email is known", async () => {
+    fetch.mockResolvedValue(jsonResponse({ success: false }));
+    const user = userEvent.setup();
+    render(<ContactForm email="hello@example.com" />);
+
+    await fillForm(user);
+    await submit(user);
+
+    expect(await screen.findByText(ERROR)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "hello@example.com" })).toHaveAttribute("href", "mailto:hello@example.com");
+  });
+
+  it("prompts for what to write in the message", () => {
+    render(<ContactForm />);
+    expect(screen.getByLabelText("Message")).toHaveAttribute("placeholder", expect.stringMatching(/What are you building/));
+  });
 });
+
