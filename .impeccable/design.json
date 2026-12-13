@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T15:35:58+00:00",
+  "generatedAt": "2026-12-13T16:59:30+00:00",
   "title": "Design System: Jamil — Full Stack Web Developer",
   "extensions": {
     "colorMeta": {
@@ -519,11 +519,6 @@
     ],
     "motion": [
       {
-        "name": "press",
-        "value": "box-shadow, background-color, color 200ms (Tailwind default ease)",
-        "purpose": "Raised to inset (or pressed-accent) on hover and click."
-      },
-      {
         "name": "screenshot-zoom",
         "value": "transform 500ms ease-out, scale 1.03",
         "purpose": "Project screenshot on card hover; disabled under prefers-reduced-motion."
@@ -567,6 +562,31 @@
         "name": "send-pressed",
         "value": "disabled: Pressed Teal fill, pressed-accent shadow, 80% opacity",
         "purpose": "Send stays pressed in while the message is sending; the sent panel then moulds its inset shadow in."
+      },
+      {
+        "name": "press",
+        "value": "box-shadow, background-color, color 200ms cubic-bezier(0.4, 0, 0.2, 1) (.clay-press)",
+        "purpose": "Raised to pressed on hover, pressed-deep on click. While the pointer light moves, idle controls drop box-shadow from the transition; hovered, pressed and just-left controls keep it until the box-shadow transition ends."
+      },
+      {
+        "name": "pointer-light",
+        "value": "--lx/--ly from -1 to 1; offsets × (1 - 0.4 × l); easing 0.08 per frame (~1s to settle), steps of 0.05",
+        "purpose": "The cursor is the lamp: every shadow pair leans away from it and never flips. Off for touch, coarse pointers and reduced motion."
+      },
+      {
+        "name": "clay-dimple",
+        "value": "800ms: sink over 10% with cubic-bezier(0.16, 1, 0.3, 1), then fill back with cubic-bezier(0.45, 0, 0.55, 1), scale 0.7 → 1 → 1.1, fading",
+        "purpose": "A click dents the clay where it lands; none where the disc would touch letters, icons or pictures (so none on pills), fields or teal fills; clipped to the pressed surface at its edge. Reduced motion: full depth, 300ms fade."
+      },
+      {
+        "name": "breathe",
+        "value": "opacity 0 ↔ 0.75, 3.5s ease-in-out, infinite alternate, 1.4s delay",
+        "purpose": "The portrait disc's highlight-only layer: clay light, never teal. Paused off screen and in hidden tabs; 0.35 static under reduced motion."
+      },
+      {
+        "name": "screenshot-pan",
+        "value": "object-position to the pointer, 600ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Reveals the cropped part of a project screenshot under the mouse; back to the top left on leave. Off for touch and reduced motion."
       }
     ],
     "focus": {

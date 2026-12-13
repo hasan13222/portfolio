@@ -205,5 +205,6 @@ Don't:
 - Don't set skill group labels in the display face.
 - Don't display the phone number, home address, age, nationality or interests, even though the API returns them.
 Components (17): Buttons, Navigation, Cards, Inset tiles, Inputs, Chips and badges, Footer, Focus, Primary Button, Secondary Button, Icon Circle, Navigation Bar, Text Field, Skill Chip, Linked Skill Chip, Text Button, Availability Badge
-Map: src/lib/motion.js
+Motion: relief, not travel; the pointer is the lamp (shadows lean ±40%, never flip), a click dents the clay, the portrait's light breathes, screenshots pan under the mouse. Every effect has a reduced-motion path. Details: the Motion section of the full file.
+Map: src/lib/motion.js, src/lib/pointer.js, src/components/PointerLight.jsx, src/components/ClayDimples.jsx, src/components/GlowPause.jsx
 Full: .impeccable/design-full.md (read a section when you need its detail)
