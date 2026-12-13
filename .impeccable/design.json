@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T13:02:12+00:00",
+  "generatedAt": "2026-12-13T15:35:58+00:00",
   "title": "Design System: Jamil — Full Stack Web Developer",
   "extensions": {
     "colorMeta": {
@@ -537,6 +537,36 @@
         "name": "tooltip-fade",
         "value": "opacity 200ms",
         "purpose": "Hero social name tooltip on hover and focus-visible."
+      },
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every arrival: hero mould, dialog lift, menu unroll, View Transition groups. No bounce or elastic."
+      },
+      {
+        "name": "hero-mould",
+        "value": "box-shadow from none to the resting shadow, 700ms cubic-bezier(0.16, 1, 0.3, 1), fill backwards; delays 0/200/300/420/490/560+70ms",
+        "purpose": "The one authored moment: the hero's disc, ring, badge, Contact, CV and socials press out of the clay on load. Text never moves. Off under reduced motion (finished relief shown)."
+      },
+      {
+        "name": "dialog-lift",
+        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1): opacity 0 to 1 by 40%, translateY(20px) scale(.97) to none, shadow tight to dialog; backdrop fade 300ms; exit 160ms ease-in with allow-discrete",
+        "purpose": "Project dialog lifts off the page and sinks back. Opacity-only fade under reduced motion."
+      },
+      {
+        "name": "view-transition",
+        "value": "old/new fades 280ms; groups 420ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Theme crossfade, and project cards gliding on Show all / Show more (cards named only under html.vt-cards; header named site-nav). Reduced motion: animation-name none on groups, fades kept."
+      },
+      {
+        "name": "menu-unroll",
+        "value": "grid-template-rows 0fr to 1fr with opacity, 260ms cubic-bezier(0.16, 1, 0.3, 1); list overflow: clip for 220ms",
+        "purpose": "Mobile menu bar grows open and the page eases down with it. Fade only under reduced motion."
+      },
+      {
+        "name": "send-pressed",
+        "value": "disabled: Pressed Teal fill, pressed-accent shadow, 80% opacity",
+        "purpose": "Send stays pressed in while the message is sending; the sent panel then moulds its inset shadow in."
       }
     ],
     "focus": {
@@ -568,7 +598,7 @@
       "refersTo": "button-primary",
       "description": "Teal pill for the main action; sinks into the accent on hover and click.",
       "html": "<div class=\"ds-ground\"><button class=\"ds-btn-primary\">Contact me</button></div>",
-      "css": ":host{--color-surface:#dce6e1;--shade-dark:#afc1b9;--shade-light:#f7fffb;--shade-control:#9db1a7;--color-well:#dce6e1;--well-edge:0 0 0 1px #6f847a;--color-plate:#f4f8f6;--color-ink:#15302a;--color-muted:#40564d;--color-hint:#54675e;--color-accent:#0f766e;--color-accent-hover:#115e59;--color-accent-ink:#115e59;--color-focus:#0f766e;--accent-deep:#0a5650;--accent-glow:#169a90;--shadow-raised-lg:10px 10px 20px var(--shade-dark),-10px -10px 20px var(--shade-light);--shadow-raised:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--shade-dark),inset 0 0 0 var(--shade-light);--shadow-inset:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light);--shadow-raised-accent:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--accent-deep),inset 0 0 0 var(--accent-glow);--shadow-pressed-accent:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 3px 3px 6px var(--accent-deep),inset -3px -3px 6px var(--accent-glow);--shadow-field:inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light),inset var(--well-edge);--shadow-inset-sm:inset 2px 2px 4px var(--shade-dark),inset -2px -2px 4px var(--shade-light);} .ds-ground{background:var(--color-surface);padding:32px;}.ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:9999px;font:600 14px/20px Inter,system-ui,sans-serif;min-height:44px;box-sizing:border-box;padding:12px 28px;cursor:pointer;transition:box-shadow .2s,background-color .2s,color .2s;background:var(--color-accent);color:#fff;box-shadow:var(--shadow-raised-accent);} .ds-btn-primary:hover,.ds-btn-primary:active{background:var(--color-accent-hover);box-shadow:var(--shadow-pressed-accent);} .ds-btn-primary:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;}"
+      "css": ":host{--color-surface:#dce6e1;--shade-dark:#afc1b9;--shade-light:#f7fffb;--shade-control:#9db1a7;--color-well:#dce6e1;--well-edge:0 0 0 1px #6f847a;--color-plate:#f4f8f6;--color-ink:#15302a;--color-muted:#40564d;--color-hint:#54675e;--color-accent:#0f766e;--color-accent-hover:#115e59;--color-accent-ink:#115e59;--color-focus:#0f766e;--accent-deep:#0a5650;--accent-glow:#169a90;--shadow-raised-lg:10px 10px 20px var(--shade-dark),-10px -10px 20px var(--shade-light);--shadow-raised:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--shade-dark),inset 0 0 0 var(--shade-light);--shadow-inset:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light);--shadow-raised-accent:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--accent-deep),inset 0 0 0 var(--accent-glow);--shadow-pressed-accent:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 3px 3px 6px var(--accent-deep),inset -3px -3px 6px var(--accent-glow);--shadow-field:inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light),inset var(--well-edge);--shadow-inset-sm:inset 2px 2px 4px var(--shade-dark),inset -2px -2px 4px var(--shade-light);} .ds-ground{background:var(--color-surface);padding:32px;}.ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:9999px;font:600 14px/20px Inter,system-ui,sans-serif;min-height:44px;box-sizing:border-box;padding:12px 28px;cursor:pointer;transition:box-shadow .2s,background-color .2s,color .2s;background:var(--color-accent);color:#fff;box-shadow:var(--shadow-raised-accent);} .ds-btn-primary:hover,.ds-btn-primary:active{background:var(--color-accent-hover);box-shadow:var(--shadow-pressed-accent);} .ds-btn-primary:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;} .ds-btn-primary:disabled{background:var(--color-accent-hover);box-shadow:var(--shadow-pressed-accent);opacity:.8;cursor:not-allowed}"
     },
     {
       "name": "Secondary Button",
@@ -666,7 +696,12 @@
       },
       {
         "name": "The Matching Layers Rule",
-        "body": "Raised, inset, raised-accent and pressed-accent each list exactly four layers in the same order (two outer, two inset), so a button eases from raised to pressed over 200ms instead of snapping. A new shadow that a control moves between must keep that shape.",
+        "body": "Shadows a control moves between list the same layers in the same order, so it eases over 200ms instead of snapping: raised, pressed and pressed deep share five (two outer, two inset, the control edge); raised-accent and pressed-accent share four. A new shadow that a control moves between must keep that shape.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Visible Edge Rule",
+        "body": "Every field and every control has a boundary of at least 3:1, in both themes, drawn as a 1px inner ring inside the shadow, never as a border. These are the only lines on the page.",
         "section": "elevation"
       },
       {
@@ -679,6 +714,7 @@
       "Do fill every element with the surface colour (#DCE6E1 light, #1C2622 dark) and give it depth with a shadow pair.",
       "Do raise only what can be pressed (plus the large slabs); keep non-interactive chips flat with the small inset shadow.",
       "Do use the Control Shadow (#9DB1A7 light, #0D1310 dark) for the lower-right shade of controls, and Sage Shadow for slabs and inset pairs.",
+      "Do animate depth (the element's own shadow) rather than position for entrances, and give every animation a reduced-motion path that keeps its crossfade or state change.",
       "Do let raised buttons ease into the inset shadow on hover and click over 200ms, and keep the four-layer shadow shape so the transition interpolates.",
       "Do use #0F766E only as a fill with white text, and the accent-ink token (#115E59 light, #5EC9B8 dark) for any teal text.",
       "Do keep placeholders at #54675E or darker so they pass 4.5:1 on the clay.",
