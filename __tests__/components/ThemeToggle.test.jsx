@@ -56,6 +56,19 @@ describe("ThemeToggle", () => {
     expect(setTheme).toHaveBeenCalledWith("system");
   });
 
+  it("crossfades the switch in a View Transition where supported", async () => {
+    const user = userEvent.setup();
+    document.startViewTransition = jest.fn((callback) => callback());
+    try {
+      renderWithTheme("light");
+      await user.click(screen.getByRole("button"));
+      expect(document.startViewTransition).toHaveBeenCalledTimes(1);
+      expect(setTheme).toHaveBeenCalledWith("dark");
+    } finally {
+      delete document.startViewTransition;
+    }
+  });
+
   it("names itself in a tooltip hidden from assistive technology", () => {
     renderWithTheme("light");
     expect(screen.getByText("Dark theme")).toHaveAttribute("aria-hidden", "true");

@@ -24,6 +24,17 @@ describe("Hero", () => {
     expect(screen.queryByAltText("Portrait of Jamil")).not.toBeInTheDocument();
   });
 
+  it("moulds the portrait, then its ring, then the actions out of the clay, unless motion is reduced", () => {
+    render(<Hero summary={summary} />);
+    const ring = screen.getByAltText("Portrait of Jamil").parentElement;
+    const disc = ring.parentElement;
+    const contact = screen.getByRole("link", { name: "Contact me" });
+    for (const el of [disc, ring, contact]) expect(el).toHaveClass("animate-mould", "motion-reduce:animate-none");
+    const delays = [disc, ring, contact].map((el) => parseInt(el.style.animationDelay, 10));
+    expect(delays).toEqual([...delays].sort((a, b) => a - b));
+    expect(delays[0]).toBe(0);
+  });
+
   it("offers the CV as a labelled PDF download", () => {
     render(<Hero summary={null} />);
     const link = screen.getByRole("link", { name: cvLabel });

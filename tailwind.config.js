@@ -47,6 +47,21 @@ module.exports = {
       transitionDuration: {
         DEFAULT: "200ms",
       },
+      // Motion is relief, not travel. "mould" grows an element's own shadow out of the flat clay
+      // (the keyframe only sets the start, so it ends on whatever raised or inset shadow the
+      // element already has). Text never moves or fades: the words are there from the first frame.
+      keyframes: {
+        mould: { from: { boxShadow: "none" } },
+        unroll: { from: { opacity: "0", gridTemplateRows: "0fr" } },
+        clip: { from: { overflow: "clip" }, to: { overflow: "clip" } }, // only while unrolling; clip, not hidden, so the list never scrolls
+        fade: { from: { opacity: "0" } },
+      },
+      animation: {
+        mould: "mould 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards",
+        unroll: "unroll 260ms cubic-bezier(0.16, 1, 0.3, 1)",
+        clip: "clip 220ms",
+        fade: "fade 200ms ease-out",
+      },
     },
   },
   plugins: [],

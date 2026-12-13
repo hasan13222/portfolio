@@ -56,6 +56,28 @@ describe("Projects", () => {
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
+  it("glides the cards back to the full grid in a View Transition when the filter is cleared", async () => {
+    const user = userEvent.setup();
+    document.startViewTransition = jest.fn((callback) => callback());
+    try {
+      render(<Projects projects={projects} />);
+      act(() => window.dispatchEvent(new CustomEvent(FILTER_EVENT, { detail: "React" })));
+      expect(document.startViewTransition).not.toHaveBeenCalled(); // the grid is off screen then
+      await user.click(screen.getByRole("button", { name: "Show all projects" }));
+      expect(document.startViewTransition).toHaveBeenCalledTimes(1);
+      expect(screen.getAllByRole("article")).toHaveLength(projects.length);
+    } finally {
+      delete document.startViewTransition;
+    }
+  });
+
+  it("gives each card a transition name, applied only while a grid transition runs", () => {
+    render(<Projects projects={[{ _id: "1a", name: "Alpha" }]} />);
+    const article = screen.getByRole("article");
+    expect(article).toHaveAttribute("data-vt-card");
+    expect(article.style.getPropertyValue("--vt-name")).toBe("project-1a");
+  });
+
   it("ignores a filter event without a skill", () => {
     render(<Projects projects={projects} />);
     act(() => window.dispatchEvent(new CustomEvent(FILTER_EVENT)));

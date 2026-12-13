@@ -2,6 +2,7 @@
 import { useId, useRef } from "react";
 import Image from "next/image";
 import { FiArrowUpRight, FiChevronRight, FiGithub, FiX } from "react-icons/fi";
+import { projectTransitionName } from "@/lib/motion";
 import { newTabNote } from "@/lib/site";
 import { parseStack } from "@/lib/skills";
 import { accentPill, card, raisedCircle, raisedPill } from "@/lib/ui";
@@ -83,6 +84,9 @@ export default function ProjectCard({ project, featured = false, hiddenOnPhone =
       className={`group flex flex-col p-4 sm:p-5 ${card} ${featured ? "sm:col-span-2 lg:flex-row lg:gap-4" : ""} ${
         hiddenOnPhone ? "max-sm:hidden" : ""
       }`}
+      // Names the card for a View Transition when the grid changes (applied under .vt-cards only).
+      data-vt-card=""
+      style={{ "--vt-name": projectTransitionName(project._id) }}
     >
       {project.picture && (
         <div className={`w-full shrink-0 rounded-tile p-2.5 shadow-inset ${featured ? "lg:w-3/5 lg:self-center" : "self-start"}`}>
@@ -143,7 +147,7 @@ export default function ProjectCard({ project, featured = false, hiddenOnPhone =
         aria-labelledby={titleId}
         onClick={(e) => e.target === dialogRef.current && close()}
         onClose={unlockScroll}
-        className="w-[min(44rem,calc(100%-2rem))] rounded-card bg-surface p-0 text-ink shadow-dialog backdrop:bg-[rgb(10_24_20/0.55)]"
+        className="clay-dialog w-[min(44rem,calc(100%-2rem))] rounded-card bg-surface p-0 text-ink shadow-dialog backdrop:bg-[rgb(10_24_20/0.55)]"
       >
         <div className="max-h-[85vh] overflow-y-auto">
           {/* The title and close button stay in view while the feature list scrolls. */}

@@ -5,6 +5,14 @@ import Tooltip from "@/components/Tooltip";
 import { availabilityLabel, cvLabel, cvPath, newTabNote, socialLinks } from "@/lib/site";
 import { accentPill, raisedCircle, raisedPill } from "@/lib/ui";
 
+// The hero is pressed out of the clay on load: the portrait disc rises, its ring sinks, the badge
+// sinks, then the actions rise one after another. Only shadows change; the text is there from the
+// first frame. Reduced motion shows the finished relief straight away.
+const mould = (delay) => ({
+  className: "animate-mould motion-reduce:animate-none",
+  style: { animationDelay: `${delay}ms` },
+});
+
 function liveCount(projects) {
   return Array.isArray(projects) ? projects.filter((project) => project?.live_link).length : 0;
 }
@@ -20,7 +28,10 @@ export default function Hero({ summary, projects, freelance }) {
       className="grid grid-cols-[auto_1fr] items-center gap-x-4 pb-6 pt-6 [grid-template-areas:'badge_badge'_'pic_title'_'rest_rest'] sm:grid-cols-1 sm:justify-items-center sm:gap-x-0 sm:pt-12 sm:text-center sm:[grid-template-areas:'pic'_'badge'_'title'_'rest'] lg:grid-cols-[1fr_auto] lg:justify-items-start lg:gap-x-14 lg:pb-10 lg:pt-20 lg:text-left lg:[grid-template-areas:'badge_pic'_'title_pic'_'rest_pic']"
     >
       {isAvailable(freelance) && (
-        <p className="mb-5 inline-flex items-center gap-2.5 justify-self-start rounded-full px-4 py-2 text-sm font-medium text-ink shadow-inset [grid-area:badge] sm:mb-7 sm:justify-self-center lg:justify-self-start lg:self-end">
+        <p
+          className={`mb-5 inline-flex items-center gap-2.5 justify-self-start rounded-full px-4 py-2 text-sm font-medium text-ink shadow-inset [grid-area:badge] sm:mb-7 sm:justify-self-center lg:justify-self-start lg:self-end ${mould(300).className}`}
+          style={mould(300).style}
+        >
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent" />
           {availabilityLabel}
         </p>
@@ -57,23 +68,29 @@ export default function Hero({ summary, projects, freelance }) {
         )}
 
         <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-9 sm:justify-center sm:gap-4 lg:justify-start">
-          <a href="#contact" className={`${accentPill} px-5 py-3.5 text-sm sm:px-7`}>
+          <a href="#contact" className={`${accentPill} px-5 py-3.5 text-sm sm:px-7 ${mould(420).className}`} style={mould(420).style}>
             Contact me
           </a>
-          <a href={cvPath} download className={`${raisedPill} px-5 py-3.5 text-sm sm:px-7`}>
+          <a
+            href={cvPath}
+            download
+            className={`${raisedPill} px-5 py-3.5 text-sm sm:px-7 ${mould(490).className}`}
+            style={mould(490).style}
+          >
             <FiDownload aria-hidden="true" /> {cvLabel}
           </a>
           <ul className="flex gap-3 sm:gap-4">
             {socialLinks
               .filter((link) => link.inHero)
-              .map(({ href, label, Icon }) => (
+              .map(({ href, label, Icon }, index) => (
                 <li key={href} className="group relative">
                   <a
                     href={href}
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`${label} ${newTabNote}`}
-                    className={`${raisedCircle} h-12 w-12 hover:text-accent-ink`}
+                    className={`${raisedCircle} h-12 w-12 hover:text-accent-ink ${mould(560 + index * 70).className}`}
+                    style={mould(560 + index * 70).style}
                   >
                     <Icon size={17} />
                   </a>
@@ -85,8 +102,11 @@ export default function Hero({ summary, projects, freelance }) {
       </div>
 
       {summary?.picture && (
-        <div className="shrink-0 rounded-full p-2 shadow-raised [grid-area:pic] sm:mb-10 sm:p-5 sm:shadow-raised-lg lg:mb-0">
-          <div className="rounded-full p-1.5 shadow-inset sm:p-3.5">
+        <div
+          className={`shrink-0 rounded-full p-2 shadow-raised [grid-area:pic] sm:mb-10 sm:p-5 sm:shadow-raised-lg lg:mb-0 ${mould(0).className}`}
+          style={mould(0).style}
+        >
+          <div className={`rounded-full p-1.5 shadow-inset sm:p-3.5 ${mould(200).className}`} style={mould(200).style}>
             <Image
               src={summary.picture}
               alt="Portrait of Jamil"

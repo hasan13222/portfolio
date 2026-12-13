@@ -84,7 +84,11 @@ export default function Navbar() {
     }`;
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 bg-surface px-3 pt-3 sm:px-6 sm:pt-4">
+    // Named for View Transitions, so it stays above project cards that glide beneath it.
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 bg-surface px-3 pt-3 [view-transition-name:site-nav] sm:px-6 sm:pt-4"
+    >
       <div className="mx-auto max-w-5xl rounded-bar bg-surface px-3 py-2 shadow-raised-lg sm:px-4">
         <nav className="flex flex-wrap items-center justify-between gap-2" aria-label="Main">
           <a
@@ -129,25 +133,33 @@ export default function Navbar() {
         </nav>
 
         {open && (
-          <ul ref={menuRef} id="mobile-menu" className="flex flex-wrap gap-2 px-1 pb-2 pt-3 sm:hidden">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={close}
-                  aria-current={isActive(link.href) ? "location" : undefined}
-                  className={linkClass(link.href)}
-                >
-                  {link.label}
+          // The bar grows open (rows 0fr to 1fr) instead of jumping, so the page eases down with it.
+          // The list clips only while it unrolls, so the CV pill's shadow isn't cut off afterwards.
+          <div className="grid animate-unroll grid-rows-[1fr] motion-reduce:animate-fade sm:hidden">
+            <ul
+              ref={menuRef}
+              id="mobile-menu"
+              className="flex min-h-0 animate-clip flex-wrap gap-2 px-1 pb-2 pt-3 motion-reduce:animate-none"
+            >
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={close}
+                    aria-current={isActive(link.href) ? "location" : undefined}
+                    className={linkClass(link.href)}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={cvPath} download onClick={close} className={`${raisedPill} min-h-11 px-4 text-sm`}>
+                  <FiDownload aria-hidden="true" /> {cvLabel}
                 </a>
               </li>
-            ))}
-            <li>
-              <a href={cvPath} download onClick={close} className={`${raisedPill} min-h-11 px-4 text-sm`}>
-                <FiDownload aria-hidden="true" /> {cvLabel}
-              </a>
-            </li>
-          </ul>
+            </ul>
+          </div>
         )}
       </div>
     </header>
