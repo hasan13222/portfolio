@@ -117,50 +117,82 @@ describe("Navbar", () => {
 });
 
 describe("Navbar active section", () => {
-  let callback;
-  const observe = jest.fn();
-  const disconnect = jest.fn();
+  const ids = navLinks.map(({ href }) => href.slice(1));
+  const vh = () => window.innerHeight;
 
   beforeEach(() => {
-    global.IntersectionObserver = jest.fn((cb) => {
-      callback = cb;
-      return { observe, disconnect };
+    // Run each animation frame at once, so a scroll updates the nav synchronously.
+    jest.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
+      cb();
+      return 0;
     });
-    document.body.insertAdjacentHTML(
-      "beforeend",
-      navLinks.map(({ href }) => `<section id="${href.slice(1)}"></section>`).join("")
-    );
+    document.body.insertAdjacentHTML("beforeend", ids.map((id) => `<section id="${id}"></section>`).join(""));
+    Object.defineProperty(document.documentElement, "scrollHeight", { configurable: true, value: 5000 });
   });
 
   afterEach(() => {
-    delete global.IntersectionObserver;
+    jest.restoreAllMocks();
     document.querySelectorAll("body > section").forEach((el) => el.remove());
-    observe.mockClear();
-    disconnect.mockClear();
+    delete window.scrollY;
   });
 
-  it("observes every section and marks the one in view as the current location", () => {
-    const { unmount } = renderNavbar();
-    expect(observe).toHaveBeenCalledTimes(navLinks.length);
-    const nav = screen.getByRole("navigation", { name: "Main" });
+  // Places each section's top (px from the viewport top), then fires a scroll.
+  const scrollTo = (tops, { atBottom = false } = {}) => {
+    for (const id of ids) {
+      document.getElementById(id).getBoundingClientRect = () => ({ top: tops[id] ?? vh() * 2 });
+    }
+    window.scrollY = atBottom ? 5000 - vh() : 1000;
+    act(() => window.dispatchEvent(new Event("scroll")));
+  };
+  const current = () =>
+    within(screen.getByRole("navigation", { name: "Main" }))
+      .queryAllByRole("link")
+      .filter((a) => a.getAttribute("aria-current"))
+      .map((a) => a.textContent);
 
-    act(() => callback([{ isIntersecting: false, target: { id: "about" } }]));
-    expect(within(nav).getByRole("link", { name: "About" })).not.toHaveAttribute("aria-current");
+  it("marks the last section whose top has passed the reading line", () => {
+    renderNavbar();
+    scrollTo({ [ids[0]]: -900, [ids[1]]: vh() * 0.2, [ids[2]]: vh() * 0.9 });
+    expect(current()).toEqual([navLinks[1].label]);
+  });
 
-    act(() => callback([{ isIntersecting: true, target: { id: "about" } }]));
-    expect(within(nav).getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "location");
-    expect(within(nav).getByRole("link", { name: "Projects" })).not.toHaveAttribute("aria-current");
+  it("marks no section over the hero, and the last section at the bottom of the page", () => {
+    renderNavbar();
+    scrollTo({ [ids[0]]: vh() * 0.6 });
+    expect(current()).toEqual([]);
 
-    unmount();
-    expect(disconnect).toHaveBeenCalled();
+    scrollTo({ [ids[0]]: -3000, [ids[1]]: -2000, [ids[2]]: -1000, [ids[3]]: vh() * 0.5 }, { atBottom: true });
+    expect(current()).toEqual([navLinks.at(-1).label]);
+  });
+
+  it("keeps the section a nav click scrolled to, while the smooth scroll is still settling", () => {
+    // Regression: the first section's top sits just above the reading line mid-scroll, which
+    // used to clear the highlight and never set it again.
+    renderNavbar();
+    scrollTo({ [ids[0]]: vh() * 0.29 });
+    expect(current()).toEqual([navLinks[0].label]);
+    scrollTo({ [ids[0]]: vh() * 0.1 });
+    expect(current()).toEqual([navLinks[0].label]);
   });
 
   it("marks the current section in the mobile menu too", async () => {
     const user = userEvent.setup();
     renderNavbar();
-    act(() => callback([{ isIntersecting: true, target: { id: "skills" } }]));
+    scrollTo({ [ids[0]]: -2000, [ids[1]]: -1000, [ids[2]]: 0 });
     await user.click(screen.getByRole("button", { name: "Open menu" }));
-    expect(within(mobileMenu()).getByRole("link", { name: "Skills" })).toHaveAttribute("aria-current", "location");
+    expect(within(mobileMenu()).getByRole("link", { name: navLinks[2].label })).toHaveAttribute("aria-current", "location");
+  });
+
+  it("only schedules one frame per burst of scrolls, and stops listening on unmount", () => {
+    window.requestAnimationFrame.mockImplementation(() => 7);
+    const cancel = jest.spyOn(window, "cancelAnimationFrame").mockImplementation(() => {});
+    const { unmount } = renderNavbar();
+    act(() => {
+      window.dispatchEvent(new Event("scroll"));
+      window.dispatchEvent(new Event("resize"));
+    });
+    expect(window.requestAnimationFrame).toHaveBeenCalledTimes(1);
+    unmount();
+    expect(cancel).toHaveBeenCalledWith(7);
   });
 });
-

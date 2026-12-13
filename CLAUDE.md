@@ -38,14 +38,16 @@ Next.js 13.4 App Router, React 18, plain JavaScript (no TypeScript), Tailwind CS
 
 The contact form (`src/components/sections/ContactForm.jsx`) POSTs to a different backend: `https://portfolio-server-indol-omega.vercel.app/send-email`.
 
-**Server vs. client components:** everything is a server component except `Providers` (the `next-themes` wrapper), `Navbar`, `ThemeToggle`, `ProjectCard` (the project details are a native `<dialog>`), `SkillIcon` and `ContactForm`. Keep interactivity in those small leaf components, not in `page.js`.
+**Server vs. client components:** everything is a server component except `Providers` (the `next-themes` wrapper), `Navbar`, `ThemeToggle` (choosing the theme the device already uses resets it to `system`), `ProjectCard` (the project details are a native `<dialog>`), `ProjectGrid` (filters projects by skill, and shows phones four cards before a "Show more" button), `SkillChip`, `SkillIcon` and `ContactForm`. A skill chip filters the grid by sending a `projects:filter` window event (`FILTER_EVENT` in `src/lib/skills.js`); it is a link only when some project lists that skill in its `stack`. Keep interactivity in those small leaf components, not in `page.js`.
 
 **Shared config:** nav links, social links and the CV path are in `src/lib/site.js`. Date formatting and the age calculation are in `src/lib/format.js`, which uses `Intl`, not moment.
 
-**Styling:** use Tailwind utility classes only. There are no per-component CSS files, and `globals.css` holds just the Tailwind directives.
-- **Dark mode** uses the `class` strategy, so every colour needs a `dark:` variant.
-- **Accent colour** is the `accent` palette, which is an alias for indigo in `tailwind.config.js`. Change it there to restyle the whole site.
-- **Font:** Inter, loaded through `next/font` as `--font-sans`.
+**Styling:** the "Sage" soft UI (neumorphism). Use Tailwind utility classes only. There are no per-component CSS files; `globals.css` holds the Tailwind directives and the design tokens.
+- **Tokens** are CSS variables in `globals.css` (`:root` for light, `.dark` for its twin), exposed in `tailwind.config.js` as colours (`surface`, `ink`, `muted`, `hint`, `accent`, `accent-hover`, `accent-ink`, `success`, `danger`), shadows (`shadow-raised-lg`, `shadow-raised`, `shadow-pressed` and `shadow-pressed-deep` for clay controls on hover and click, `shadow-inset`, `shadow-field`, `shadow-raised-accent`, `shadow-pressed-accent`) and radii (`rounded-bar`, `rounded-card`, `rounded-tile`, `rounded-well`). Change a value there to restyle the whole site.
+- **Dark mode** uses the `class` strategy. The tokens switch under `.dark`, so use the token classes instead of `dark:` variants.
+- **One material:** the page and every element use `bg-surface`. Depth comes only from the raised and inset shadows; don't add borders. Use `accent-ink` for accent-coloured text, because `accent` alone fails AA as small text.
+- **Shared class recipes** (`raisedPill`, `accentPill`, `raisedCircle`, `card`, `insetTile`) are in `src/lib/ui.js`.
+- **Fonts:** Inter for body text (`--font-sans`) and Space Grotesk 700 for headings (`--font-display`, applied to h1–h4 in `globals.css`), both loaded through `next/font`.
 
 **Images:** `next/image` with remote URLs only works for hosts listed in `images.domains` in `next.config.js`. When the backend serves images from a new host, add it there. An unlisted host causes a runtime error when the image renders, not a build failure. Skill icons are local files at `/techs/${title.toLowerCase()}.png`. A new skill in the backend needs a matching PNG in `public/techs/`; without one, `SkillIcon` falls back to an initials badge.
 

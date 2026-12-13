@@ -17,21 +17,25 @@ export default function SkillIcon({ title: rawTitle }) {
     return (
       <span
         aria-hidden="true"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-100 text-xs font-semibold text-accent-700 dark:bg-accent-900/40 dark:text-accent-300"
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white"
       >
         {initials}
       </span>
     );
   }
 
+  // On a light plate, so dark logos (Prisma, Node.js) and white-backed ones (Next.js) both read
+  // in either theme.
   return (
-    <Image
-      src={`/techs/${title.toLowerCase()}.png`}
-      alt=""
-      width={36}
-      height={36}
-      onError={() => setFailed(true)}
-      className="h-9 w-9 shrink-0 object-contain"
-    />
+    <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-plate">
+      <Image
+        src={`/techs/${title.toLowerCase()}.png`}
+        alt=""
+        width={20}
+        height={20}
+        onError={() => setFailed(true)}
+        className="h-5 w-5 object-contain"
+      />
+    </span>
   );
 }

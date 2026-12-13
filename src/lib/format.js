@@ -39,3 +39,15 @@ export function cityFromAddress(address) {
     .filter(Boolean);
   return parts.length ? parts[parts.length - 1] : null;
 }
+
+// The backend's freelance field is free text; only an explicit "Available" claims availability.
+export function isAvailable(freelance) {
+  return typeof freelance === "string" && /^available$/i.test(freelance.trim());
+}
+
+// Splits prose into its first sentence and the rest, so the first can be set as a lead.
+export function splitLead(text) {
+  const value = typeof text === "string" ? text.trim() : "";
+  const match = value.match(/^(.+?[.!?])\s+(\S[\s\S]*)$/);
+  return match ? [match[1], match[2]] : [value, ""];
+}

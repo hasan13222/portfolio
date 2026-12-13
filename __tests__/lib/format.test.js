@@ -1,4 +1,4 @@
-import { cityFromAddress, formatDate, sortByStartDesc } from "@/lib/format";
+import { cityFromAddress, formatDate, isAvailable, sortByStartDesc, splitLead } from "@/lib/format";
 
 describe("formatDate", () => {
   it.each([undefined, null, "", "Now", "now", " Present ", ["Now"], []])("returns 'Present' for %p", (value) => {
@@ -39,5 +39,29 @@ describe("cityFromAddress", () => {
 
   it.each([null, undefined, 42, "", " , "])("returns null for %p", (value) => {
     expect(cityFromAddress(value)).toBeNull();
+  });
+});
+
+describe("isAvailable", () => {
+  it.each(["Available", " available ", "AVAILABLE"])("is true for %p", (value) => {
+    expect(isAvailable(value)).toBe(true);
+  });
+
+  it.each([undefined, null, "", "Not available", "Busy", 1])("is false for %p", (value) => {
+    expect(isAvailable(value)).toBe(false);
+  });
+});
+
+describe("splitLead", () => {
+  it("splits off the first sentence", () => {
+    expect(splitLead("I build apps. They ship! Often.")).toEqual(["I build apps.", "They ship! Often."]);
+  });
+
+  it("keeps a single sentence whole", () => {
+    expect(splitLead("  Just one sentence.  ")).toEqual(["Just one sentence.", ""]);
+  });
+
+  it.each([null, undefined, 3])("returns empty parts for %p", (value) => {
+    expect(splitLead(value)).toEqual(["", ""]);
   });
 });

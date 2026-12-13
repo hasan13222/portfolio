@@ -35,7 +35,7 @@ test("shows an error when sending fails", async ({ page }) => {
   await expect(page.getByText(ERROR)).toBeVisible();
 });
 
-test("browser validation blocks an empty submission", async ({ page }) => {
+test("an empty submission shows inline errors, focuses the first field and sends nothing", async ({ page }) => {
   let requests = 0;
   await page.route("**/send-email", (route) => {
     requests += 1;
@@ -46,8 +46,9 @@ test("browser validation blocks an empty submission", async ({ page }) => {
   const form = page.locator("#contact form");
   await form.getByRole("button", { name: "Send message" }).click();
 
-  const valid = await form.evaluate((el) => el.checkValidity());
-  expect(valid).toBe(false);
+  await expect(form.getByText("Please enter your name.")).toBeVisible();
+  await expect(form.getByLabel("Name")).toBeFocused();
+  await expect(form.getByLabel("Name")).toHaveAttribute("aria-invalid", "true");
   await expect(page.getByText(/Thanks!|Couldn.t send/)).toHaveCount(0);
   expect(requests).toBe(0);
 });

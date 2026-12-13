@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import Hero from "@/components/sections/Hero";
-import { cvLabel, cvPath, socialLinks } from "@/lib/site";
+import { availabilityLabel, cvLabel, cvPath, newTabNote, socialLinks } from "@/lib/site";
 import { projects, summary } from "@tests/fixtures";
 
 describe("Hero", () => {
@@ -34,8 +34,9 @@ describe("Hero", () => {
   it("shows only the professional social links", () => {
     render(<Hero summary={null} />);
     for (const { label, href, inHero } of socialLinks) {
-      if (inHero) expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", href);
-      else expect(screen.queryByRole("link", { name: label })).not.toBeInTheDocument();
+      const name = `${label} ${newTabNote}`;
+      if (inHero) expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
+      else expect(screen.queryByRole("link", { name })).not.toBeInTheDocument();
     }
   });
 
@@ -50,5 +51,15 @@ describe("Hero", () => {
   it.each([null, undefined, [], [{ _id: "n", name: "No link" }]])("leaves out the proof line for %p", (value) => {
     render(<Hero summary={summary} projects={value} />);
     expect(screen.queryByRole("link", { name: /shipped and live/ })).not.toBeInTheDocument();
+  });
+
+  it("shows the availability badge only when the backend says available", () => {
+    const { rerender } = render(<Hero summary={summary} freelance="Available" />);
+    expect(screen.getByText(availabilityLabel)).toBeInTheDocument();
+
+    for (const value of [undefined, null, "Busy"]) {
+      rerender(<Hero summary={summary} freelance={value} />);
+      expect(screen.queryByText(availabilityLabel)).not.toBeInTheDocument();
+    }
   });
 });

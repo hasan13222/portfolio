@@ -1,4 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { FILTER_EVENT } from "@/lib/skills";
 import Projects from "@/components/sections/Projects";
 import { projects } from "@tests/fixtures";
 
@@ -27,5 +29,59 @@ describe("Projects", () => {
   it.each([null, undefined, "oops"])("shows a load error for %p", (value) => {
     render(<Projects projects={value} />);
     expect(screen.getByText(/Couldn.t load projects/)).toBeInTheDocument();
+  });
+
+  it("narrows to the projects built with a skill, and can show all again", async () => {
+    const user = userEvent.setup();
+    const list = [
+      { _id: "a", name: "Alpha", stack: "React" },
+      { _id: "b", name: "Beta", stack: "Vue" },
+      { _id: "c", name: "Gamma", stack: ["react", "Node.js"] },
+    ];
+    render(<Projects projects={list} />);
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+
+    act(() => window.dispatchEvent(new CustomEvent(FILTER_EVENT, { detail: "React" })));
+    expect(screen.getByRole("status")).toHaveTextContent("Showing 2 projects built with React");
+    const names = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+    expect(names).toEqual(expect.arrayContaining(["Alpha", "Gamma"]));
+    expect(names).not.toContain("Beta");
+    for (const article of screen.getAllByRole("article")) expect(article).not.toHaveClass("sm:col-span-2");
+
+    act(() => window.dispatchEvent(new CustomEvent(FILTER_EVENT, { detail: "Vue" })));
+    expect(screen.getByRole("status")).toHaveTextContent("Showing 1 project built with Vue");
+
+    await user.click(screen.getByRole("button", { name: "Show all projects" }));
+    expect(screen.getAllByRole("article")).toHaveLength(3);
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  });
+
+  it("ignores a filter event without a skill", () => {
+    render(<Projects projects={projects} />);
+    act(() => window.dispatchEvent(new CustomEvent(FILTER_EVENT)));
+    expect(screen.getAllByRole("article")).toHaveLength(projects.length);
+  });
+
+  it("shows the first four on phones, then reveals the rest on request", async () => {
+    const many = Array.from({ length: 6 }, (_, i) => ({ ...projects[0], _id: `m${i}`, name: `App ${i}` }));
+    const user = userEvent.setup();
+    render(<Projects projects={many} />);
+    const hidden = () => screen.getAllByRole("article").filter((card) => card.classList.contains("max-sm:hidden"));
+    expect(hidden()).toHaveLength(2);
+
+    await user.click(screen.getByRole("button", { name: "Show 2 more projects" }));
+    expect(hidden()).toHaveLength(0);
+    // Focus lands on the first card the button revealed, not the top of the page.
+    expect(screen.getByRole("heading", { level: 3, name: "App 4" })).toHaveFocus();
+    expect(screen.queryByRole("button", { name: /more project/ })).not.toBeInTheDocument();
+  });
+
+  it("says 'project' for a single hidden card, and shows no button when nothing is hidden", () => {
+    const five = Array.from({ length: 5 }, (_, i) => ({ ...projects[0], _id: `f${i}`, name: `App ${i}` }));
+    const { unmount } = render(<Projects projects={five} />);
+    expect(screen.getByRole("button", { name: "Show 1 more project" })).toBeInTheDocument();
+    unmount();
+    render(<Projects projects={five.slice(0, 4)} />);
+    expect(screen.queryByRole("button", { name: /more project/ })).not.toBeInTheDocument();
   });
 });

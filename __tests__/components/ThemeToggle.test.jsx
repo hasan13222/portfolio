@@ -47,4 +47,17 @@ describe("ThemeToggle", () => {
     const light = renderWithTheme("light").container.querySelector("svg").innerHTML;
     expect(dark).not.toBe(light);
   });
+
+  it("hands control back to the device when the chosen theme matches it", async () => {
+    const user = userEvent.setup();
+    useTheme.mockReturnValue({ resolvedTheme: "light", systemTheme: "dark", setTheme });
+    render(<ThemeToggle />);
+    await user.click(screen.getByRole("button"));
+    expect(setTheme).toHaveBeenCalledWith("system");
+  });
+
+  it("names itself in a tooltip hidden from assistive technology", () => {
+    renderWithTheme("light");
+    expect(screen.getByText("Dark theme")).toHaveAttribute("aria-hidden", "true");
+  });
 });

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import Contact from "@/components/sections/Contact";
-import { cvLabel, cvPath } from "@/lib/site";
+import { availabilityLabel, cvLabel, cvPath } from "@/lib/site";
 
 describe("Contact", () => {
   it("shows a mailto link when an email is set", () => {
@@ -23,14 +23,14 @@ describe("Contact", () => {
     expect(link).toHaveAttribute("download");
   });
 
-  it.each(["Available", " available "])("says freelance work is welcome when freelance is %p", (freelance) => {
+  it.each(["Available", " available "])("says he is open to work when freelance is %p", (freelance) => {
     render(<Contact freelance={freelance} />);
-    expect(screen.getByText("Available for freelance projects")).toBeInTheDocument();
+    expect(screen.getByText(availabilityLabel)).toBeInTheDocument();
   });
 
   it.each([undefined, null, "Not available", "Busy"])("makes no availability claim for %p", (freelance) => {
     render(<Contact freelance={freelance} />);
-    expect(screen.queryByText(/Available for freelance/)).not.toBeInTheDocument();
+    expect(screen.queryByText(availabilityLabel)).not.toBeInTheDocument();
   });
 
   it("renders the contact form inside the #contact section", () => {

@@ -1,390 +1,563 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T11:20:14.031369+00:00",
+  "generatedAt": "2026-12-13T13:02:12+00:00",
   "title": "Design System: Jamil — Full Stack Web Developer",
   "extensions": {
     "colorMeta": {
-      "signal-indigo": {
+      "sage-clay": {
+        "role": "neutral",
+        "displayName": "Sage Clay",
+        "canonical": "#dce6e1",
+        "purpose": "Page and every element on it (light).",
+        "tonalRamp": [
+          "#090c0a",
+          "#212624",
+          "#3d4441",
+          "#5b635f",
+          "#7c8580",
+          "#9fa7a3",
+          "#c4cbc8",
+          "#eaf0ed"
+        ]
+      },
+      "sage-shadow": {
+        "role": "neutral",
+        "displayName": "Sage Shadow",
+        "canonical": "#afc1b9",
+        "purpose": "Dark half of slab and inset shadow pairs (light).",
+        "tonalRamp": [
+          "#060d0a",
+          "#1e2823",
+          "#394540",
+          "#56655f",
+          "#778780",
+          "#9ba9a3",
+          "#c0cdc7",
+          "#e7f1ed"
+        ]
+      },
+      "control-shadow": {
+        "role": "neutral",
+        "displayName": "Control Shadow",
+        "canonical": "#9db1a7",
+        "purpose": "Lower-right outer shade of control shadows (raised, raised-accent, zero outer layers of inset and pressed-accent), light.",
+        "tonalRamp": [
+          "#060d09",
+          "#1d2823",
+          "#38463f",
+          "#55665d",
+          "#75877e",
+          "#99aaa1",
+          "#bfcdc6",
+          "#e6f2ec"
+        ]
+      },
+      "sage-highlight": {
+        "role": "neutral",
+        "displayName": "Sage Highlight",
+        "canonical": "#f7fffb",
+        "purpose": "Light half of every shadow pair (light).",
+        "tonalRamp": [
+          "#090c0b",
+          "#222624",
+          "#3e4341",
+          "#5d6360",
+          "#7d8481",
+          "#a1a7a4",
+          "#c5cbc8",
+          "#ebf0ed"
+        ]
+      },
+      "logo-plate": {
+        "role": "neutral",
+        "displayName": "Logo Plate",
+        "canonical": "#f4f8f6",
+        "purpose": "28px disc behind tech logos, both themes.",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#242625",
+          "#404341",
+          "#5f6260",
+          "#808381",
+          "#a3a6a4",
+          "#c7cac8",
+          "#edefee"
+        ]
+      },
+      "forest-ink": {
+        "role": "neutral",
+        "displayName": "Forest Ink",
+        "canonical": "#15302a",
+        "purpose": "Headings, labels, button text on clay.",
+        "tonalRamp": [
+          "#030e0b",
+          "#182925",
+          "#324742",
+          "#4d6861",
+          "#6e8982",
+          "#93aba5",
+          "#b9cfc9",
+          "#e1f3ee"
+        ]
+      },
+      "moss": {
+        "role": "neutral",
+        "displayName": "Moss",
+        "canonical": "#40564d",
+        "purpose": "Secondary text, inactive nav, resting icons.",
+        "tonalRamp": [
+          "#050e0a",
+          "#1b2823",
+          "#35463f",
+          "#52675e",
+          "#72887f",
+          "#97aaa2",
+          "#bdcec6",
+          "#e4f2ec"
+        ]
+      },
+      "lichen": {
+        "role": "neutral",
+        "displayName": "Lichen",
+        "canonical": "#54675e",
+        "purpose": "Placeholders only; 4.7:1 on the clay.",
+        "tonalRamp": [
+          "#060d0a",
+          "#1d2823",
+          "#37463f",
+          "#54665e",
+          "#75877e",
+          "#99aaa2",
+          "#bfcdc6",
+          "#e6f2ec"
+        ]
+      },
+      "deep-teal": {
         "role": "primary",
-        "displayName": "Signal Indigo",
+        "displayName": "Deep Teal",
+        "canonical": "#0f766e",
+        "purpose": "Accent fills with white text; focus ring (light).",
         "tonalRamp": [
-          "#1e1b4b",
-          "#312e81",
-          "#3730a3",
-          "#4338ca",
-          "#4f46e5",
-          "#6366f1",
-          "#a5b4fc",
-          "#e0e7ff"
+          "#00110e",
+          "#002e2a",
+          "#004e48",
+          "#157068",
+          "#40928a",
+          "#70b4ac",
+          "#9dd6cf",
+          "#cbfaf3"
         ]
       },
-      "signal-indigo-deep": {
+      "pressed-teal": {
         "role": "primary",
-        "displayName": "Signal Indigo Deep",
+        "displayName": "Pressed Teal",
+        "canonical": "#115e59",
+        "purpose": "Teal pill hover fill and all accent-coloured text (light).",
         "tonalRamp": [
-          "#1e1b4b",
-          "#312e81",
-          "#3730a3",
-          "#4338ca",
-          "#4f46e5",
-          "#6366f1",
-          "#a5b4fc",
-          "#e0e7ff"
+          "#00100e",
+          "#002c29",
+          "#134c48",
+          "#2d6d68",
+          "#508f8a",
+          "#7bb1ac",
+          "#a6d4cf",
+          "#d2f8f3"
         ]
       },
-      "signal-indigo-bright": {
+      "teal-shade": {
         "role": "primary",
-        "displayName": "Signal Indigo Bright",
+        "displayName": "Teal Shade",
+        "canonical": "#0a5650",
+        "purpose": "Dark inner shadow of a pressed teal pill.",
         "tonalRamp": [
-          "#1e1b4b",
-          "#312e81",
-          "#3730a3",
-          "#4338ca",
-          "#4f46e5",
-          "#6366f1",
-          "#a5b4fc",
-          "#e0e7ff"
+          "#00100e",
+          "#002c29",
+          "#174b47",
+          "#306d67",
+          "#538f88",
+          "#7db1aa",
+          "#a7d4ce",
+          "#d3f7f2"
         ]
       },
-      "signal-indigo-glow": {
+      "teal-glow": {
         "role": "primary",
-        "displayName": "Signal Indigo Glow",
+        "displayName": "Teal Glow",
+        "canonical": "#169a90",
+        "purpose": "Light inner shadow of a pressed teal pill.",
         "tonalRamp": [
-          "#1e1b4b",
-          "#312e81",
-          "#3730a3",
-          "#4338ca",
-          "#4f46e5",
-          "#6366f1",
-          "#a5b4fc",
-          "#e0e7ff"
+          "#00120f",
+          "#002f2b",
+          "#005049",
+          "#00736a",
+          "#22958c",
+          "#60b7ad",
+          "#92d9d0",
+          "#c2fcf5"
         ]
       },
-      "signal-indigo-wash": {
+      "on-teal": {
         "role": "primary",
-        "displayName": "Signal Indigo Wash",
+        "displayName": "On Teal",
+        "canonical": "#ffffff",
+        "purpose": "White text on Deep Teal fills and selected text.",
         "tonalRamp": [
-          "#1e1b4b",
-          "#312e81",
-          "#3730a3",
-          "#4338ca",
-          "#4f46e5",
-          "#6366f1",
-          "#a5b4fc",
-          "#e0e7ff"
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
         ]
       },
-      "signal-indigo-night": {
+      "success-green": {
+        "role": "status",
+        "displayName": "Success Green",
+        "canonical": "#065f46",
+        "purpose": "Contact form success text (light).",
+        "tonalRamp": [
+          "#001107",
+          "#002e1f",
+          "#0f4e3a",
+          "#2a7057",
+          "#4e9278",
+          "#79b49c",
+          "#a5d6c1",
+          "#d0fae8"
+        ]
+      },
+      "danger-red": {
+        "role": "status",
+        "displayName": "Danger Red",
+        "canonical": "#b91c1c",
+        "purpose": "Contact form error text (light).",
+        "tonalRamp": [
+          "#2a0000",
+          "#540000",
+          "#810007",
+          "#b0221f",
+          "#d84b42",
+          "#f77a6e",
+          "#ffa79a",
+          "#ffd3c7"
+        ]
+      },
+      "night-clay": {
+        "role": "neutral",
+        "displayName": "Night Clay",
+        "canonical": "#1c2622",
+        "purpose": "Page and every element on it (dark).",
+        "tonalRamp": [
+          "#080c0a",
+          "#202724",
+          "#3c4441",
+          "#596460",
+          "#7a8581",
+          "#9ea8a3",
+          "#c3ccc8",
+          "#e9f0ed"
+        ]
+      },
+      "night-well": {
+        "role": "neutral",
+        "displayName": "Night Well",
+        "canonical": "#151d1a",
+        "purpose": "Form field fill in dark; deeper than the page.",
+        "tonalRamp": [
+          "#080c0b",
+          "#212724",
+          "#3d4441",
+          "#5b6460",
+          "#7b8581",
+          "#9fa7a4",
+          "#c4cbc8",
+          "#eaf0ee"
+        ]
+      },
+      "night-well-edge": {
+        "role": "neutral",
+        "displayName": "Night Well Edge",
+        "canonical": "#64786f",
+        "purpose": "1px inset field edge in dark; 3.6:1 against the well. Transparent in light.",
+        "tonalRamp": [
+          "#050d0a",
+          "#1c2823",
+          "#37463f",
+          "#54665e",
+          "#74887f",
+          "#99aaa2",
+          "#becdc6",
+          "#e5f2ec"
+        ]
+      },
+      "night-shadow": {
+        "role": "neutral",
+        "displayName": "Night Shadow",
+        "canonical": "#121916",
+        "purpose": "Dark half of slab and inset shadow pairs (dark).",
+        "tonalRamp": [
+          "#090c0b",
+          "#212624",
+          "#3d4441",
+          "#5b6360",
+          "#7c8581",
+          "#a0a7a4",
+          "#c4cbc8",
+          "#eaf0ed"
+        ]
+      },
+      "night-control-shadow": {
+        "role": "neutral",
+        "displayName": "Night Control Shadow",
+        "canonical": "#0d1310",
+        "purpose": "Lower-right outer shade of control shadows (dark).",
+        "tonalRamp": [
+          "#090c0a",
+          "#222624",
+          "#3e4441",
+          "#5c635f",
+          "#7d8480",
+          "#a0a7a3",
+          "#c5cbc8",
+          "#ebf0ed"
+        ]
+      },
+      "night-highlight": {
+        "role": "neutral",
+        "displayName": "Night Highlight",
+        "canonical": "#26332e",
+        "purpose": "Light half of every shadow pair (dark).",
+        "tonalRamp": [
+          "#070d0a",
+          "#1f2724",
+          "#3a4541",
+          "#57655f",
+          "#788680",
+          "#9ca8a3",
+          "#c1ccc8",
+          "#e8f1ed"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#e2eee8",
+        "purpose": "Primary text (dark).",
+        "tonalRamp": [
+          "#080c0a",
+          "#212724",
+          "#3c4440",
+          "#5a645f",
+          "#7b8580",
+          "#9ea8a3",
+          "#c3cbc7",
+          "#eaf0ed"
+        ]
+      },
+      "night-moss": {
+        "role": "neutral",
+        "displayName": "Night Moss",
+        "canonical": "#a9bdb4",
+        "purpose": "Secondary text (dark).",
+        "tonalRamp": [
+          "#060d0a",
+          "#1d2823",
+          "#384640",
+          "#55665e",
+          "#75877f",
+          "#99a9a2",
+          "#bfcdc7",
+          "#e6f2ec"
+        ]
+      },
+      "night-lichen": {
+        "role": "neutral",
+        "displayName": "Night Lichen",
+        "canonical": "#8fa39a",
+        "purpose": "Placeholders (dark).",
+        "tonalRamp": [
+          "#060d0a",
+          "#1d2823",
+          "#384640",
+          "#54665e",
+          "#75877f",
+          "#99a9a2",
+          "#bfcdc7",
+          "#e6f2ec"
+        ]
+      },
+      "night-teal-ink": {
         "role": "primary",
-        "displayName": "Signal Indigo Night",
+        "displayName": "Night Teal Ink",
+        "canonical": "#5ec9b8",
+        "purpose": "Accent text and focus ring (dark).",
         "tonalRamp": [
-          "#1e1b4b",
-          "#312e81",
-          "#3730a3",
-          "#4338ca",
-          "#4f46e5",
-          "#6366f1",
-          "#a5b4fc",
-          "#e0e7ff"
+          "#00120d",
+          "#002f27",
+          "#005045",
+          "#007265",
+          "#2c9586",
+          "#65b6a9",
+          "#95d9cc",
+          "#c5fcf1"
         ]
       },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Paper",
+      "night-success": {
+        "role": "status",
+        "displayName": "Night Success",
+        "canonical": "#6ee7b7",
+        "purpose": "Contact form success text (dark).",
         "tonalRamp": [
-          "#18181b",
-          "#27272a",
-          "#3f3f46",
-          "#52525b",
-          "#71717a",
-          "#a1a1aa",
-          "#e4e4e7",
-          "#f4f4f5"
+          "#001304",
+          "#00311a",
+          "#005233",
+          "#00764f",
+          "#199970",
+          "#5dba94",
+          "#90dcbb",
+          "#c1ffe2"
         ]
       },
-      "bench-black": {
-        "role": "neutral",
-        "displayName": "Bench Black",
+      "night-danger": {
+        "role": "status",
+        "displayName": "Night Danger",
+        "canonical": "#fca5a5",
+        "purpose": "Contact form error text (dark).",
         "tonalRamp": [
-          "#18181b",
-          "#27272a",
-          "#3f3f46",
-          "#52525b",
-          "#71717a",
-          "#a1a1aa",
-          "#e4e4e7",
-          "#f4f4f5"
-        ]
-      },
-      "bench-panel": {
-        "role": "neutral",
-        "displayName": "Bench Panel",
-        "tonalRamp": [
-          "#18181b",
-          "#27272a",
-          "#3f3f46",
-          "#52525b",
-          "#71717a",
-          "#a1a1aa",
-          "#e4e4e7",
-          "#f4f4f5"
-        ]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "tonalRamp": [
-          "#18181b",
-          "#27272a",
-          "#3f3f46",
-          "#52525b",
-          "#71717a",
-          "#a1a1aa",
-          "#e4e4e7",
-          "#f4f4f5"
-        ]
-      },
-      "ink-inverse": {
-        "role": "neutral",
-        "displayName": "Ink Inverse",
-        "tonalRamp": [
-          "#18181b",
-          "#27272a",
-          "#3f3f46",
-          "#52525b",
-          "#71717a",
-          "#a1a1aa",
-          "#e4e4e7",
-          "#f4f4f5"
-        ]
-      },
-      "graphite": {
-        "role": "neutral",
-        "displayName": "Graphite",
-        "tonalRamp": [
-          "#18181b",
-          "#27272a",
-          "#3f3f46",
-          "#52525b",
-          "#71717a",
-          "#a1a1aa",
-          "#e4e4e7",
-          "#f4f4f5"
-        ]
-      },
-      "graphite-light": {
-        "role": "neutral",
-        "displayName": "Graphite Light",
-        "tonalRamp": [
-          "#18181b",
-          "#27272a",
-          "#3f3f46",
-          "#52525b",
-          "#71717a",
-          "#a1a1aa",
-          "#e4e4e7",
-          "#f4f4f5"
-        ]
-      },
-      "pencil": {
-        "role": "neutral",
-        "displayName": "Pencil",
-        "tonalRamp": [
-          "#18181b",
-          "#27272a",
-          "#3f3f46",
-          "#52525b",
-          "#71717a",
-          "#a1a1aa",
-          "#e4e4e7",
-          "#f4f4f5"
-        ]
-      },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Rule",
-        "tonalRamp": [
-          "#18181b",
-          "#27272a",
-          "#3f3f46",
-          "#52525b",
-          "#71717a",
-          "#a1a1aa",
-          "#e4e4e7",
-          "#f4f4f5"
-        ]
-      },
-      "rule-strong": {
-        "role": "neutral",
-        "displayName": "Rule Strong",
-        "tonalRamp": [
-          "#18181b",
-          "#27272a",
-          "#3f3f46",
-          "#52525b",
-          "#71717a",
-          "#a1a1aa",
-          "#e4e4e7",
-          "#f4f4f5"
-        ]
-      },
-      "rule-dark": {
-        "role": "neutral",
-        "displayName": "Rule Dark",
-        "tonalRamp": [
-          "#18181b",
-          "#27272a",
-          "#3f3f46",
-          "#52525b",
-          "#71717a",
-          "#a1a1aa",
-          "#e4e4e7",
-          "#f4f4f5"
-        ]
-      },
-      "rule-dark-strong": {
-        "role": "neutral",
-        "displayName": "Rule Dark Strong",
-        "tonalRamp": [
-          "#18181b",
-          "#27272a",
-          "#3f3f46",
-          "#52525b",
-          "#71717a",
-          "#a1a1aa",
-          "#e4e4e7",
-          "#f4f4f5"
-        ]
-      },
-      "surface-tint": {
-        "role": "neutral",
-        "displayName": "Surface Tint",
-        "tonalRamp": [
-          "#18181b",
-          "#27272a",
-          "#3f3f46",
-          "#52525b",
-          "#71717a",
-          "#a1a1aa",
-          "#e4e4e7",
-          "#f4f4f5"
-        ]
-      },
-      "success": {
-        "role": "feedback",
-        "displayName": "Success",
-        "tonalRamp": [
-          "#022c22",
-          "#064e3b",
-          "#065f46",
-          "#047857",
-          "#059669",
-          "#10b981",
-          "#6ee7b7",
-          "#d1fae5"
-        ]
-      },
-      "error": {
-        "role": "feedback",
-        "displayName": "Error",
-        "tonalRamp": [
-          "#450a0a",
-          "#7f1d1d",
-          "#991b1b",
-          "#b91c1c",
-          "#dc2626",
-          "#ef4444",
-          "#fca5a5",
-          "#fee2e2"
+          "#1e0003",
+          "#411316",
+          "#672d2f",
+          "#90484a",
+          "#b56a6a",
+          "#d59090",
+          "#f4b7b6",
+          "#ffe0df"
         ]
       }
     },
     "typographyMeta": {
+      "display-tablet": {
+        "displayName": "Display (640px+)",
+        "purpose": "Hero headline from 640px to 1023px."
+      },
+      "display-phone": {
+        "displayName": "Display (phone)",
+        "purpose": "Hero headline below 640px."
+      },
+      "title-featured": {
+        "displayName": "Featured Title",
+        "purpose": "Featured project title and dialog title."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "First sentence of the About bio, in Forest Ink."
+      },
       "display": {
         "displayName": "Display",
-        "purpose": "Hero name only."
+        "purpose": "Hero headline from 1024px; steps down to display-tablet and display-phone."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section titles."
+        "purpose": "Section titles; 1.875rem, 2.25rem from 640px."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Project names, timeline headings, wordmark."
+        "purpose": "Card and column headings."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Descriptions and long copy."
-      },
-      "body-small": {
-        "displayName": "Body Small",
-        "purpose": "Card descriptions and dialog copy."
-      },
-      "meta": {
-        "displayName": "Meta",
-        "purpose": "Timeline date ranges."
+        "purpose": "Bios and descriptions in Moss, measure near 65ch."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Buttons, form labels, nav links."
+        "purpose": "Buttons, nav links, form labels, chips, dates, skill group labels (Inter 600, Moss)."
       }
     },
     "shadows": [
       {
-        "name": "card-rest",
-        "value": "0 1px 2px 0 rgb(0 0 0 / 0.03)",
-        "purpose": "Faint resting shadow on project cards, always with the border."
+        "name": "raised-lg",
+        "value": "10px 10px 20px var(--shade-dark), -10px -10px 20px var(--shade-light)",
+        "purpose": "Section cards, nav bar, portrait disc. Below 640px: 6px 6px 12px / -6px -6px 12px."
       },
       {
-        "name": "card-hover",
-        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
-        "purpose": "Project card hover lift (black/40 in dark mode)."
+        "name": "raised",
+        "value": "5px 5px 10px var(--shade-control), -5px -5px 10px var(--shade-light), inset 0 0 0 var(--shade-dark), inset 0 0 0 var(--shade-light)",
+        "purpose": "Pills, icon circles, linked skill chips at rest."
       },
       {
-        "name": "dialog-backdrop",
-        "value": "rgb(0 0 0 / 0.6) + blur(4px)",
-        "purpose": "Backdrop behind the project dialog."
+        "name": "inset",
+        "value": "0 0 0 var(--shade-control), 0 0 0 var(--shade-light), inset 5px 5px 10px var(--shade-dark), inset -5px -5px 10px var(--shade-light)",
+        "purpose": "Tiles, wells, badges, confirmation panel, and raised buttons while hovered or pressed."
       },
       {
-        "name": "focus-ring-input",
-        "value": "0 0 0 2px rgb(99 102 241 / 0.2)",
-        "purpose": "Focused input ring."
+        "name": "field",
+        "value": "inset 5px 5px 10px var(--shade-dark), inset -5px -5px 10px var(--shade-light), inset var(--well-edge)",
+        "purpose": "Form inputs (Tailwind shadow-field). --well-edge is 0 0 0 1px #6f847a in light (3.1:1), 0 0 0 1px #64786f in dark (3.6:1)."
+      },
+      {
+        "name": "raised-accent",
+        "value": "5px 5px 10px var(--shade-control), -5px -5px 10px var(--shade-light), inset 0 0 0 var(--accent-deep), inset 0 0 0 var(--accent-glow)",
+        "purpose": "Teal pill at rest."
+      },
+      {
+        "name": "pressed-accent",
+        "value": "0 0 0 var(--shade-control), 0 0 0 var(--shade-light), inset 3px 3px 6px var(--accent-deep), inset -3px -3px 6px var(--accent-glow)",
+        "purpose": "Teal pill hovered or pressed; active nav link."
+      },
+      {
+        "name": "inset-sm",
+        "value": "inset 2px 2px 4px var(--shade-dark), inset -2px -2px 4px var(--shade-light)",
+        "purpose": "Tech-stack chips and non-interactive skill chips (Tailwind shadow-inset-sm)."
       },
       {
         "name": "dialog",
-        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
-        "purpose": "Open project dialog."
+        "value": "0 25px 50px -12px rgb(10 24 20 / 0.45)",
+        "purpose": "Project details dialog only (Tailwind shadow-dialog). It sits over a dimmed backdrop rgb(10 24 20 / 0.55), where the light half of a soft shadow pair would glow, so it is the one plain drop shadow."
       }
     ],
     "motion": [
       {
-        "name": "ease-standard",
-        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
-        "purpose": "Default for colour, border and lift transitions."
+        "name": "press",
+        "value": "box-shadow, background-color, color 200ms (Tailwind default ease)",
+        "purpose": "Raised to inset (or pressed-accent) on hover and click."
       },
       {
         "name": "screenshot-zoom",
-        "value": "500ms ease-out scale(1.03)",
-        "purpose": "Project screenshot zoom on card hover. Off under prefers-reduced-motion."
+        "value": "transform 500ms ease-out, scale 1.03",
+        "purpose": "Project screenshot on card hover; disabled under prefers-reduced-motion."
       },
       {
         "name": "scroll",
         "value": "scroll-behavior: smooth",
-        "purpose": "Anchor navigation."
+        "purpose": "Anchor navigation; auto under prefers-reduced-motion."
+      },
+      {
+        "name": "tooltip-fade",
+        "value": "opacity 200ms",
+        "purpose": "Hero social name tooltip on hover and focus-visible."
       }
     ],
+    "focus": {
+      "value": "outline: 2px solid var(--color-focus); outline-offset: 3px",
+      "purpose": "Every interactive element via :focus-visible."
+    },
     "breakpoints": [
       {
         "name": "sm",
-        "value": "640px"
+        "value": "640px",
+        "purpose": "Hero action pills share a row and socials take their own row below this; raised-lg shrinks to 6px/12px below this."
       },
       {
         "name": "md",
-        "value": "768px"
+        "value": "768px",
+        "purpose": "Hero goes side by side; cards split into 5-column grids."
       },
       {
         "name": "lg",
-        "value": "1024px"
+        "value": "1024px",
+        "purpose": "Hero display reaches 4.25rem; featured project goes side by side."
       }
     ]
   },
@@ -393,149 +566,137 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Main call to action: Contact me, Send message.",
-      "html": "<button class=\"ds-btn-primary\">Contact me</button>",
-      "css": ".ds-btn-primary{font-family: Inter, system-ui, sans-serif;background:#4f46e5;color:#fff;border:none;border-radius:9999px;padding:12px 24px;font-size:.875rem;font-weight:500;cursor:pointer;transition:background .15s cubic-bezier(.4,0,.2,1)}.ds-btn-primary:hover{background:#4338ca}.ds-btn-primary:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-btn-primary:active{background:#3730a3}.ds-btn-primary:disabled{opacity:.6}"
+      "description": "Teal pill for the main action; sinks into the accent on hover and click.",
+      "html": "<div class=\"ds-ground\"><button class=\"ds-btn-primary\">Contact me</button></div>",
+      "css": ":host{--color-surface:#dce6e1;--shade-dark:#afc1b9;--shade-light:#f7fffb;--shade-control:#9db1a7;--color-well:#dce6e1;--well-edge:0 0 0 1px #6f847a;--color-plate:#f4f8f6;--color-ink:#15302a;--color-muted:#40564d;--color-hint:#54675e;--color-accent:#0f766e;--color-accent-hover:#115e59;--color-accent-ink:#115e59;--color-focus:#0f766e;--accent-deep:#0a5650;--accent-glow:#169a90;--shadow-raised-lg:10px 10px 20px var(--shade-dark),-10px -10px 20px var(--shade-light);--shadow-raised:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--shade-dark),inset 0 0 0 var(--shade-light);--shadow-inset:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light);--shadow-raised-accent:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--accent-deep),inset 0 0 0 var(--accent-glow);--shadow-pressed-accent:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 3px 3px 6px var(--accent-deep),inset -3px -3px 6px var(--accent-glow);--shadow-field:inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light),inset var(--well-edge);--shadow-inset-sm:inset 2px 2px 4px var(--shade-dark),inset -2px -2px 4px var(--shade-light);} .ds-ground{background:var(--color-surface);padding:32px;}.ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:9999px;font:600 14px/20px Inter,system-ui,sans-serif;min-height:44px;box-sizing:border-box;padding:12px 28px;cursor:pointer;transition:box-shadow .2s,background-color .2s,color .2s;background:var(--color-accent);color:#fff;box-shadow:var(--shadow-raised-accent);} .ds-btn-primary:hover,.ds-btn-primary:active{background:var(--color-accent-hover);box-shadow:var(--shadow-pressed-accent);} .ds-btn-primary:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;}"
     },
     {
-      "name": "Outline Button",
+      "name": "Secondary Button",
       "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Secondary action: Download CV.",
-      "html": "<a class=\"ds-btn-outline\" href=\"#\">Download CV</a>",
-      "css": ".ds-btn-outline{font-family: Inter, system-ui, sans-serif;display:inline-block;background:transparent;color:#18181b;border:1px solid #d4d4d8;border-radius:9999px;padding:12px 24px;font-size:.875rem;font-weight:500;text-decoration:none;transition:border-color .15s}.ds-btn-outline:hover{border-color:#18181b}.ds-btn-outline:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-btn-outline:active{background:#f4f4f5}"
+      "refersTo": "button-secondary",
+      "description": "Raised clay pill for secondary actions; eases to inset on hover and click.",
+      "html": "<div class=\"ds-ground\"><a href=\"#\" class=\"ds-btn-secondary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg> Download CV</a></div>",
+      "css": ":host{--color-surface:#dce6e1;--shade-dark:#afc1b9;--shade-light:#f7fffb;--shade-control:#9db1a7;--color-well:#dce6e1;--well-edge:0 0 0 1px #6f847a;--color-plate:#f4f8f6;--color-ink:#15302a;--color-muted:#40564d;--color-hint:#54675e;--color-accent:#0f766e;--color-accent-hover:#115e59;--color-accent-ink:#115e59;--color-focus:#0f766e;--accent-deep:#0a5650;--accent-glow:#169a90;--shadow-raised-lg:10px 10px 20px var(--shade-dark),-10px -10px 20px var(--shade-light);--shadow-raised:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--shade-dark),inset 0 0 0 var(--shade-light);--shadow-inset:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light);--shadow-raised-accent:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--accent-deep),inset 0 0 0 var(--accent-glow);--shadow-pressed-accent:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 3px 3px 6px var(--accent-deep),inset -3px -3px 6px var(--accent-glow);--shadow-field:inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light),inset var(--well-edge);--shadow-inset-sm:inset 2px 2px 4px var(--shade-dark),inset -2px -2px 4px var(--shade-light);} .ds-ground{background:var(--color-surface);padding:32px;}.ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:9999px;font:600 14px/20px Inter,system-ui,sans-serif;min-height:44px;box-sizing:border-box;padding:12px 28px;cursor:pointer;transition:box-shadow .2s,background-color .2s,color .2s;text-decoration:none;background:var(--color-surface);color:var(--color-ink);box-shadow:var(--shadow-raised);} .ds-btn-secondary:hover,.ds-btn-secondary:active{box-shadow:var(--shadow-inset);} .ds-btn-secondary:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;}"
     },
     {
-      "name": "Solid Ink Button",
+      "name": "Icon Circle",
       "kind": "button",
-      "refersTo": "button-solid-ink",
-      "description": "Live site: the main action on every project; inverts in dark mode.",
-      "html": "<a class=\"ds-btn-ink\" href=\"#\">Live site</a>",
-      "css": ".ds-btn-ink{display:inline-flex;text-decoration:none;font-family: Inter, system-ui, sans-serif;background:#18181b;color:#fff;border:none;border-radius:9999px;padding:8px 16px;font-size:.875rem;font-weight:500;cursor:pointer;transition:background .15s}.ds-btn-ink:hover{background:#3f3f46}.ds-btn-ink:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-btn-ink:active{background:#27272a}"
-    },
-    {
-      "name": "Link Pill",
-      "kind": "chip",
-      "refersTo": "link-pill",
-      "description": "Source code link with icon.",
-      "html": "<a class=\"ds-pill\" href=\"#\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/><path d=\"M15 3h6v6\"/><path d=\"M10 14L21 3\"/></svg>Source code</a>",
-      "css": ".ds-pill{font-family: Inter, system-ui, sans-serif;display:inline-flex;align-items:center;gap:8px;color:#18181b;border:1px solid #d4d4d8;border-radius:9999px;padding:8px 16px;font-size:.875rem;font-weight:500;text-decoration:none;transition:color .15s,border-color .15s}.ds-pill:hover{border-color:#6366f1;color:#4f46e5}.ds-pill:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-pill:active{background:#e0e7ff}"
-    },
-    {
-      "name": "Skill Tile",
-      "kind": "card",
-      "refersTo": "skill-tile",
-      "description": "Icon plus display name in a bordered, content-sized tile. Not interactive.",
-      "html": "<div class=\"ds-skill\"><span class=\"ds-skill-badge\">NJ</span><span>Next.js</span></div>",
-      "css": ".ds-skill{font-family: Inter, system-ui, sans-serif;display:inline-flex;align-items:center;gap:16px;border:1px solid #e4e4e7;border-radius:12px;padding:10px 16px 10px 12px;color:#18181b;font-weight:500;}.ds-skill-badge{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:8px;background:#e0e7ff;color:#4338ca;font-size:.75rem;font-weight:600}"
-    },
-    {
-      "name": "Project Card",
-      "kind": "card",
-      "refersTo": "project-card",
-      "description": "Signature component: screenshot, title, clamped description, actions.",
-      "html": "<article class=\"ds-card\"><div class=\"ds-card-shot\"></div><div class=\"ds-card-body\"><h3 class=\"ds-card-title\">Bike Rental Service</h3><p class=\"ds-card-desc\">Authentication, bike management, booking, coupons and payment integration.</p><div class=\"ds-card-actions\"><button class=\"ds-card-btn\">Details</button></div></div></article>",
-      "css": ".ds-card{font-family: Inter, system-ui, sans-serif;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e4e4e7;border-radius:16px;background:#fff;color:#18181b;max-width:360px;box-shadow:0 1px 2px 0 rgb(0 0 0/.03);transition:box-shadow .15s}.ds-card:hover{box-shadow:0 10px 15px -3px rgb(0 0 0/.1),0 4px 6px -4px rgb(0 0 0/.1)}.ds-card:focus-within{outline:2px solid #6366f1;outline-offset:2px}.ds-card-shot{aspect-ratio:16/9;background:#f4f4f5}.ds-card-body{padding:24px}.ds-card-title{margin:0;font-size:1.125rem;font-weight:600}.ds-card-desc{margin:8px 0 0;font-size:.875rem;line-height:1.625;color:#52525b}.ds-card-actions{margin-top:20px}.ds-card-btn{font-family: Inter, system-ui, sans-serif;background:#18181b;color:#fff;border:none;border-radius:9999px;padding:8px 16px;font-size:.875rem;font-weight:500;cursor:pointer}.ds-card-btn:hover{background:#3f3f46}.ds-card-btn:active{background:#27272a}"
-    },
-    {
-      "name": "Text Input",
-      "kind": "input",
-      "refersTo": "input",
-      "description": "Contact form field with label above.",
-      "html": "<label class=\"ds-label\">Email<input class=\"ds-input\" type=\"email\"></label>",
-      "css": ".ds-label{font-family: Inter, system-ui, sans-serif;display:block;font-size:.875rem;font-weight:500;color:#18181b}.ds-input{font-family: Inter, system-ui, sans-serif;display:block;box-sizing:border-box;margin-top:4px;width:100%;border:1px solid #d4d4d8;border-radius:8px;background:transparent;padding:10px 16px;font-size:1rem;outline:none;transition:border-color .15s,box-shadow .15s}.ds-input:hover{border-color:#a1a1aa}.ds-input:focus-visible,.ds-input:focus{border-color:#6366f1;box-shadow:0 0 0 2px rgb(99 102 241/.2)}.ds-input:active{border-color:#6366f1}"
+      "refersTo": "icon-button",
+      "description": "Raised clay circle for theme toggle, menu, close and social links.",
+      "html": "<div class=\"ds-ground\"><button class=\"ds-icon-btn\" aria-label=\"Toggle theme\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg></button></div>",
+      "css": ":host{--color-surface:#dce6e1;--shade-dark:#afc1b9;--shade-light:#f7fffb;--shade-control:#9db1a7;--color-well:#dce6e1;--well-edge:0 0 0 1px #6f847a;--color-plate:#f4f8f6;--color-ink:#15302a;--color-muted:#40564d;--color-hint:#54675e;--color-accent:#0f766e;--color-accent-hover:#115e59;--color-accent-ink:#115e59;--color-focus:#0f766e;--accent-deep:#0a5650;--accent-glow:#169a90;--shadow-raised-lg:10px 10px 20px var(--shade-dark),-10px -10px 20px var(--shade-light);--shadow-raised:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--shade-dark),inset 0 0 0 var(--shade-light);--shadow-inset:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light);--shadow-raised-accent:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--accent-deep),inset 0 0 0 var(--accent-glow);--shadow-pressed-accent:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 3px 3px 6px var(--accent-deep),inset -3px -3px 6px var(--accent-glow);--shadow-field:inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light),inset var(--well-edge);--shadow-inset-sm:inset 2px 2px 4px var(--shade-dark),inset -2px -2px 4px var(--shade-light);} .ds-ground{background:var(--color-surface);padding:32px;}.ds-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:none;border-radius:9999px;background:var(--color-surface);color:var(--color-muted);box-shadow:var(--shadow-raised);cursor:pointer;transition:box-shadow .2s,color .2s;} .ds-icon-btn:hover,.ds-icon-btn:active{color:var(--color-ink);box-shadow:var(--shadow-inset);} .ds-icon-btn:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;}"
     },
     {
       "name": "Navigation Bar",
       "kind": "nav",
-      "refersTo": "nav-bar",
-      "description": "Sticky glass header with wordmark and anchor links.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\">Jamil<span>.</span></a><div><a class=\"ds-nav-link\" aria-current=\"location\" href=\"#\">Projects</a><a class=\"ds-nav-link\" href=\"#\">About</a><a class=\"ds-nav-cta\" href=\"#\">Contact</a></div></nav>",
-      "css": ".ds-nav{font-family: Inter, system-ui, sans-serif;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 24px;background:rgb(255 255 255/.8);backdrop-filter:blur(8px);border-bottom:1px solid rgb(228 228 231/.7)}.ds-nav-mark{font-size:1.125rem;font-weight:600;letter-spacing:-.025em;color:#18181b;text-decoration:none}.ds-nav-mark span{color:#6366f1}.ds-nav-link{border-radius:6px;padding:8px 12px;font-size:.875rem;color:#52525b;text-decoration:none;transition:color .15s}.ds-nav-link:hover{color:#18181b}.ds-nav-link:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-nav-link:active{color:#4f46e5}.ds-nav-link[aria-current]{color:#18181b;font-weight:500}.ds-nav-cta{margin-left:4px;border-radius:9999px;background:#4f46e5;color:#fff;padding:8px 16px;font-size:.875rem;font-weight:500;text-decoration:none}.ds-nav-cta:hover{background:#4338ca}.ds-nav-cta:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-nav-cta:active{background:#3730a3}"
+      "refersTo": "nav-link",
+      "description": "Floating raised bar; links press in on hover; the current section is pressed into the accent.",
+      "html": "<div class=\"ds-ground\"><nav class=\"ds-nav\"><a href=\"#\" class=\"ds-logo\">Jamil<span>.</span></a><a href=\"#\" class=\"ds-nav-link ds-active\" aria-current=\"location\">Projects</a><a href=\"#\" class=\"ds-nav-link\">About</a><a href=\"#\" class=\"ds-nav-link\">Skills</a><a href=\"#\" class=\"ds-nav-link\">Contact</a></nav></div>",
+      "css": ":host{--color-surface:#dce6e1;--shade-dark:#afc1b9;--shade-light:#f7fffb;--shade-control:#9db1a7;--color-well:#dce6e1;--well-edge:0 0 0 1px #6f847a;--color-plate:#f4f8f6;--color-ink:#15302a;--color-muted:#40564d;--color-hint:#54675e;--color-accent:#0f766e;--color-accent-hover:#115e59;--color-accent-ink:#115e59;--color-focus:#0f766e;--accent-deep:#0a5650;--accent-glow:#169a90;--shadow-raised-lg:10px 10px 20px var(--shade-dark),-10px -10px 20px var(--shade-light);--shadow-raised:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--shade-dark),inset 0 0 0 var(--shade-light);--shadow-inset:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light);--shadow-raised-accent:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--accent-deep),inset 0 0 0 var(--accent-glow);--shadow-pressed-accent:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 3px 3px 6px var(--accent-deep),inset -3px -3px 6px var(--accent-glow);--shadow-field:inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light),inset var(--well-edge);--shadow-inset-sm:inset 2px 2px 4px var(--shade-dark),inset -2px -2px 4px var(--shade-light);} .ds-ground{background:var(--color-surface);padding:24px;} .ds-nav{display:flex;align-items:center;gap:4px;padding:8px 16px;border-radius:20px;background:var(--color-surface);box-shadow:var(--shadow-raised-lg);font-family:Inter,system-ui,sans-serif;} .ds-logo{margin-right:auto;padding:8px 12px;font:700 18px/28px 'Space Grotesk',Inter,sans-serif;letter-spacing:-0.025em;color:var(--color-ink);text-decoration:none;} .ds-logo span{color:var(--color-accent-ink);} .ds-nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:9999px;font-size:14px;font-weight:500;color:var(--color-muted);text-decoration:none;transition:box-shadow .2s,background-color .2s,color .2s;} .ds-nav-link:hover,.ds-nav-link:active{color:var(--color-ink);box-shadow:var(--shadow-inset);} .ds-nav-link.ds-active{background:var(--color-accent);color:#fff;box-shadow:var(--shadow-pressed-accent);} .ds-nav-link:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;} .ds-logo:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;}"
     },
     {
-      "name": "Section Header",
-      "kind": "custom",
-      "refersTo": "",
-      "description": "Bare headline; opens every section. No label above it.",
-      "html": "<header class=\"ds-sec\"><h2 class=\"ds-sec-title\">Selected projects</h2></header>",
-      "css": ".ds-sec{font-family: Inter, system-ui, sans-serif;}.ds-sec-title{margin:0;font-size:1.875rem;font-weight:600;letter-spacing:-.025em;color:#18181b;text-wrap:balance}"
+      "name": "Section Card with Inset Tiles",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Raised 34px slab holding inset fact tiles.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-card\"><h3 class=\"ds-title\">Experience</h3><ol class=\"ds-list\"><li class=\"ds-tile\"><p class=\"ds-date\">May 2024 – Now</p><p class=\"ds-head\">Software Developer</p><p class=\"ds-sub\">FreelanceHub (BD) Ltd.</p></li></ol></div></div>",
+      "css": ":host{--color-surface:#dce6e1;--shade-dark:#afc1b9;--shade-light:#f7fffb;--shade-control:#9db1a7;--color-well:#dce6e1;--well-edge:0 0 0 1px #6f847a;--color-plate:#f4f8f6;--color-ink:#15302a;--color-muted:#40564d;--color-hint:#54675e;--color-accent:#0f766e;--color-accent-hover:#115e59;--color-accent-ink:#115e59;--color-focus:#0f766e;--accent-deep:#0a5650;--accent-glow:#169a90;--shadow-raised-lg:10px 10px 20px var(--shade-dark),-10px -10px 20px var(--shade-light);--shadow-raised:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--shade-dark),inset 0 0 0 var(--shade-light);--shadow-inset:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light);--shadow-raised-accent:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--accent-deep),inset 0 0 0 var(--accent-glow);--shadow-pressed-accent:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 3px 3px 6px var(--accent-deep),inset -3px -3px 6px var(--accent-glow);--shadow-field:inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light),inset var(--well-edge);--shadow-inset-sm:inset 2px 2px 4px var(--shade-dark),inset -2px -2px 4px var(--shade-light);} .ds-ground{background:var(--color-surface);padding:32px;font-family:Inter,system-ui,sans-serif;color:var(--color-ink);} .ds-card{border-radius:34px;background:var(--color-surface);box-shadow:var(--shadow-raised-lg);padding:32px;} .ds-title{margin:0;font:700 20px/28px 'Space Grotesk',Inter,sans-serif;} .ds-list{list-style:none;margin:24px 0 0;padding:0;} .ds-tile{border-radius:16px;box-shadow:var(--shadow-inset);padding:16px 20px;} .ds-tile p{margin:0;} .ds-date{font-size:14px;font-weight:600;color:var(--color-accent-ink);font-variant-numeric:tabular-nums;} .ds-head{margin-top:6px!important;font-weight:600;} .ds-sub{margin-top:2px!important;font-size:14px;color:var(--color-muted);}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Inset well for form input with Lichen placeholder.",
+      "html": "<div class=\"ds-ground\"><label class=\"ds-label\">Message<textarea class=\"ds-field\" rows=\"3\" placeholder=\"What are you building, and when do you need it?\"></textarea></label></div>",
+      "css": ":host{--color-surface:#dce6e1;--shade-dark:#afc1b9;--shade-light:#f7fffb;--shade-control:#9db1a7;--color-well:#dce6e1;--well-edge:0 0 0 1px #6f847a;--color-plate:#f4f8f6;--color-ink:#15302a;--color-muted:#40564d;--color-hint:#54675e;--color-accent:#0f766e;--color-accent-hover:#115e59;--color-accent-ink:#115e59;--color-focus:#0f766e;--accent-deep:#0a5650;--accent-glow:#169a90;--shadow-raised-lg:10px 10px 20px var(--shade-dark),-10px -10px 20px var(--shade-light);--shadow-raised:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--shade-dark),inset 0 0 0 var(--shade-light);--shadow-inset:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light);--shadow-raised-accent:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--accent-deep),inset 0 0 0 var(--accent-glow);--shadow-pressed-accent:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 3px 3px 6px var(--accent-deep),inset -3px -3px 6px var(--accent-glow);--shadow-field:inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light),inset var(--well-edge);--shadow-inset-sm:inset 2px 2px 4px var(--shade-dark),inset -2px -2px 4px var(--shade-light);} .ds-ground{background:var(--color-surface);padding:32px;font-family:Inter,system-ui,sans-serif;} .ds-label{display:block;font-size:14px;font-weight:500;color:var(--color-ink);} .ds-field{display:block;width:100%;box-sizing:border-box;margin-top:8px;border:none;border-radius:14px;background:var(--color-well);color:var(--color-ink);box-shadow:var(--shadow-field);padding:12px 16px;font:400 16px/24px Inter,system-ui,sans-serif;resize:vertical;} .ds-field::placeholder{color:var(--color-hint);} .ds-field:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;}"
+    },
+    {
+      "name": "Skill Chip",
+      "kind": "chip",
+      "refersTo": "skill-chip",
+      "description": "Flat small-inset pill: logo on a light plate (initials fallback shown) and the name. Non-interactive, so never raised.",
+      "html": "<div class=\"ds-ground\"><span class=\"ds-chip\"><span class=\"ds-plate\" aria-hidden=\"true\"><span class=\"ds-initials\">NJ</span></span>Next.js</span></div>",
+      "css": ":host{--color-surface:#dce6e1;--shade-dark:#afc1b9;--shade-light:#f7fffb;--shade-control:#9db1a7;--color-well:#dce6e1;--well-edge:0 0 0 1px #6f847a;--color-plate:#f4f8f6;--color-ink:#15302a;--color-muted:#40564d;--color-hint:#54675e;--color-accent:#0f766e;--color-accent-hover:#115e59;--color-accent-ink:#115e59;--color-focus:#0f766e;--accent-deep:#0a5650;--accent-glow:#169a90;--shadow-raised-lg:10px 10px 20px var(--shade-dark),-10px -10px 20px var(--shade-light);--shadow-raised:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--shade-dark),inset 0 0 0 var(--shade-light);--shadow-inset:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light);--shadow-raised-accent:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--accent-deep),inset 0 0 0 var(--accent-glow);--shadow-pressed-accent:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 3px 3px 6px var(--accent-deep),inset -3px -3px 6px var(--accent-glow);--shadow-field:inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light),inset var(--well-edge);--shadow-inset-sm:inset 2px 2px 4px var(--shade-dark),inset -2px -2px 4px var(--shade-light);} .ds-ground{background:var(--color-surface);padding:32px;font-family:Inter,system-ui,sans-serif;} .ds-chip{display:inline-flex;align-items:center;gap:10px;border-radius:9999px;padding:8px 16px 8px 8px;font-size:14px;font-weight:600;color:var(--color-ink);box-shadow:var(--shadow-inset-sm);} .ds-plate{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9999px;background:var(--color-plate);overflow:hidden;} .ds-initials{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9999px;background:var(--color-accent);color:#fff;font-size:12px;font-weight:600;}"
+    },
+    {
+      "name": "Linked Skill Chip",
+      "kind": "chip",
+      "refersTo": "skill-chip-link",
+      "description": "Raised 44px link pill with a teal project count; jumps to Projects and filters the grid. Used only when a project lists the skill in its stack.",
+      "html": "<div class=\"ds-ground\"><a href=\"#\" class=\"ds-chip-link\"><span class=\"ds-plate\" aria-hidden=\"true\"></span>React<span class=\"ds-count\">3</span></a></div>",
+      "css": ":host{--color-surface:#dce6e1;--shade-dark:#afc1b9;--shade-light:#f7fffb;--shade-control:#9db1a7;--color-well:#dce6e1;--well-edge:0 0 0 1px #6f847a;--color-plate:#f4f8f6;--color-ink:#15302a;--color-muted:#40564d;--color-hint:#54675e;--color-accent:#0f766e;--color-accent-hover:#115e59;--color-accent-ink:#115e59;--color-focus:#0f766e;--accent-deep:#0a5650;--accent-glow:#169a90;--shadow-raised-lg:10px 10px 20px var(--shade-dark),-10px -10px 20px var(--shade-light);--shadow-raised:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--shade-dark),inset 0 0 0 var(--shade-light);--shadow-inset:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light);--shadow-raised-accent:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--accent-deep),inset 0 0 0 var(--accent-glow);--shadow-pressed-accent:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 3px 3px 6px var(--accent-deep),inset -3px -3px 6px var(--accent-glow);--shadow-field:inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light),inset var(--well-edge);--shadow-inset-sm:inset 2px 2px 4px var(--shade-dark),inset -2px -2px 4px var(--shade-light);} .ds-ground{background:var(--color-surface);padding:32px;font-family:Inter,system-ui,sans-serif;} .ds-chip-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;border-radius:9999px;padding:6px 12px 6px 8px;font-size:14px;font-weight:600;color:var(--color-ink);text-decoration:none;box-shadow:var(--shadow-raised);transition:box-shadow .2s;} .ds-chip-link:hover,.ds-chip-link:active{box-shadow:var(--shadow-inset);} .ds-plate{width:28px;height:28px;border-radius:9999px;background:var(--color-plate);} .ds-count{border-radius:9999px;background:var(--color-accent);color:#fff;padding:2px 8px;font-size:12px;font-variant-numeric:tabular-nums;} .ds-chip-link:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;}"
     },
     {
       "name": "Text Button",
       "kind": "button",
       "refersTo": "button-text",
-      "description": "Opens a project's dialog: 'All N features'.",
-      "html": "<button class=\"ds-btn-text\">All 9 features</button>",
-      "css": ".ds-btn-text{font-family: Inter, system-ui, sans-serif;background:none;border:none;border-radius:9999px;padding:8px 16px;font-size:.875rem;font-weight:500;color:#52525b;text-decoration:underline;text-decoration-color:#d4d4d8;text-underline-offset:4px;cursor:pointer;transition:color .15s}.ds-btn-text:hover{color:#18181b;text-decoration-color:#18181b}.ds-btn-text:focus-visible{outline:2px solid #6366f1;outline-offset:2px}.ds-btn-text:active{color:#09090b}"
+      "description": "Quiet accent-ink action with a chevron that opens the project dialog.",
+      "html": "<div class=\"ds-ground\"><button class=\"ds-text-btn\">See all 8 features <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"9 18 15 12 9 6\"/></svg></button></div>",
+      "css": ":host{--color-surface:#dce6e1;--shade-dark:#afc1b9;--shade-light:#f7fffb;--shade-control:#9db1a7;--color-well:#dce6e1;--well-edge:0 0 0 1px #6f847a;--color-plate:#f4f8f6;--color-ink:#15302a;--color-muted:#40564d;--color-hint:#54675e;--color-accent:#0f766e;--color-accent-hover:#115e59;--color-accent-ink:#115e59;--color-focus:#0f766e;--accent-deep:#0a5650;--accent-glow:#169a90;--shadow-raised-lg:10px 10px 20px var(--shade-dark),-10px -10px 20px var(--shade-light);--shadow-raised:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--shade-dark),inset 0 0 0 var(--shade-light);--shadow-inset:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light);--shadow-raised-accent:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--accent-deep),inset 0 0 0 var(--accent-glow);--shadow-pressed-accent:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 3px 3px 6px var(--accent-deep),inset -3px -3px 6px var(--accent-glow);--shadow-field:inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light),inset var(--well-edge);--shadow-inset-sm:inset 2px 2px 4px var(--shade-dark),inset -2px -2px 4px var(--shade-light);} .ds-ground{background:var(--color-surface);padding:32px;} .ds-text-btn{display:inline-flex;align-items:center;gap:4px;min-height:44px;border:none;background:none;border-radius:9999px;padding:0 8px;font:600 14px/20px Inter,system-ui,sans-serif;color:var(--color-accent-ink);text-underline-offset:4px;cursor:pointer;} .ds-text-btn:hover{text-decoration:underline;} .ds-text-btn:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px;}"
+    },
+    {
+      "name": "Availability Badge",
+      "kind": "chip",
+      "refersTo": "status-badge",
+      "description": "Inset pill with a teal dot stating availability for roles and freelance work.",
+      "html": "<div class=\"ds-ground\"><p class=\"ds-badge\"><span class=\"ds-dot\" aria-hidden=\"true\"></span>Open to roles and freelance work</p></div>",
+      "css": ":host{--color-surface:#dce6e1;--shade-dark:#afc1b9;--shade-light:#f7fffb;--shade-control:#9db1a7;--color-well:#dce6e1;--well-edge:0 0 0 1px #6f847a;--color-plate:#f4f8f6;--color-ink:#15302a;--color-muted:#40564d;--color-hint:#54675e;--color-accent:#0f766e;--color-accent-hover:#115e59;--color-accent-ink:#115e59;--color-focus:#0f766e;--accent-deep:#0a5650;--accent-glow:#169a90;--shadow-raised-lg:10px 10px 20px var(--shade-dark),-10px -10px 20px var(--shade-light);--shadow-raised:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--shade-dark),inset 0 0 0 var(--shade-light);--shadow-inset:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light);--shadow-raised-accent:5px 5px 10px var(--shade-control),-5px -5px 10px var(--shade-light),inset 0 0 0 var(--accent-deep),inset 0 0 0 var(--accent-glow);--shadow-pressed-accent:0 0 0 var(--shade-control),0 0 0 var(--shade-light),inset 3px 3px 6px var(--accent-deep),inset -3px -3px 6px var(--accent-glow);--shadow-field:inset 5px 5px 10px var(--shade-dark),inset -5px -5px 10px var(--shade-light),inset var(--well-edge);--shadow-inset-sm:inset 2px 2px 4px var(--shade-dark),inset -2px -2px 4px var(--shade-light);} .ds-ground{background:var(--color-surface);padding:32px;font-family:Inter,system-ui,sans-serif;} .ds-badge{display:inline-flex;align-items:center;gap:10px;margin:0;border-radius:9999px;padding:8px 16px;font-size:14px;font-weight:500;color:var(--color-ink);box-shadow:var(--shadow-inset);} .ds-dot{width:8px;height:8px;border-radius:9999px;background:var(--color-accent);}"
     }
   ],
   "narrative": {
-    "northStar": "The Workbench",
-    "overview": "The site is a tidy workbench where finished, working apps are laid out for inspection. Surfaces stay calm and honest: plain paper white in light mode and bench black in dark mode, divided by thin rules instead of decoration. Whatever sits on the bench (a project screenshot, a timeline entry, a skill) is the subject, and the chrome around it recedes. The workbench idea follows from the product's claim that Jamil ships complete apps. Visitors are meant to pick up each piece, open its details, and follow it to the live site or the source code.\n\nOne accent colour does all the signalling. Signal Indigo marks where to go next: the primary buttons, the Contact pill in the nav, the email link, feature bullets and the timeline dots. Everything else is a ramp of neutral greys, so the accent never competes with itself. Type is one family, Inter, at a small set of sizes with tight tracking on headings, which reads as competent and unfussy.\n\nDepth today is mostly flat, with structure carried by one-pixel borders and a shadow that appears only when you hover over a project card. The confirmed direction is **softly layered**. Future work may give cards and dialogs gentle resting shadows, as long as borders still define the structure.",
+    "northStar": "The Moulded Sage",
+    "overview": "The whole page is one block of sage clay. The ground and every element on it are the same colour (#DCE6E1), and nothing is drawn on top of it: no borders, no tinted panels, no hairlines. A thing exists because the clay was pressed up into it (raised) or pressed down into it (inset), and the only evidence of either is a pair of soft shadows, one dark from the lower right and one light from the upper left. One teal accent is the only colour that is not clay, and it is spent on the actions that matter.\n\nThe world refuses the category default for developer portfolios: white cards with hairline borders, glassy sticky navigation, and an indigo accent on zinc. It also refuses decoration for its own sake. Depth has a job: raised means \"you can press this\" (or, for the big slabs, \"this is a thing to look at\"), inset means \"this holds something\" (a field, a tile of facts, a screenshot set into a card). Buttons physically answer a press by sinking into the surface, and anything that cannot be pressed stays flat or inset.\n\nLight and dark ship together. The dark theme is the same material in a night-green clay (#1C2622), with the same shadow logic and the same teal accent.",
     "keyCharacteristics": [
-      "One sans family (Inter) throughout, with tight tracking on headings.",
-      "A single accent (Signal Indigo) on neutral zinc greys.",
-      "Thin rules (1px) define every container. There are no filled panels on the page background.",
-      "Pills for actions, and rounded rectangles for content containers.",
-      "Full light and dark parity: every colour has a dark-mode counterpart.",
-      "Narrow centred column (1024px) with generous vertical rhythm (80px between sections).",
-      "The work comes first: projects follow the hero, and the first one is featured."
+      "One material: page and every element share the surface colour; depth comes from dual shadows.",
+      "No borders, no tinted backgrounds, no gradients on surfaces. Two narrow exceptions: the dark-theme field edge and the light plate behind tech logos.",
+      "Two depth states, raised and inset, with a third (pressed into the accent) for the selected or primary action.",
+      "Pills for every action, every control at least 44px tall; large 34px slabs for section cards; 14 to 16px wells and tiles inside them.",
+      "Space Grotesk 700 headlines over Inter body text."
     ],
     "rules": [
       {
-        "name": "The One Signal Rule",
-        "body": "Indigo is the only chromatic colour outside form feedback, including status such as availability. If a screen needs a second hue to make sense, the hierarchy is wrong.",
+        "name": "The One Clay Rule",
+        "body": "Every element is filled with the surface colour or with Deep Teal; the only other fills are the dark-theme field well, the logo plate and the ink tooltip. If a panel needs a different background or a border to be seen, its shadow is wrong.",
         "section": "colors"
       },
       {
-        "name": "The Dark Twin Rule",
-        "body": "Every colour ships with a `dark:` counterpart. A colour with no dark-mode value is a bug.",
+        "name": "The Readable Teal Rule",
+        "body": "Teal fills use #0F766E with white text; teal text uses the `accent-ink` token (#115E59 light, #5EC9B8 dark). Never set small text in #0F766E on the clay.",
         "section": "colors"
       },
       {
-        "name": "The Swap-in-One-Place Rule",
-        "body": "The accent is the `accent` palette in `tailwind.config.js` (an alias for Tailwind's indigo). Always reference `accent-*`, never `indigo-*`, so the whole site can be recoloured in one line.",
-        "section": "colors"
+        "name": "The Matching Layers Rule",
+        "body": "Raised, inset, raised-accent and pressed-accent each list exactly four layers in the same order (two outer, two inset), so a button eases from raised to pressed over 200ms instead of snapping. A new shadow that a control moves between must keep that shape.",
+        "section": "elevation"
       },
       {
-        "name": "The Bare Headline Rule",
-        "body": "A section opens with its headline alone (the `Section` component). Never put a small label, kicker or eyebrow above a heading.",
-        "section": "typography"
-      },
-      {
-        "name": "The Clean Wrap Rule",
-        "body": "Headings use balanced wrapping and running text uses pretty wrapping (set globally in `globals.css`), so no heading ends on a stub and no paragraph ends on one word.",
-        "section": "typography"
-      },
-      {
-        "name": "The Soft Layer Rule",
-        "body": "The confirmed direction is softly layered. Future work may give cards and dialogs gentle resting shadows (low, diffuse, neutral black at 10% opacity or less), but always alongside the border, never instead of it. A heavy or coloured shadow breaks the workbench calm.",
+        "name": "The Up Means Touchable Rule",
+        "body": "At control scale, raised means pressable. A chip, badge or tile that does nothing sits flat or inset; a field is never raised; a button never rests inset. Only the large slabs (cards, nav bar, portrait disc) are raised without being pressable.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** let the work lead: screenshots, project names and live links are the loudest things on the page.",
-      "**Do** use Signal Indigo (`accent-600`, and `accent-400` in dark mode) for exactly one job: showing where to act or look next.",
-      "**Do** keep the projects directly after the hero, with the first one featured full width.",
-      "**Do** rely on the global Signal Indigo Bright focus ring (`:focus-visible` in `globals.css`); don't override it per component.",
-      "**Do** give every colour a `dark:` counterpart.",
-      "**Do** outline containers with 1px Rule borders, and pair any future resting shadow with that border.",
-      "**Do** use pills (fully rounded) for actions and 12px or 16px rounded rectangles for content containers.",
-      "**Do** open every section with a bare headline from `Section`.",
-      "**Do** keep transitions short (150ms, Tailwind's default easing). Reserve the slow 500ms move for the screenshot zoom, and switch it off under reduced motion.",
-      "**Do** design every section so it still reads well when its API data is missing."
+      "Do fill every element with the surface colour (#DCE6E1 light, #1C2622 dark) and give it depth with a shadow pair.",
+      "Do raise only what can be pressed (plus the large slabs); keep non-interactive chips flat with the small inset shadow.",
+      "Do use the Control Shadow (#9DB1A7 light, #0D1310 dark) for the lower-right shade of controls, and Sage Shadow for slabs and inset pairs.",
+      "Do let raised buttons ease into the inset shadow on hover and click over 200ms, and keep the four-layer shadow shape so the transition interpolates.",
+      "Do use #0F766E only as a fill with white text, and the accent-ink token (#115E59 light, #5EC9B8 dark) for any teal text.",
+      "Do keep placeholders at #54675E or darker so they pass 4.5:1 on the clay.",
+      "Do give fields the field shadow and well colour, so they stay visible in dark mode.",
+      "Do make every interactive control at least 44px tall, inline text links included.",
+      "Do shrink the large shadow to 6px offset and 12px blur below 640px so slabs don't crowd the edges of a narrow screen.",
+      "Do show the technology logo on its light plate in skill chips.",
+      "Do keep the 2px focus outline in the focus colour on every interactive element."
     ],
     "donts": [
-      "**Don't** add a second accent hue or use raw `indigo-*` classes. Go through `accent-*`.",
-      "**Don't** fill panels with colour on the page background. Structure comes from rules and white space.",
-      "**Don't** use heavy, coloured or stacked shadows.",
-      "**Don't** introduce a second typeface or decorative display type.",
-      "**Don't** use square-cornered buttons or mix pill and rectangular actions in one group.",
-      "**Don't** put a label, kicker or eyebrow above a heading.",
-      "**Don't** give non-interactive elements hover effects.",
-      "**Don't** publish a phone number, street or village address, age or nationality (see PRODUCT.md).",
-      "**Don't** write component CSS files. Use Tailwind utilities only."
+      "Don't add borders, hairlines, or tinted or white panel backgrounds to separate content.",
+      "Don't set small text in #0F766E on the clay; it is 4.3:1.",
+      "Don't introduce a second accent colour or use gradients on surfaces.",
+      "Don't rest a button in the inset state, raise a form field, or raise a chip that does nothing.",
+      "Don't use a plain drop shadow anywhere except the dialog over its dimmed backdrop.",
+      "Don't add an accent dot to skill chips; the logo is the marker.",
+      "Don't set skill group labels in the display face.",
+      "Don't display the phone number, home address, age, nationality or interests, even though the API returns them."
     ]
   }
 }

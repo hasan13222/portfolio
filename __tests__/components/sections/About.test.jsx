@@ -11,9 +11,9 @@ describe("About", () => {
     expect(screen.getByText(/Couldn.t load this section/)).toBeInTheDocument();
   });
 
-  it("titles the section 'Experience and background' with no label above it", () => {
+  it("titles the section 'About' with no label above it", () => {
     const { container } = render(<About personal={personal} education={[]} experience={[]} />);
-    expect(screen.getByRole("heading", { level: 2, name: "Experience and background" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "About" })).toBeInTheDocument();
     expect(container.querySelector("section > p")).not.toBeInTheDocument();
   });
 
@@ -23,12 +23,13 @@ describe("About", () => {
     expect(screen.queryByText(personal.title)).not.toBeInTheDocument();
   });
 
-  it("shows only location (city), email and freelance availability", () => {
+  it("shows only location (city and country) and timezone", () => {
     render(<About personal={{ ...personal, address: "East Ilisha, Bhola Sadar, Bhola.", phone: "0123" }} education={[]} experience={[]} />);
-    expect(term("Location").nextElementSibling).toHaveTextContent(/^Bhola$/);
-    expect(screen.getByRole("link", { name: personal.email })).toHaveAttribute("href", `mailto:${personal.email}`);
-    expect(term("Freelance").nextElementSibling).toHaveTextContent("Available");
-    for (const hidden of ["Phone", "Address", "Age", "Nationality", "Interest", "Study", "Degree"]) {
+    expect(term("Location").nextElementSibling).toHaveTextContent(/^Bhola, Bangladesh$/);
+    expect(term("Timezone").nextElementSibling).toHaveTextContent("GMT+6");
+    // Email and availability live in the hero and Contact, not repeated here.
+    expect(screen.queryByRole("link", { name: personal.email })).not.toBeInTheDocument();
+    for (const hidden of ["Email", "Freelance", "Phone", "Address", "Age", "Nationality", "Interest", "Study", "Degree"]) {
       expect(term(hidden)).not.toBeInTheDocument();
     }
     expect(screen.queryByText(/East Ilisha/)).not.toBeInTheDocument();
@@ -61,7 +62,7 @@ describe("About", () => {
     const heading = screen.getByRole("heading", { level: 3, name: "Experience" });
     const companies = within(heading.parentElement)
       .getAllByRole("listitem")
-      .map((li) => li.querySelector("p.font-medium").textContent);
+      .map((li) => li.querySelectorAll("p")[2].textContent); // [dates, role, company]
     expect(companies).toEqual(["Now Co", "Mid Co", "Old Co"]);
     expect(screen.getByText("May 2024 – Present")).toBeInTheDocument();
     expect(screen.getByText("Aug 2020 – Apr 2021")).toBeInTheDocument();
@@ -77,5 +78,28 @@ describe("About", () => {
     render(<About personal={personal} education={[]} experience={experience} />);
     expect(screen.queryByRole("heading", { level: 3, name: "Education" })).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Experience" })).toBeInTheDocument();
+  });
+
+  it("sets the bio's first sentence as a lead, followed by the rest", () => {
+    render(<About personal={{ ...personal, description: "I build complete apps. Auth, payments and dashboards." }} education={[]} experience={[]} />);
+    expect(screen.getByText("I build complete apps.")).toHaveClass("text-ink");
+    expect(screen.getByText("Auth, payments and dashboards.")).toHaveClass("text-muted");
+  });
+
+  it("leaves out location and timezone when there is no address", () => {
+    render(<About personal={{ ...personal, address: "" }} education={[]} experience={[]} />);
+    expect(term("Location")).not.toBeInTheDocument();
+    expect(term("Timezone")).not.toBeInTheDocument();
+  });
+
+  it("leads each job with the role, then the company; education leads with the institution", () => {
+    render(<About personal={null} education={education} experience={experience} />);
+    const job = within(screen.getByRole("heading", { level: 3, name: "Experience" }).parentElement).getByRole("listitem");
+    expect([...job.querySelectorAll("p")].map((p) => p.textContent).slice(1)).toEqual([
+      experience[0].designation,
+      experience[0].company,
+    ]);
+    const school = within(screen.getByRole("heading", { level: 3, name: "Education" }).parentElement).getByRole("listitem");
+    expect(school.querySelectorAll("p")[1]).toHaveTextContent(education[0].institution);
   });
 });
