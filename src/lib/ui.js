@@ -1,6 +1,9 @@
 // Sage soft-UI class recipes shared by the components. Tokens live in globals.css.
 
-const press = "transition-[box-shadow,background-color,color] duration-200";
+// clay-press (globals.css): raised controls ease box-shadow, background and colour over 200ms.
+// While the pointer light moves, idle controls follow it directly; the control being hovered,
+// pressed or just left keeps easing.
+const press = "clay-press";
 
 // Raised pill that presses in on hover, and deeper on click.
 export const raisedPill = `inline-flex items-center justify-center gap-2 rounded-full font-semibold text-ink shadow-raised ${press} hover:shadow-pressed active:shadow-pressed-deep`;

@@ -35,6 +35,13 @@ describe("Hero", () => {
     expect(delays[0]).toBe(0);
   });
 
+  it("marks the portrait disc for the breathing clay-light glow", () => {
+    render(<Hero summary={summary} />);
+    const disc = screen.getByAltText("Portrait of Jamil").parentElement.parentElement;
+    expect(disc).toHaveClass("clay-glow");
+    expect(disc).toHaveAttribute("data-glow");
+  });
+
   it("offers the CV as a labelled PDF download", () => {
     render(<Hero summary={null} />);
     const link = screen.getByRole("link", { name: cvLabel });

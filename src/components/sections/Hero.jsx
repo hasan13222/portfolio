@@ -103,7 +103,9 @@ export default function Hero({ summary, projects, freelance }) {
 
       {summary?.picture && (
         <div
-          className={`shrink-0 rounded-full p-2 shadow-raised [grid-area:pic] sm:mb-10 sm:p-5 sm:shadow-raised-lg lg:mb-0 ${mould(0).className}`}
+          // clay-glow: the disc's highlight breathes slowly (globals.css; paused off screen by GlowPause).
+          data-glow=""
+          className={`clay-glow shrink-0 rounded-full p-2 shadow-raised [grid-area:pic] sm:mb-10 sm:p-5 sm:shadow-raised-lg lg:mb-0 ${mould(0).className}`}
           style={mould(0).style}
         >
           <div className={`rounded-full p-1.5 shadow-inset sm:p-3.5 ${mould(200).className}`} style={mould(200).style}>

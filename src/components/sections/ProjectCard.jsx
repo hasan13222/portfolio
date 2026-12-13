@@ -3,6 +3,7 @@ import { useId, useRef } from "react";
 import Image from "next/image";
 import { FiArrowUpRight, FiChevronRight, FiGithub, FiX } from "react-icons/fi";
 import { projectTransitionName } from "@/lib/motion";
+import { LIGHT_QUERY } from "@/lib/pointer";
 import { newTabNote } from "@/lib/site";
 import { parseStack } from "@/lib/skills";
 import { accentPill, card, raisedCircle, raisedPill } from "@/lib/ui";
@@ -15,6 +16,37 @@ export function parseFeatures(features) {
 }
 
 export { parseStack };
+
+// Where a pointer at (x, y) sits inside a box, as object-position percentages (0% is the
+// left or top edge, 100% the right or bottom), rounded to 0.1%.
+export function panPosition(x, y, rect) {
+  const pct = (offset, size) => (size ? Math.round(Math.min(1, Math.max(0, offset / size)) * 1000) / 10 : 0);
+  return { x: pct(x - rect.left, rect.width), y: pct(y - rect.top, rect.height) };
+}
+
+// Moving a mouse over a screenshot pans it toward the part under the pointer, showing what the
+// left-top crop hides; leaving eases it back. Only the image moves, never the card. Off for touch,
+// and under reduced motion (LIGHT_QUERY is the same check the pointer light uses).
+function usePan() {
+  const frame = useRef(0);
+  const onPointerMove = (e) => {
+    if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+    if (!window.matchMedia?.(LIGHT_QUERY).matches) return;
+    const el = e.currentTarget;
+    const { x, y } = panPosition(e.clientX, e.clientY, el.getBoundingClientRect());
+    window.cancelAnimationFrame(frame.current);
+    frame.current = window.requestAnimationFrame(() => {
+      el.style.setProperty("--px", `${x}%`);
+      el.style.setProperty("--py", `${y}%`);
+    });
+  };
+  const onPointerLeave = (e) => {
+    window.cancelAnimationFrame(frame.current);
+    e.currentTarget.style.removeProperty("--px");
+    e.currentTarget.style.removeProperty("--py");
+  };
+  return { onPointerMove, onPointerLeave };
+}
 
 function StackList({ stack }) {
   return (
@@ -64,6 +96,7 @@ export default function ProjectCard({ project, featured = false, hiddenOnPhone =
   const features = parseFeatures(project.features);
   const stack = parseStack(project.stack);
   const highlights = featured ? features.slice(0, 3) : [];
+  const pan = usePan();
 
   // Lock page scroll while the dialog is open; onClose also fires for Esc.
   const open = () => {
@@ -90,14 +123,14 @@ export default function ProjectCard({ project, featured = false, hiddenOnPhone =
     >
       {project.picture && (
         <div className={`w-full shrink-0 rounded-tile p-2.5 shadow-inset ${featured ? "lg:w-3/5 lg:self-center" : "self-start"}`}>
-          <div className="aspect-[16/10] overflow-hidden rounded-well">
+          <div className="aspect-[16/10] overflow-hidden rounded-well" {...pan}>
             <Image
               src={project.picture}
               alt={`Screenshot of ${project.name}`}
               width={featured ? 960 : 640}
               height={featured ? 600 : 400}
               priority={featured}
-              className="h-full w-full object-cover object-left-top transition duration-500 dark:brightness-90 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              className="h-full w-full object-cover [object-position:var(--px,0%)_var(--py,0%)] [transition:transform_500ms_ease-out,object-position_600ms_cubic-bezier(0.16,1,0.3,1)] dark:brightness-90 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           </div>
         </div>

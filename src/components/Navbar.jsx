@@ -77,7 +77,7 @@ export default function Navbar() {
 
   // Nav pills sit flat on the bar, press in on hover; the current section is pressed into the accent.
   const linkClass = (href) =>
-    `inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-[box-shadow,background-color,color] duration-200 ${
+    `inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium clay-press ${
       isActive(href)
         ? "bg-accent text-white shadow-pressed-accent"
         : "text-muted hover:text-ink hover:shadow-pressed active:shadow-pressed-deep"
