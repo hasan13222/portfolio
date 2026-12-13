@@ -174,158 +174,36 @@ components:
 
 # Design System: Jamil — Full Stack Web Developer
 
-## Overview
-
-**Creative North Star: "The Moulded Sage"**
-
-The whole page is one block of sage clay. The ground and every element on it are the same colour (#DCE6E1), and nothing is drawn on top of it: no borders, no tinted panels, no hairlines. A thing exists because the clay was pressed up into it (raised) or pressed down into it (inset), and the only evidence of either is a pair of soft shadows, one dark from the lower right and one light from the upper left. One teal accent is the only colour that is not clay, and it is spent on the actions that matter.
-
-The world refuses the category default for developer portfolios: white cards with hairline borders, glassy sticky navigation, and an indigo accent on zinc. It also refuses decoration for its own sake. Depth has a job: raised means "you can press this" (or, for the big slabs, "this is a thing to look at"), inset means "this holds something" (a field, a tile of facts, a screenshot set into a card). Buttons physically answer a press by sinking into the surface, and anything that cannot be pressed stays flat or inset.
-
-Light and dark ship together. The dark theme is the same material in a night-green clay (#1C2622), with the same shadow logic and the same teal accent.
-
-**Key Characteristics:**
-- One material: page and every element share the surface colour; depth comes from dual shadows.
-- No borders, no tinted backgrounds, no gradients on surfaces. Two narrow exceptions: the dark-theme field edge and the light plate behind tech logos.
-- Two depth states, raised and inset, with a third (pressed into the accent) for the selected or primary action.
-- Pills for every action, every control at least 44px tall; large 34px slabs for section cards; 14 to 16px wells and tiles inside them.
-- Space Grotesk 700 headlines over Inter body text.
-
-## Colors
-
-A single low-chroma sage family carries the page; one deep teal carries the action.
-
-### Primary
-- **Deep Teal** (#0F766E): fills for the primary action (Contact me, Send message, and Live site on the featured card and in the project dialog only), the active nav link, skill count badges, the availability dot, the success check circle, list bullets, skill initials badges, text selection, caret and native control accents. Always with white text on top (5.5:1), including selected text.
-- **Pressed Teal** (#115E59): the hover fill of a teal pill, and the colour of every piece of accent-coloured text on the light surface (subtitle, proof-line count, dates, email links, the details text button, the logo's full stop). It is 5.9:1 on the clay, where Deep Teal would be 4.3:1.
-- **Teal Shade / Teal Glow** (#0A5650 / #169A90): the inner dark and light shadow pair that makes a teal pill read as pressed in. Never used as fills or text.
-
-### Neutral
-- **Sage Clay** (#DCE6E1): the page and every element on it, including form fields in the light theme.
-- **Sage Shadow / Sage Highlight** (#AFC1B9 / #F7FFFB): the two halves of the slab and inset shadows. They are the way an edge is drawn.
-- **Control Shadow** (#9DB1A7): a deeper lower-right shade used only in the outer layers of control shadows (raised, raised-accent, and the zero outer layers of inset and pressed-accent), so pills and circles stand off the page more than slabs do.
-- **Logo Plate** (#F4F8F6, both themes): a light 28px disc behind each technology logo, so dark logos (Prisma, Node.js) and white-backed ones (Next.js) read in dark mode. Not a surface colour; never used for panels.
-- **Forest Ink** (#15302A): headings, body emphasis, labels, button text on clay, and the fill of the hero social tooltips (with clay text).
-- **Moss** (#40564D): secondary text, descriptions, skill group labels, inactive nav links, icon buttons at rest.
-- **Lichen** (#54675E): placeholders only (4.7:1 on the clay).
-- **Success Green / Danger Red** (#065F46 / #B91C1C): contact-form status text and per-field error messages.
-
-### Dark twin
-The `.dark` class swaps the neutrals for Night Clay (#1C2622), Night Shadow (#121916), Night Control Shadow (#0D1310), Night Highlight (#26332E), Night Ink (#E2EEE8), Night Moss (#A9BDB4) and Night Lichen (#8FA39A). Form fields sit deeper than the page in a Night Well (#151D1A) and carry a 1px inner edge in #64786F (3.6:1 against the well), so empty fields stay visible; light fields and controls carry a #6F847A edge (3.1:1). In dark mode raised controls carry a 1px #64786F inner ring, and project screenshots dim to 90% brightness so they don't outshine the headings. Accent text and the focus ring become Night Teal Ink (#5EC9B8); status text becomes #6EE7B7 and #FCA5A5. Deep Teal stays the fill colour in both themes, so white-on-teal pills look the same.
-
-### Named Rules
-**The One Clay Rule.** Every element is filled with the surface colour or with Deep Teal; the only other fills are the dark-theme field well, the logo plate and the ink tooltip. If a panel needs a different background or a border to be seen, its shadow is wrong.
-
-**The Readable Teal Rule.** Teal fills use #0F766E with white text; teal text uses the `accent-ink` token (#115E59 light, #5EC9B8 dark). Never set small text in #0F766E on the clay.
-
-## Typography
-
-**Display Font:** Space Grotesk 700 (via `next/font` as `--font-display`), falling back to Inter and system-ui. Applied to every h1 to h4 by the base layer, with balanced wrapping, and to the contact confirmation message. Its squared terminals give the soft clay something firm to push against.
-**Body Font:** Inter (via `next/font` as `--font-sans`), falling back to system-ui. Paragraphs and list items use pretty wrapping.
-
-### Hierarchy
-- **Display** (700, line-height 1.04, tracking -0.03em): the hero headline only, in three steps: 2.75rem on phones, 3.75rem from 640px, 4.25rem from 1024px.
-- **Headline** (700, 1.875rem, 2.25rem from 640px; tracking -0.025em): section titles. Each matches its nav label ("Projects", "About", "Skills", "Contact").
-- **Title** (700, tracking -0.025em): card and column headings at 1.25rem; the featured project and the dialog title at 1.5rem.
-- **Lead** (500, 1.125rem, line-height 1.625, Forest Ink): the first sentence of the About bio. The rest of the bio continues in Body, in Moss.
-- **Body** (400, 1rem, line-height 1.625; capped near 65ch with `max-w-prose` or `max-w-xl`): bios and descriptions, in Moss. Card descriptions drop to 0.875rem.
-- **Label** (500 to 600, 0.875rem): buttons, nav links, form labels, chips, dates, and skill group labels (Inter 600 in Moss, never the display face). Definition-list keys drop to 0.75rem at 500 in Moss. Numbers that count or date use tabular figures.
-- **Proof line** (600, 1rem, 1.125rem from 640px, Forest Ink with the count in accent ink): "N apps shipped and live: see the work" under the hero subtitle, linking to the projects.
-
-## Layout
-
-One centred column, 1024px wide (`max-w-5xl`), with 20px side padding on phones and 24px from 640px. Sections stack vertically with 64px top and bottom padding (80px from 640px) and a 32 to 40px gap between the section title and its content. Inside cards the padding is 24px on phones and 32 to 40px from 640px. Breakpoints are Tailwind's defaults: 640px, 768px, 1024px.
-
-- **Header:** sticky, with a clay band behind the floating bar so scrolled content never shows above it.
-- **Hero:** one grid with three arrangements, so the single portrait image moves rather than loading twice. Below 640px the text is left-aligned, the badge sits on top, and a 72px portrait sits beside the name, so the Projects heading and the top of the featured card show on a 390×844 screen. From 640px it stacks and centres with a 208px portrait above the text; from 1024px the 240px portrait sits to the right, text left.
-- **Cards:** split into 5-column grids from 768px (bio takes 3, facts take 2; contact text takes 2, the form takes 3).
-- **Projects:** a two-column grid from 640px. The featured project spans both columns; from 1024px its screenshot takes 3/5 of the width beside its text, and below that it stacks.
-
-Spacing is generous on purpose: shadows need room to fall. Neighbouring raised elements keep at least 12px between them (skill chips 12 to 16px, action pills 10 to 16px, cards 32 to 48px). Every interactive control, including inline text links, is at least 44px tall.
-
-## Elevation & Depth
-
-Depth is most of the vocabulary. Every soft shadow is a pair: a dark shade offset down and right, Sage Highlight offset up and left, at the same distance and blur.
-
-**Shadow Vocabulary**
-- **Raised large** (`10px 10px 20px` Sage Shadow, `-10px -10px 20px` highlight; 6px and 12px below 640px): section cards, the nav bar and the portrait disc from 640px (on phones the small portrait disc uses the raised shadow).
-- **Raised** (`5px 5px 10px` Control Shadow, `-5px -5px 10px` highlight, plus two zero inset layers and the control edge): pills, icon circles and linked skill chips at rest.
-- **Pressed** (two zero outer layers, plus `inset 5px 5px 10px` Sage Shadow, `inset -5px -5px 10px` highlight and the control edge; `shadow-pressed`): a clay control while hovered.
-- **Pressed deep** (two zero outer layers, plus `inset 7px 7px 14px` Control Shadow, `inset -4px -4px 8px` highlight and the control edge; `shadow-pressed-deep`): a clay control while clicked, so a press reads as more than a hover.
-- **Inset** (two zero outer layers in Control Shadow and highlight, plus `inset 5px 5px 10px` Sage Shadow and `inset -5px -5px 10px` highlight): fact tiles, screenshot wells, the availability badge, the portrait ring, and the contact confirmation panel.
-- **Field** (the inset pair plus an inset 1px well edge: #6F847A in light, 3.1:1, and #64786F in dark, 3.6:1 against the well; `shadow-field`): form inputs only.
-- **Control edge** (`--control-edge`): a 1px inner ring, #6F847A in light (3.1:1, where the shadow pair alone reaches only 1.8:1) and #64786F in dark (3.3:1, where night shadows alone are about 1.15:1). It is the last layer of raised, pressed and pressed deep.
-- **Raised accent** (the raised outer pair, plus two zero inset layers in Teal Shade and Teal Glow): a teal pill at rest.
-- **Pressed accent** (two zero outer layers, plus `inset 3px 3px 6px` Teal Shade and `inset -3px -3px 6px` Teal Glow): a teal pill while hovered or pressed, and the active nav link.
-- **Small inset** (`inset 2px 2px 4px` dark, `inset -2px -2px 4px` light; `shadow-inset-sm`): tech-stack chips on project cards and non-interactive skill chips.
-- **Dialog** (`0 25px 50px -12px` at rgb(10 24 20 / 0.45); `shadow-dialog`): the project details dialog only. It floats over a dimmed backdrop, where the light half of a soft shadow pair would glow, so it is the one place that uses a plain drop shadow.
-
-### Named Rules
-**The Matching Layers Rule.** Shadows a control moves between list the same layers in the same order, so it eases over 200ms instead of snapping: raised, pressed and pressed deep share five (two outer, two inset, the control edge); raised-accent and pressed-accent share four. A new shadow that a control moves between must keep that shape.
-
-**The Visible Edge Rule.** Every field and every control has a boundary of at least 3:1, in both themes, drawn as a 1px inner ring inside the shadow, never as a border. These are the only lines on the page.
-
-**The Up Means Touchable Rule.** At control scale, raised means pressable. A chip, badge or tile that does nothing sits flat or inset; a field is never raised; a button never rests inset. Only the large slabs (cards, nav bar, portrait disc) are raised without being pressable.
-
-## Shapes
-
-Every action is a full pill or a circle. Containers round in three steps: section cards and the dialog at 34px, the floating nav bar at 20px, inset tiles and screenshot wells at 16px, and form fields and the image inside a well at 14px. Screenshots sit inside an inset well with 10px of clay around them, at a fixed 16:10 ratio anchored to the top left, so imagery is set into the material rather than laid on it. There are no borders, apart from the dark-theme field edge; edges come from shadows.
-
-## Components
-
-### Buttons
-A press you can feel.
-- **Primary (teal pill):** Deep Teal fill, white Label text, raised-accent shadow, at least 44px tall (48px for the form submit), 14px by 20px padding in the hero (28px sides from 640px), 16px sides on project cards. On hover and click it darkens to Pressed Teal and sinks into the pressed-accent shadow. Disabled (sending) drops to 60% opacity with a not-allowed cursor.
-- **Secondary (clay pill):** clay fill, Forest Ink Label text, raised shadow, same sizes. It eases into the pressed shadow on hover and the deeper pressed shadow on click. Used for Download CV, Source code, Live site on grid cards (with a teal arrow), Show all projects, Show N more projects and Send another message.
-- **Text button:** accent-ink Label text with a trailing chevron, no fill or shadow, 44px tall, underlined on hover. Used for the quieter in-page project action, "See all N features" or "Details", which opens the dialog.
-- **Icon circle:** 44px clay circle (48px for the hero socials), Moss icon at rest, raised shadow; on hover the icon turns Forest Ink (hero socials turn accent ink) and the circle presses in. Used for the theme toggle, menu, close, and social links in the hero and footer. Hero socials, footer socials and the theme toggle show a small ink tooltip pill with their name on hover and keyboard focus (above the circle in the footer). Links that open a new tab say so to screen readers.
-- All raised controls transition `box-shadow`, `background-color` and `color` over 200ms.
-
-### Navigation
-A floating clay bar (20px radius, raised-large shadow) sticky 12 to 16px below the top of the viewport, over a clay band. Links read Projects, About, Skills, Contact. They are 44px pills that sit flat on the bar in Moss and press in on hover; the current section is pressed into the accent (Deep Teal fill, white text, pressed-accent shadow). The current section is the last one whose top has passed a line 30% down the viewport, worked out in one scroll handler, so it holds through the smooth scroll after a nav click. No link is active over the hero, and Contact becomes active at the bottom of the page. Below 640px the links fold into a menu button that opens them as a wrapped row of the same pills plus the CV download. A "Skip to projects" link (teal pill, top left) is the first Tab stop and stays hidden until focused.
-
-### Cards
-Section content lives on raised-large slabs at 34px radius. Project cards hold a 16:10 inset screenshot well, a Title, a three-line description, optional stack chips, the Live site and Source code pills and the details text button. The featured card puts the well beside the text from 1024px, centred against it, with three feature highlights. Below 640px the grid shows the featured card plus three, then a "Show N more projects" pill, which moves focus to the first card it reveals; hovering the card scales the screenshot to 103% over 500ms (off under reduced motion). The featured image loads with priority. The project dialog is a 34px clay slab opened as a native `<dialog>` over a dark green backdrop (rgb(10 24 20 / 0.55)) and lifted by the dialog drop shadow. It has a sticky clay header row (title and a 44px close circle), a 176px image well (224px from 640px), and focus moves to Close when it opens.
-
-### Inset tiles
-Fact tiles (Location as "City, Bangladesh", Timezone) and timeline entries (experience, education) are 16px-radius inset tiles with 16 to 20px padding. Timeline dates are accent-ink Label text with tabular figures. Experience entries lead with the job title, then the company; education leads with the institution. Availability and the email address are shown in the hero and Contact, not as tiles.
-
-### Inputs
-Form fields are 14px-radius wells (clay in light, Night Well in dark) with the field shadow, Forest Ink text, Lichen placeholders and 12px by 16px padding. Labels sit above in Label weight, under a Moss note, "All fields are required." The form validates itself: an invalid field gets `aria-invalid` and a Danger Red message beneath it linked with `aria-describedby`, and focus moves to the first invalid field. A send error appears inline beside the submit pill and is announced as an alert, since focus stays on the button. On success the form is replaced by an inset confirmation panel with a 44px Deep Teal check circle, a 1.5rem display-face "Thanks! Your message was sent." that takes focus, a Moss line, and a "Send another message" pill.
-
-### Chips and badges
-- **Skill chip:** a flat pill with the small inset shadow, holding the technology's logo on a 28px logo plate (or a 28px Deep Teal initials circle when no logo exists) and its name in Label weight. Skills sit on one raised slab as a single wrapped row of chips with no group headings: frontend first, then backend, data, and older tools (Sass, Bootstrap) last, each sorted by importance.
-- **Linked skill chip:** when a project lists the skill in its stack, the chip becomes a raised 44px pill with a white-on-teal count badge. It links to the projects and filters the grid, which then shows "Showing N projects built with X" and a "Show all projects" pill. No backend project lists a stack today, so every chip currently renders flat.
-- **Stack chip:** a small inset pill in 0.75rem Moss text.
-- **Availability badge:** an inset pill with an 8px Deep Teal dot, used in the hero and the contact card.
-
-### Footer
-"© YEAR Md. Jamil Hasan · Full Stack Developer" in Moss, with the name in Forest Ink semibold, beside a row of 44px social circles.
-
-### Focus
-Every interactive element shows one ring: a 2px solid outline in the focus colour (#0F766E light, #5EC9B8 dark) offset 3px. Shadows never stand in for focus.
-
-## Do's and Don'ts
-
-### Do:
-- **Do** fill every element with the surface colour (#DCE6E1 light, #1C2622 dark) and give it depth with a shadow pair.
-- **Do** raise only what can be pressed (plus the large slabs); keep non-interactive chips flat with the small inset shadow.
-- **Do** use the Control Shadow (#9DB1A7 light, #0D1310 dark) for the lower-right shade of controls, and Sage Shadow for slabs and inset pairs.
-- **Do** let raised buttons ease into the inset shadow on hover and click over 200ms, and keep the four-layer shadow shape so the transition interpolates.
-- **Do** use #0F766E only as a fill with white text, and the accent-ink token (#115E59 light, #5EC9B8 dark) for any teal text.
-- **Do** keep placeholders at #54675E or darker so they pass 4.5:1 on the clay.
-- **Do** give fields the field shadow and well colour, so they stay visible in dark mode.
-- **Do** make every interactive control at least 44px tall, inline text links included.
-- **Do** shrink the large shadow to 6px offset and 12px blur below 640px so slabs don't crowd the edges of a narrow screen.
-- **Do** show the technology logo on its light plate in skill chips.
-- **Do** keep the 2px focus outline in the focus colour on every interactive element.
-
-### Don't:
-- **Don't** add borders, hairlines, or tinted or white panel backgrounds to separate content.
-- **Don't** set small text in #0F766E on the clay; it is 4.3:1.
-- **Don't** introduce a second accent colour or use gradients on surfaces.
-- **Don't** rest a button in the inset state, raise a form field, or raise a chip that does nothing.
-- **Don't** use a plain drop shadow anywhere except the dialog over its dimmed backdrop.
-- **Don't** add an accent dot to skill chips; the logo is the marker.
-- **Don't** set skill group labels in the display face.
-- **Don't** display the phone number, home address, age, nationality or interests, even though the API returns them.
+<!-- impeccable:design-map -->
+Name: Jamil — Full Stack Web Developer
+Colors: primary: deep-teal #0f766e; neutral: sage-clay #dce6e1; status: success-green #065f46; primary: pressed-teal #115e59; primary: teal-shade #0a5650; primary: teal-glow #169a90 (+21 more in the sidecar)
+Fonts: Space Grotesk (display, display-tablet, display-phone, headline, title-featured, title); Inter (lead, body, label)
+Type sizes: display 4.25rem, display-tablet 3.75rem, display-phone 2.75rem, headline 2.25rem, title-featured 1.5rem, title 1.25rem, lead 1.125rem, body 1rem, label 0.875rem
+Spacing: tap 44px, tile-y 16px, tile-x 20px, card-sm 24px, card-lg 40px, section-sm 64px, section-lg 80px
+Radius: well 14px, tile 16px, bar 20px, card 34px, pill 9999px
+North Star: "The Moulded Sage"
+Rules:
+- The One Clay Rule. Every element is filled with the surface colour or with Deep Teal; the only other fills are the dark-theme field well, the logo plate and the ink tooltip.
+- The Readable Teal Rule. Teal fills use #0F766E with white text; teal text uses the `accent-ink` token (#115E59 light, #5EC9B8 dark).
+- The Matching Layers Rule. Shadows a control moves between list the same layers in the same order, so it eases over 200ms instead of snapping: raised, pressed and pressed deep share five (two outer, two inset, the control edge); raised-accent and pressed-accent share four.
+- The Visible Edge Rule. Every field and every control has a boundary of at least 3:1, in both themes, drawn as a 1px inner ring inside the shadow, never as a border.
+- The Up Means Touchable Rule. At control scale, raised means pressable.
+Elevation:
+- Raised large: 10px 10px 20px
+- Raised: 5px 5px 10px
+- Control edge: --control-edge
+- Small inset: inset 2px 2px 4px
+- Dialog: 0 25px 50px -12px
+- (+6 more)
+Don't:
+- Don't add borders, hairlines, or tinted or white panel backgrounds to separate content.
+- Don't set small text in #0F766E on the clay; it is 4.3:1.
+- Don't introduce a second accent colour or use gradients on surfaces.
+- Don't rest a button in the inset state, raise a form field, or raise a chip that does nothing.
+- Don't use a plain drop shadow anywhere except the dialog over its dimmed backdrop.
+- Don't add an accent dot to skill chips; the logo is the marker.
+- Don't set skill group labels in the display face.
+- Don't display the phone number, home address, age, nationality or interests, even though the API returns them.
+Components (17): Buttons, Navigation, Cards, Inset tiles, Inputs, Chips and badges, Footer, Focus, Primary Button, Secondary Button, Icon Circle, Navigation Bar, Text Field, Skill Chip, Linked Skill Chip, Text Button, Availability Badge
+Map: src/lib/motion.js
+Full: .impeccable/design-full.md (read a section when you need its detail)
