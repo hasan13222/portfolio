@@ -1,12 +1,13 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import ProjectCard from "@/components/sections/ProjectCard";
+import ProjectCard, { parseFeatures, parseStack } from "@/components/sections/ProjectCard";
 import { projects } from "@tests/fixtures";
 
 const [full, minimal] = projects;
 
 // The dialog is closed by default, so query it (and its contents) with { hidden: true }.
 const getDialog = (container) => container.querySelector("dialog");
+const openButton = (name) => screen.getByRole("button", { name: new RegExp(`of ${name}$`) });
 
 afterEach(() => {
   document.body.style.overflow = "";
@@ -19,26 +20,40 @@ describe("ProjectCard", () => {
     expect(screen.getByAltText(`Screenshot of ${full.name}`)).toBeInTheDocument();
   });
 
+  it("names the open button after the feature count, or 'Details' without features", () => {
+    const { unmount } = render(<ProjectCard project={full} />);
+    expect(openButton(full.name)).toHaveAccessibleName(`All 3 features of ${full.name}`);
+    unmount();
+    render(<ProjectCard project={minimal} />);
+    expect(openButton(minimal.name)).toHaveAccessibleName(`Details of ${minimal.name}`);
+  });
+
   it("opens the details dialog and locks page scroll", async () => {
     const user = userEvent.setup();
     const { container } = render(<ProjectCard project={full} />);
     const dialog = getDialog(container);
     expect(dialog.open).toBe(false);
 
-    await user.click(screen.getByRole("button", { name: "Details" }));
+    await user.click(openButton(full.name));
 
     expect(dialog.open).toBe(true);
     expect(document.body.style.overflow).toBe("hidden");
   });
 
-  it("does nothing when Details is clicked while already open", async () => {
+  it("labels the dialog with the project's title", () => {
+    const { container } = render(<ProjectCard project={full} />);
+    const labelId = getDialog(container).getAttribute("aria-labelledby");
+    expect(labelId).toBeTruthy();
+    expect(document.getElementById(labelId)).toHaveTextContent(full.name);
+  });
+
+  it("does nothing when opened while already open", async () => {
     const user = userEvent.setup();
     const { container } = render(<ProjectCard project={full} />);
-    const dialog = getDialog(container);
-    const showModal = jest.spyOn(dialog, "showModal");
+    const showModal = jest.spyOn(getDialog(container), "showModal");
 
-    await user.click(screen.getByRole("button", { name: "Details" }));
-    await user.click(screen.getByRole("button", { name: "Details" }));
+    await user.click(openButton(full.name));
+    await user.click(openButton(full.name));
 
     expect(showModal).toHaveBeenCalledTimes(1);
   });
@@ -48,7 +63,7 @@ describe("ProjectCard", () => {
     const { container } = render(<ProjectCard project={full} />);
     const dialog = getDialog(container);
 
-    await user.click(screen.getByRole("button", { name: "Details" }));
+    await user.click(openButton(full.name));
     await user.click(within(dialog).getByRole("button", { name: "Close" }));
 
     expect(dialog.open).toBe(false);
@@ -59,7 +74,7 @@ describe("ProjectCard", () => {
     const user = userEvent.setup();
     const { container } = render(<ProjectCard project={full} />);
     const dialog = getDialog(container);
-    await user.click(screen.getByRole("button", { name: "Details" }));
+    await user.click(openButton(full.name));
 
     fireEvent.click(within(dialog).getByText("Features"));
     expect(dialog.open).toBe(true);
@@ -69,24 +84,68 @@ describe("ProjectCard", () => {
     expect(document.body.style.overflow).toBe("");
   });
 
-  it("splits features on the _b separator", () => {
+  it("lists every feature in the dialog", () => {
     const { container } = render(<ProjectCard project={full} />);
-    const items = within(getDialog(container)).getAllByRole("listitem", { hidden: true });
-    expect(items.map((li) => li.textContent)).toEqual(["Cart and checkout", "Stripe payments", "Admin dashboard"]);
+    const dialog = getDialog(container);
+    const list = within(dialog).getByText("Features").nextElementSibling;
+    expect([...list.querySelectorAll("li")].map((li) => li.textContent)).toEqual([
+      "Cart and checkout",
+      "Stripe payments",
+      "Admin dashboard",
+    ]);
   });
 
-  it("shows the live and source links when present", () => {
+  it("shows up to four feature highlights on a featured card only", () => {
+    const many = { ...full, features: "a_b b_b c_b d_b e" };
+    const { container, rerender } = render(<ProjectCard project={many} featured />);
+    const card = container.querySelector("article");
+    const outsideDialog = () => [...card.querySelectorAll(":scope > div li")].map((li) => li.textContent);
+    expect(outsideDialog()).toEqual(["a", "b", "c", "d"]);
+
+    rerender(<ProjectCard project={many} />);
+    expect(outsideDialog()).toEqual([]);
+  });
+
+  it("shows the live site and source code on the card and in the dialog", () => {
     const { container } = render(<ProjectCard project={full} />);
-    expect(screen.getByRole("link", { name: "Live" })).toHaveAttribute("href", full.live_link);
+    const card = container.querySelector("article > div:not(:first-child)");
+    expect(within(card).getByRole("link", { name: "Live site" })).toHaveAttribute("href", full.live_link);
+    expect(within(card).getByRole("link", { name: "Source code" })).toHaveAttribute("href", full.code_link);
     const dialog = within(getDialog(container));
     expect(dialog.getByRole("link", { name: "Live site", hidden: true })).toHaveAttribute("href", full.live_link);
     expect(dialog.getByRole("link", { name: "Source code", hidden: true })).toHaveAttribute("href", full.code_link);
   });
 
-  it("leaves out links, screenshot and features when the project has none", () => {
+  it("shows the stack when the project has one", () => {
+    render(<ProjectCard project={{ ...full, stack: "Next.js, MongoDB" }} />);
+    expect(screen.getAllByRole("list", { name: "Built with", hidden: true })).toHaveLength(2);
+    expect(screen.getAllByText("MongoDB", { selector: "li" }).length).toBeGreaterThan(0);
+  });
+
+  it("leaves out links, screenshot, stack and features when the project has none", () => {
     const { container } = render(<ProjectCard project={minimal} />);
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Built with", hidden: true })).not.toBeInTheDocument();
     expect(within(getDialog(container)).queryByText("Features")).not.toBeInTheDocument();
+  });
+});
+
+describe("parseFeatures", () => {
+  it("splits on _b and drops blanks", () => {
+    expect(parseFeatures(" a _b _b b ")).toEqual(["a", "b"]);
+  });
+  it.each([undefined, null, 3])("returns [] for %p", (value) => {
+    expect(parseFeatures(value)).toEqual([]);
+  });
+});
+
+describe("parseStack", () => {
+  it("accepts an array or a comma-separated string", () => {
+    expect(parseStack([" React ", "", "Node"])).toEqual(["React", "Node"]);
+    expect(parseStack("React, ,Node")).toEqual(["React", "Node"]);
+  });
+  it.each([undefined, null, 3])("returns [] for %p", (value) => {
+    expect(parseStack(value)).toEqual([]);
   });
 });

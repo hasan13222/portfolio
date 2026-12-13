@@ -17,10 +17,11 @@ describe("Home", () => {
 
     expect(getData.mock.calls.map(([path]) => path).sort()).toEqual(Object.keys(apiData).sort());
     expect(screen.getByRole("heading", { level: 1, name: summary.title })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "About Jamil" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Experience and background" })).toBeInTheDocument();
     expect(screen.getByText("React")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Shop App" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: apiData["about/personal-details"].email })).toBeInTheDocument();
+    const email = apiData["about/personal-details"].email;
+    expect(container.querySelector(`section#contact a[href="mailto:${email}"]`)).toBeInTheDocument();
     for (const id of ["about", "skills", "projects", "contact"]) {
       expect(container.querySelector(`section#${id}`)).toBeInTheDocument();
     }
@@ -81,5 +82,14 @@ describe("generateMetadata", () => {
       description: undefined,
       type: "website",
     });
+  });
+});
+
+describe("Home section order", () => {
+  it("puts Projects straight after the hero", async () => {
+    getData.mockImplementation(async (path) => apiData[path]);
+    const { container } = render(await Home());
+    const ids = [...container.querySelectorAll("section[id]")].map((s) => s.id);
+    expect(ids).toEqual(["projects", "about", "skills", "contact"]);
   });
 });

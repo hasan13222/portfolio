@@ -32,11 +32,11 @@ export default async function Home() {
 
   return (
     <>
-      <Hero summary={summary} />
+      <Hero summary={summary} projects={projects} />
+      <Projects projects={projects} />
       <About personal={personal} education={education} experience={experience} />
       <Skills skills={skills} />
-      <Projects projects={projects} />
-      <Contact email={personal?.email} />
+      <Contact email={personal?.email} freelance={personal?.freelance} />
     </>
   );
 }

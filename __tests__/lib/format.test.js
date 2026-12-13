@@ -1,7 +1,7 @@
-import { age, formatDate } from "@/lib/format";
+import { cityFromAddress, formatDate, sortByStartDesc } from "@/lib/format";
 
 describe("formatDate", () => {
-  it.each([undefined, null, ""])("returns 'Present' for %p", (value) => {
+  it.each([undefined, null, "", "Now", "now", " Present ", ["Now"], []])("returns 'Present' for %p", (value) => {
     expect(formatDate(value)).toBe("Present");
   });
 
@@ -12,36 +12,32 @@ describe("formatDate", () => {
   it("formats an ISO date as short month and year", () => {
     expect(formatDate("2023-01-15")).toBe("Jan 2023");
   });
+
+  it("unwraps a date the backend sends inside an array", () => {
+    expect(formatDate(["04-25-2021"])).toBe("Apr 2021");
+  });
 });
 
-describe("age", () => {
-  afterEach(() => {
-    jest.useRealTimers();
+describe("sortByStartDesc", () => {
+  it("orders entries newest first, invalid start dates last, without mutating the input", () => {
+    const items = [
+      { _id: "a", start_date: "2020-08-07" },
+      { _id: "bad", start_date: "nope" },
+      { _id: "b", start_date: "2024-05-01" },
+      { _id: "c", start_date: ["2023-12-01"] },
+    ];
+    expect(sortByStartDesc(items).map((i) => i._id)).toEqual(["b", "c", "a", "bad"]);
+    expect(items[0]._id).toBe("a");
+  });
+});
+
+describe("cityFromAddress", () => {
+  it("keeps only the last part of the address, without a trailing full stop", () => {
+    expect(cityFromAddress("East Ilisha, Bhola Sadar, Bhola.")).toBe("Bhola");
+    expect(cityFromAddress("Dhaka")).toBe("Dhaka");
   });
 
-  const at = (now) => jest.useFakeTimers().setSystemTime(new Date(now));
-
-  it("does not count the year before the birthday", () => {
-    at("2025-06-14T12:00:00Z");
-    expect(age("1995-06-15")).toBe(29);
-  });
-
-  it("counts the year on the birthday", () => {
-    at("2025-06-15T12:00:00Z");
-    expect(age("1995-06-15")).toBe(30);
-  });
-
-  it("counts the year after the birthday", () => {
-    at("2025-06-16T12:00:00Z");
-    expect(age("1995-06-15")).toBe(30);
-  });
-
-  it("does not count the year in an earlier month", () => {
-    at("2025-03-20T12:00:00Z");
-    expect(age("1995-06-15")).toBe(29);
-  });
-
-  it.each([null, undefined, "", "not a date"])("returns null for %p", (value) => {
-    expect(age(value)).toBeNull();
+  it.each([null, undefined, 42, "", " , "])("returns null for %p", (value) => {
+    expect(cityFromAddress(value)).toBeNull();
   });
 });

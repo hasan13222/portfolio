@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import Hero from "@/components/sections/Hero";
-import { cvPath, socialLinks } from "@/lib/site";
-import { summary } from "@tests/fixtures";
+import { cvLabel, cvPath, socialLinks } from "@/lib/site";
+import { projects, summary } from "@tests/fixtures";
 
 describe("Hero", () => {
   it("shows the title, subtitle and description from the summary", () => {
@@ -24,17 +24,31 @@ describe("Hero", () => {
     expect(screen.queryByAltText("Portrait of Jamil")).not.toBeInTheDocument();
   });
 
-  it("offers the CV as a download", () => {
+  it("offers the CV as a labelled PDF download", () => {
     render(<Hero summary={null} />);
-    const link = screen.getByRole("link", { name: "Download CV" });
+    const link = screen.getByRole("link", { name: cvLabel });
     expect(link).toHaveAttribute("href", cvPath);
     expect(link).toHaveAttribute("download");
   });
 
-  it("renders every social link", () => {
+  it("shows only the professional social links", () => {
     render(<Hero summary={null} />);
-    for (const { label, href } of socialLinks) {
-      expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", href);
+    for (const { label, href, inHero } of socialLinks) {
+      if (inHero) expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", href);
+      else expect(screen.queryByRole("link", { name: label })).not.toBeInTheDocument();
     }
+  });
+
+  it("links to the work with a count of live projects", () => {
+    const { rerender } = render(<Hero summary={summary} projects={projects} />);
+    expect(screen.getByRole("link", { name: /1 app shipped and live/ })).toHaveAttribute("href", "#projects");
+
+    rerender(<Hero summary={summary} projects={[projects[0], { ...projects[0], _id: "x" }]} />);
+    expect(screen.getByRole("link", { name: /2 apps shipped and live/ })).toBeInTheDocument();
+  });
+
+  it.each([null, undefined, [], [{ _id: "n", name: "No link" }]])("leaves out the proof line for %p", (value) => {
+    render(<Hero summary={summary} projects={value} />);
+    expect(screen.queryByRole("link", { name: /shipped and live/ })).not.toBeInTheDocument();
   });
 });

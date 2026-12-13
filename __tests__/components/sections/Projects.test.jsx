@@ -3,10 +3,19 @@ import Projects from "@/components/sections/Projects";
 import { projects } from "@tests/fixtures";
 
 describe("Projects", () => {
-  it("renders one card per project", () => {
+  it("renders one card per project, each with a way to open its details", () => {
     render(<Projects projects={projects} />);
     expect(screen.getAllByRole("article")).toHaveLength(projects.length);
-    expect(screen.getAllByRole("button", { name: "Details" })).toHaveLength(projects.length);
+    for (const { name } of projects) {
+      expect(screen.getByRole("button", { name: new RegExp(`of ${name}$`) })).toBeInTheDocument();
+    }
+  });
+
+  it("features the first project across the full width", () => {
+    render(<Projects projects={projects} />);
+    const [first, second] = screen.getAllByRole("article");
+    expect(first).toHaveClass("sm:col-span-2");
+    expect(second).not.toHaveClass("sm:col-span-2");
   });
 
   it("renders no cards for an empty list", () => {

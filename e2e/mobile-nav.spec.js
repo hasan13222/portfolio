@@ -17,3 +17,12 @@ test("the mobile menu opens and closes after a link is clicked", async ({ page }
   await expect(menu).toHaveCount(0);
   await expect(page).toHaveURL(/#contact$/);
 });
+
+test("Escape closes the mobile menu", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.locator("#mobile-menu")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#mobile-menu")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
+});

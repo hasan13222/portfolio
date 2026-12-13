@@ -2,7 +2,8 @@ const { test, expect } = require("@playwright/test");
 
 test("project details open in a dialog that Esc closes", async ({ page }) => {
   await page.goto("/");
-  const details = page.locator("#projects").getByRole("button", { name: "Details" });
+  // Each card's open button is named "All N features of <project>" or "Details of <project>".
+  const details = page.locator("#projects article").getByRole("button", { name: / of / });
   test.skip((await details.count()) === 0, "The backend returned no projects");
 
   await details.first().click();
