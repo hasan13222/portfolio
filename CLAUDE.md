@@ -50,3 +50,7 @@ The contact form (`src/components/sections/ContactForm.jsx`) POSTs to a differen
 **Images:** `next/image` with remote URLs only works for hosts listed in `images.domains` in `next.config.js`. When the backend serves images from a new host, add it there. An unlisted host causes a runtime error when the image renders, not a build failure. Skill icons are local files at `/techs/${title.toLowerCase()}.png`. A new skill in the backend needs a matching PNG in `public/techs/`; without one, `SkillIcon` falls back to an initials badge.
 
 **Environment:** set `NEXT_PUBLIC_SITE_URL` to the production domain in deployment. It becomes `metadataBase`, which turns relative Open Graph image paths into full URLs.
+
+## Plans
+
+Implementation plans live in `plan.md` at the repo root while they are in progress. Never move, rename, archive or delete `plan.md` on your own, even when the plan is fully implemented or merged. Archive it only when the user explicitly says so in the current conversation. When the work looks done, you may ask once whether to archive it. To archive, move it to `docs/plans/archive/YYYY-MM-DD-<slug>.md`, using today's date.
