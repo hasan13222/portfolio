@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { FiX } from "react-icons/fi";
+import { CARDS_SCOPE, withViewTransition } from "@/lib/motion";
 import { FILTER_EVENT, usesSkill } from "@/lib/skills";
 import { raisedPill } from "@/lib/ui";
 import ProjectCard from "./ProjectCard";
@@ -43,7 +44,9 @@ export default function ProjectGrid({ projects }) {
             Showing {shown.length} {shown.length === 1 ? "project" : "projects"} built with{" "}
             <span className="font-semibold text-ink">{skill}</span>
           </p>
-          <button type="button" onClick={() => setSkill(null)} className={`${raisedPill} min-h-11 px-4 text-sm`}>
+          {/* The grid is in view here, so the cards glide back into the full layout. A chip's filter
+              isn't animated: the grid is off screen when it applies. */}
+          <button type="button" onClick={() => withViewTransition(() => setSkill(null), CARDS_SCOPE)} className={`${raisedPill} min-h-11 px-4 text-sm`}>
             <FiX aria-hidden="true" /> Show all projects
           </button>
         </div>
@@ -60,10 +63,13 @@ export default function ProjectGrid({ projects }) {
       </div>
       {hiddenCount > 0 && (
         <div className="mt-10 flex justify-center sm:hidden">
-          <button type="button" onClick={() => {
+          <button
+            type="button"
+            onClick={() => {
               firstRevealed.current = PHONE_LIMIT;
-              setExpanded(true);
-            }} className={`${raisedPill} min-h-11 px-6 text-sm`}>
+              withViewTransition(() => setExpanded(true), CARDS_SCOPE);
+            }}
+            className={`${raisedPill} min-h-11 px-6 text-sm`}>
             Show {hiddenCount} more {hiddenCount === 1 ? "project" : "projects"}
           </button>
         </div>

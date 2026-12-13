@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { FiMoon, FiSun } from "react-icons/fi";
 import Tooltip from "@/components/Tooltip";
+import { withViewTransition } from "@/lib/motion";
 import { raisedCircle } from "@/lib/ui";
 
 export default function ThemeToggle() {
@@ -13,7 +14,8 @@ export default function ThemeToggle() {
   const isDark = mounted && resolvedTheme === "dark";
   const next = isDark ? "light" : "dark";
   // Choosing the theme the device already uses hands control back to the device setting.
-  const choose = () => setTheme(next === systemTheme ? "system" : next);
+  // The switch crossfades the whole page rather than snapping every token at once.
+  const choose = () => withViewTransition(() => setTheme(next === systemTheme ? "system" : next));
 
   return (
     <span className="group relative inline-flex">

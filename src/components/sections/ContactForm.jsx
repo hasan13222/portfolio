@@ -107,7 +107,11 @@ export default function ContactForm({ email }) {
 
   if (status === "sent") {
     return (
-      <div role="status" className="flex flex-col items-start gap-4 rounded-tile p-6 shadow-inset sm:p-8">
+      // The confirmation presses into the clay where the form was.
+      <div
+        role="status"
+        className="flex animate-mould flex-col items-start gap-4 rounded-tile p-6 shadow-inset motion-reduce:animate-fade sm:p-8"
+      >
         <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-white">
           <FiCheck aria-hidden="true" size={20} />
         </span>
@@ -163,7 +167,8 @@ export default function ContactForm({ email }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className={`${accentPill} min-h-12 px-7 text-sm disabled:cursor-not-allowed disabled:opacity-60`}
+          // While sending, the button stays pressed in: the click registered and is in progress.
+          className={`${accentPill} min-h-12 px-7 text-sm disabled:cursor-not-allowed disabled:bg-accent-hover disabled:opacity-80 disabled:shadow-pressed-accent`}
         >
           {status === "sending" ? "Sending…" : "Send message"}
         </button>

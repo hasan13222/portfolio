@@ -53,6 +53,8 @@ describe("ContactForm", () => {
 
     const button = screen.getByRole("button", { name: "Sending…" });
     expect(button).toBeDisabled();
+    // It stays pressed in while the request runs.
+    expect(button).toHaveClass("disabled:shadow-pressed-accent");
 
     await act(async () => resolve(jsonResponse({ success: false })));
     expect(screen.getByRole("button", { name: "Send message" })).toBeEnabled();
