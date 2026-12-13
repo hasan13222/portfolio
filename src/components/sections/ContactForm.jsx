@@ -13,11 +13,10 @@ export default function ContactForm() {
   const onSubmit = async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const body = {
-      name: form.name.value,
-      email: form.email.value,
-      message: form.message.value,
-    };
+    // FormData rather than form.name/form.email: `form.name` is the form's own name attribute,
+    // and only resolves to the input because browsers let named controls override it.
+    const { name, email, message } = Object.fromEntries(new FormData(form));
+    const body = { name, email, message };
     setStatus("sending");
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);

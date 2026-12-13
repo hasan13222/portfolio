@@ -1,5 +1,7 @@
 # Portfolio
 
+[![CI](https://github.com/hasan13222/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/hasan13222/portfolio/actions/workflows/ci.yml)
+
 The personal portfolio site of Jamil, a full stack web developer. It's a single scrolling page with Hero, About, Skills, Projects and Contact sections, a light/dark theme, and content loaded from a separate backend API.
 
 ## Features
@@ -39,6 +41,9 @@ Open http://localhost:3000.
 | `npm run build` | Builds for production. It fetches from the API, so it needs network access. |
 | `npm start` | Serves the production build |
 | `npm run lint` | Runs ESLint (`next/core-web-vitals`) |
+| `npm test` | Runs the Jest unit and component tests (offline, backend mocked) |
+| `npm run test:coverage` | Runs the Jest tests with the coverage threshold |
+| `npm run test:e2e` | Runs the Playwright end-to-end tests in Chromium |
 
 ### Environment variables
 
@@ -67,6 +72,19 @@ When you add a skill in the backend, add an icon for it at `public/techs/<title 
 
 When the backend starts serving images from a new host, add that host to `images.domains` in `next.config.js`.
 
+## Testing
+
+```bash
+npm test               # unit + component tests (Jest, React Testing Library)
+npm run test:coverage  # same, and fails if coverage drops below the threshold
+npm run test:e2e       # end-to-end tests (Playwright, Chromium)
+```
+
+- **Unit and component tests** live in the top-level `__tests__/` folder, which mirrors `src/`, with shared fixtures in `__tests__/fixtures.js`. They never touch the network: `getData` and `fetch` are mocked, and Jest runs with `TZ=UTC`, so results are the same on every machine.
+- **Coverage:** Jest enforces a minimum (`coverageThreshold` in `jest.config.js`), so code added without tests fails the run.
+- **End-to-end tests** live in `e2e/`. Playwright starts the dev server for you, and the tests read the live content backend. They only check page structure, so content changes don't break them. The contact form's send-email request is intercepted, so no real email is sent. Before the first run, install the browser with `npx playwright install chromium`.
+- **CI** (`.github/workflows/ci.yml`) runs lint, the tests with coverage and the build on every pull request and every push to `main`. It then runs the E2E tests against the production build.
+
 ## Project structure
 
 ```
@@ -82,6 +100,8 @@ src/
     api.js            # API fetching with error handling
     format.js         # date formatting and age
     site.js           # nav links, social links, CV path
+__tests__/            # Jest unit + component tests, mirroring src/
+e2e/                  # Playwright end-to-end tests
 public/
   techs/              # skill icons
   jamil_full_stack_dev.pdf   # CV served by "Download CV"
