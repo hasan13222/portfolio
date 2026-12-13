@@ -1,10 +1,12 @@
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SkipLink from "@/components/SkipLink";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: "700", variable: "--font-display" });
 
 // Base for resolving relative metadata URLs (e.g. og:image). Set NEXT_PUBLIC_SITE_URL to the
 // production domain; on Vercel, the project's production domain is the fallback.
@@ -35,11 +37,12 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning className={inter.variable}>
-      <body className="bg-white font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <body className="bg-surface font-sans text-ink antialiased">
+        <SkipLink />
         <Providers>
           <Navbar />
-          <main id="top" className="mx-auto max-w-5xl px-6">
+          <main id="top" className="mx-auto max-w-5xl px-5 sm:px-6">
             {children}
           </main>
           <Footer />

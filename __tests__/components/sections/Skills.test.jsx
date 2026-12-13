@@ -1,4 +1,6 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { FILTER_EVENT } from "@/lib/skills";
 import Skills from "@/components/sections/Skills";
 import { skills } from "@tests/fixtures";
 
@@ -11,13 +13,22 @@ describe("Skills", () => {
     expect(screen.queryByText("Teamwork")).not.toBeInTheDocument();
   });
 
-  it("groups skills by layer under a heading each", () => {
-    render(<Skills skills={skills} />);
-    const frontend = screen.getByRole("heading", { level: 3, name: "Frontend" });
-    const backend = screen.getByRole("heading", { level: 3, name: "Backend" });
-    expect(within(frontend.parentElement).getByText("React")).toBeInTheDocument();
-    expect(within(backend.parentElement).getByText("Node.js")).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { level: 3, name: "Data" })).not.toBeInTheDocument();
+  it("lists every skill in one flat list, frontend first, with no group headings", () => {
+    const mixed = [
+      { _id: "b", title: "bootstrap", type: "programming" },
+      { _id: "m", title: "mongodb", type: "programming" },
+      { _id: "n", title: "nodejs", type: "programming" },
+      { _id: "r", title: "react", type: "programming" },
+    ];
+    render(<Skills skills={mixed} />);
+    expect(screen.getAllByRole("list")).toHaveLength(1);
+    expect(screen.queryByRole("heading", { level: 3 })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+      "React",
+      "Node.js",
+      "MongoDB",
+      "Bootstrap",
+    ]);
   });
 
   it("shows corrected display names for the backend's titles", () => {
@@ -35,5 +46,31 @@ describe("Skills", () => {
     render(<Skills skills={value} />);
     expect(screen.getByText(/Couldn.t load skills/)).toBeInTheDocument();
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
+  });
+
+  it("shows skills no project lists as plain labels, not links", () => {
+    render(<Skills skills={skills} projects={[{ _id: "p", name: "No stack" }]} />);
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.getByText("React")).toBeInTheDocument();
+  });
+
+  it("links a skill to the projects that list it, with a count, and asks the grid to filter", async () => {
+    const user = userEvent.setup();
+    const projectList = [
+      { _id: "a", name: "A", stack: ["React", "nodejs"] },
+      { _id: "b", name: "B", stack: "React" },
+    ];
+    const onFilter = jest.fn();
+    window.addEventListener(FILTER_EVENT, onFilter);
+    render(<Skills skills={skills} projects={projectList} />);
+
+    const react = screen.getByRole("link", { name: /React.*2 projects built with React/ });
+    expect(react).toHaveAttribute("href", "#projects");
+    expect(screen.getByRole("link", { name: /Node\.js.*1 project built with Node\.js/ })).toBeInTheDocument();
+
+    await user.click(react);
+    expect(onFilter).toHaveBeenCalledTimes(1);
+    expect(onFilter.mock.calls[0][0].detail).toBe("React");
+    window.removeEventListener(FILTER_EVENT, onFilter);
   });
 });

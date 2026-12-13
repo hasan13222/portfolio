@@ -2,22 +2,31 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { FiMoon, FiSun } from "react-icons/fi";
+import Tooltip from "@/components/Tooltip";
+import { raisedCircle } from "@/lib/ui";
 
 export default function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme, systemTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
   const isDark = mounted && resolvedTheme === "dark";
+  const next = isDark ? "light" : "dark";
+  // Choosing the theme the device already uses hands control back to the device setting.
+  const choose = () => setTheme(next === systemTheme ? "system" : next);
+
   return (
-    <button
-      type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="rounded-full p-2 text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-    >
-      {/* Render a fixed-size placeholder until mounted to avoid a hydration mismatch. */}
-      {mounted ? (isDark ? <FiSun size={18} /> : <FiMoon size={18} />) : <span className="block h-[18px] w-[18px]" />}
-    </button>
+    <span className="group relative inline-flex">
+      <button
+        type="button"
+        onClick={choose}
+        aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+        className={`${raisedCircle} h-11 w-11`}
+      >
+        {/* Render a fixed-size placeholder until mounted to avoid a hydration mismatch. */}
+        {mounted ? (isDark ? <FiSun size={17} /> : <FiMoon size={17} />) : <span className="block h-[17px] w-[17px]" />}
+      </button>
+      <Tooltip label={isDark ? "Light theme" : "Dark theme"} />
+    </span>
   );
 }

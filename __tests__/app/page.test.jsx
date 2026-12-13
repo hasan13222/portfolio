@@ -17,7 +17,7 @@ describe("Home", () => {
 
     expect(getData.mock.calls.map(([path]) => path).sort()).toEqual(Object.keys(apiData).sort());
     expect(screen.getByRole("heading", { level: 1, name: summary.title })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Experience and background" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "About" })).toBeInTheDocument();
     expect(screen.getByText("React")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Shop App" })).toBeInTheDocument();
     const email = apiData["about/personal-details"].email;
@@ -25,6 +25,7 @@ describe("Home", () => {
     for (const id of ["about", "skills", "projects", "contact"]) {
       expect(container.querySelector(`section#${id}`)).toBeInTheDocument();
     }
+    expect(screen.getAllByText("Open to roles and freelance work")).toHaveLength(2); // hero and Contact
     expect(screen.queryByText(/Couldn.t load/)).not.toBeInTheDocument();
   });
 

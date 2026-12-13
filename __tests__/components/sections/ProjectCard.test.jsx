@@ -22,7 +22,7 @@ describe("ProjectCard", () => {
 
   it("names the open button after the feature count, or 'Details' without features", () => {
     const { unmount } = render(<ProjectCard project={full} />);
-    expect(openButton(full.name)).toHaveAccessibleName(`All 3 features of ${full.name}`);
+    expect(openButton(full.name)).toHaveAccessibleName(`See all 3 features of ${full.name}`);
     unmount();
     render(<ProjectCard project={minimal} />);
     expect(openButton(minimal.name)).toHaveAccessibleName(`Details of ${minimal.name}`);
@@ -95,12 +95,12 @@ describe("ProjectCard", () => {
     ]);
   });
 
-  it("shows up to four feature highlights on a featured card only", () => {
+  it("shows up to three feature highlights on a featured card only", () => {
     const many = { ...full, features: "a_b b_b c_b d_b e" };
     const { container, rerender } = render(<ProjectCard project={many} featured />);
     const card = container.querySelector("article");
     const outsideDialog = () => [...card.querySelectorAll(":scope > div li")].map((li) => li.textContent);
-    expect(outsideDialog()).toEqual(["a", "b", "c", "d"]);
+    expect(outsideDialog()).toEqual(["a", "b", "c"]);
 
     rerender(<ProjectCard project={many} />);
     expect(outsideDialog()).toEqual([]);
@@ -109,11 +109,11 @@ describe("ProjectCard", () => {
   it("shows the live site and source code on the card and in the dialog", () => {
     const { container } = render(<ProjectCard project={full} />);
     const card = container.querySelector("article > div:not(:first-child)");
-    expect(within(card).getByRole("link", { name: "Live site" })).toHaveAttribute("href", full.live_link);
-    expect(within(card).getByRole("link", { name: "Source code" })).toHaveAttribute("href", full.code_link);
+    expect(within(card).getByRole("link", { name: "Live site (opens in new tab)" })).toHaveAttribute("href", full.live_link);
+    expect(within(card).getByRole("link", { name: "Source code (opens in new tab)" })).toHaveAttribute("href", full.code_link);
     const dialog = within(getDialog(container));
-    expect(dialog.getByRole("link", { name: "Live site", hidden: true })).toHaveAttribute("href", full.live_link);
-    expect(dialog.getByRole("link", { name: "Source code", hidden: true })).toHaveAttribute("href", full.code_link);
+    expect(dialog.getByRole("link", { name: "Live site (opens in new tab)", hidden: true })).toHaveAttribute("href", full.live_link);
+    expect(dialog.getByRole("link", { name: "Source code (opens in new tab)", hidden: true })).toHaveAttribute("href", full.code_link);
   });
 
   it("shows the stack when the project has one", () => {
@@ -147,5 +147,30 @@ describe("parseStack", () => {
   });
   it.each([undefined, null, 3])("returns [] for %p", (value) => {
     expect(parseStack(value)).toEqual([]);
+  });
+
+  it("moves focus to the Close button when the dialog opens", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<ProjectCard project={full} />);
+    await user.click(openButton(full.name));
+    expect(within(getDialog(container)).getByRole("button", { name: "Close", hidden: true })).toHaveFocus();
+  });
+
+  it("fills Live site with teal only on the featured card and in the dialog", () => {
+    const live = (container) =>
+      within(container.querySelector("article > div:not(:first-child)")).getByRole("link", { name: /Live site/ });
+    const { container, rerender } = render(<ProjectCard project={full} featured />);
+    expect(live(container)).toHaveClass("bg-accent");
+    expect(within(getDialog(container)).getByRole("link", { name: /Live site/, hidden: true })).toHaveClass("bg-accent");
+
+    rerender(<ProjectCard project={full} />);
+    expect(live(container)).not.toHaveClass("bg-accent");
+  });
+
+  it("can be hidden on phones", () => {
+    const { container, rerender } = render(<ProjectCard project={full} hiddenOnPhone />);
+    expect(container.querySelector("article")).toHaveClass("max-sm:hidden");
+    rerender(<ProjectCard project={full} />);
+    expect(container.querySelector("article")).not.toHaveClass("max-sm:hidden");
   });
 });

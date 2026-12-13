@@ -3,25 +3,40 @@ import { useEffect, useRef, useState } from "react";
 import { FiDownload, FiMenu, FiX } from "react-icons/fi";
 import ThemeToggle from "./ThemeToggle";
 import { cvLabel, cvPath, navLinks, siteName } from "@/lib/site";
+import { raisedCircle, raisedPill } from "@/lib/ui";
 
-// Tracks which section is in the reading band near the top of the viewport.
+// The current section is the last one whose top has passed the reading line, 30% down the
+// viewport. Over the hero none is; at the very bottom of the page the last section is, even when
+// it is too short to reach the line. One scroll handler decides all three cases, so they can't
+// disagree mid-scroll (an IntersectionObserver only reports edges, and missed nav-click scrolls).
 function useActiveSection(ids) {
   const [active, setActive] = useState(null);
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-30% 0px -60% 0px" }
-    );
-    for (const id of ids) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.3;
+      let current = null;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      if (current && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = ids[ids.length - 1];
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [ids]);
   return active;
 }
@@ -59,91 +74,82 @@ export default function Navbar() {
   }, [open]);
 
   const isActive = (href) => active === href.slice(1);
-  const isContact = (href) => href === "#contact";
+
+  // Nav pills sit flat on the bar, press in on hover; the current section is pressed into the accent.
+  const linkClass = (href) =>
+    `inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium transition-[box-shadow,background-color,color] duration-200 ${
+      isActive(href)
+        ? "bg-accent text-white shadow-pressed-accent"
+        : "text-muted hover:text-ink hover:shadow-pressed active:shadow-pressed-deep"
+    }`;
 
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/80 backdrop-blur dark:border-zinc-800/70 dark:bg-zinc-950/80"
-    >
-      <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6" aria-label="Main">
-        <a href="#top" className="text-lg font-semibold tracking-tight" onClick={close}>
-          {siteName}
-          <span className="text-accent-500">.</span>
-        </a>
+    <header ref={headerRef} className="sticky top-0 z-40 bg-surface px-3 pt-3 sm:px-6 sm:pt-4">
+      <div className="mx-auto max-w-5xl rounded-bar bg-surface px-3 py-2 shadow-raised-lg sm:px-4">
+        <nav className="flex flex-wrap items-center justify-between gap-2" aria-label="Main">
+          <a
+            href="#top"
+            className="rounded-full px-3 py-2 font-display text-lg font-bold tracking-tight text-ink"
+            onClick={close}
+          >
+            {siteName}
+            <span className="text-accent-ink">.</span>
+          </a>
 
-        <div className="flex items-center gap-1">
-          <ul className="hidden items-center gap-1 sm:flex">
+          <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
+            <ul className="hidden flex-wrap items-center gap-1 sm:flex">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    aria-current={isActive(link.href) ? "location" : undefined}
+                    className={linkClass(link.href)}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href={cvPath} download className={`${raisedPill} hidden min-h-11 px-4 text-sm sm:inline-flex`}>
+              <FiDownload aria-hidden="true" /> CV
+            </a>
+            <ThemeToggle />
+            <button
+              ref={buttonRef}
+              type="button"
+              className={`${raisedCircle} h-11 w-11 sm:hidden`}
+              onClick={() => setOpen((v) => !v)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+            >
+              {open ? <FiX size={18} /> : <FiMenu size={18} />}
+            </button>
+          </div>
+        </nav>
+
+        {open && (
+          <ul ref={menuRef} id="mobile-menu" className="flex flex-wrap gap-2 px-1 pb-2 pt-3 sm:hidden">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
+                  onClick={close}
                   aria-current={isActive(link.href) ? "location" : undefined}
-                  className={
-                    isContact(link.href)
-                      ? "ml-1 rounded-full bg-accent-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-accent-700"
-                      : `rounded-md px-3 py-2 text-sm transition hover:text-zinc-900 dark:hover:text-zinc-100 ${
-                          isActive(link.href)
-                            ? "font-medium text-zinc-900 dark:text-zinc-100"
-                            : "text-zinc-600 dark:text-zinc-400"
-                        }`
-                  }
+                  className={linkClass(link.href)}
                 >
                   {link.label}
                 </a>
               </li>
             ))}
-          </ul>
-          <a
-            href={cvPath}
-            download
-            className="hidden items-center gap-1.5 rounded-md px-3 py-2 text-sm text-zinc-600 transition hover:text-zinc-900 sm:inline-flex dark:text-zinc-400 dark:hover:text-zinc-100"
-          >
-            <FiDownload aria-hidden="true" /> CV
-          </a>
-          <ThemeToggle />
-          <button
-            ref={buttonRef}
-            type="button"
-            className="rounded-md p-2 text-zinc-600 sm:hidden dark:text-zinc-400"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-          >
-            {open ? <FiX size={20} /> : <FiMenu size={20} />}
-          </button>
-        </div>
-      </nav>
-
-      {open && (
-        <ul ref={menuRef} id="mobile-menu" className="border-t border-zinc-200 px-6 py-2 sm:hidden dark:border-zinc-800">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                onClick={close}
-                aria-current={isActive(link.href) ? "location" : undefined}
-                className={`block py-3 ${
-                  isActive(link.href) ? "font-medium text-zinc-900 dark:text-zinc-100" : "text-zinc-700 dark:text-zinc-300"
-                }`}
-              >
-                {link.label}
+            <li>
+              <a href={cvPath} download onClick={close} className={`${raisedPill} min-h-11 px-4 text-sm`}>
+                <FiDownload aria-hidden="true" /> {cvLabel}
               </a>
             </li>
-          ))}
-          <li>
-            <a
-              href={cvPath}
-              download
-              onClick={close}
-              className="flex items-center gap-2 py-3 text-zinc-700 dark:text-zinc-300"
-            >
-              <FiDownload aria-hidden="true" /> {cvLabel}
-            </a>
-          </li>
-        </ul>
-      )}
+          </ul>
+        )}
+      </div>
     </header>
   );
 }

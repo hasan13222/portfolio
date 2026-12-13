@@ -1,11 +1,13 @@
 import Section, { LoadError } from "@/components/Section";
-import { cityFromAddress, formatDate, sortByStartDesc } from "@/lib/format";
+import { cityFromAddress, formatDate, sortByStartDesc, splitLead } from "@/lib/format";
+import { homeBase } from "@/lib/site";
+import { card, insetTile } from "@/lib/ui";
 
 function Timeline({ title, items, heading, sub }) {
   if (!Array.isArray(items)) {
     return (
-      <div>
-        <h3 className="text-lg font-semibold">{title}</h3>
+      <div className={`${card} p-6 sm:p-8`}>
+        <h3 className="text-xl">{title}</h3>
         <div className="mt-6">
           <LoadError what={title.toLowerCase()} />
         </div>
@@ -14,17 +16,16 @@ function Timeline({ title, items, heading, sub }) {
   }
   if (!items.length) return null;
   return (
-    <div>
-      <h3 className="text-lg font-semibold">{title}</h3>
-      <ol className="mt-6 space-y-6 border-l border-zinc-200 dark:border-zinc-800">
+    <div className={`${card} p-6 sm:p-8`}>
+      <h3 className="text-xl">{title}</h3>
+      <ol className="mt-6 space-y-4">
         {sortByStartDesc(items).map((item) => (
-          <li key={item._id} className="relative pl-6">
-            <span aria-hidden="true" className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent-500" />
-            <p className="text-xs uppercase tabular-nums tracking-wide text-zinc-500 dark:text-zinc-400">
+          <li key={item._id} className={`${insetTile} px-5 py-4`}>
+            <p className="text-sm font-semibold tabular-nums text-accent-ink">
               {formatDate(item.start_date)} – {formatDate(item.end_date)}
             </p>
-            <p className="mt-1 font-medium">{item[heading]}</p>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">{item[sub]}</p>
+            <p className="mt-1.5 font-semibold">{item[heading]}</p>
+            <p className="mt-0.5 text-sm text-muted">{item[sub]}</p>
           </li>
         ))}
       </ol>
@@ -32,36 +33,46 @@ function Timeline({ title, items, heading, sub }) {
   );
 }
 
-// Only facts that help a visitor decide: where, how to reach, whether available.
-// Phone, home address, age, nationality and interests stay off the page (PRODUCT.md).
+// Only facts that help a visitor decide: where he is and when he can talk. Availability and the
+// email address live in the hero and Contact. Phone, home address, age, nationality and
+// interests stay off the page (PRODUCT.md).
 function facts(personal) {
+  const city = cityFromAddress(personal.address);
   return [
-    ["Location", cityFromAddress(personal.address)],
-    ["Email", personal.email && <a href={`mailto:${personal.email}`} className="text-accent-600 hover:underline dark:text-accent-400">{personal.email}</a>],
-    ["Freelance", personal.freelance],
+    ["Location", city && `${city}, ${homeBase.country}`],
+    ["Timezone", city && homeBase.timezone],
   ].filter(([, value]) => value);
+}
+
+// The first sentence leads in ink; the rest follows in the muted body colour.
+function Bio({ text }) {
+  const [lead, rest] = splitLead(text);
+  return (
+    <div className="max-w-prose md:col-span-3">
+      <p className="text-lg font-medium leading-relaxed text-ink">{lead}</p>
+      {rest && <p className="mt-3 leading-relaxed text-muted">{rest}</p>}
+    </div>
+  );
 }
 
 export default function About({ personal, education, experience }) {
   const info = personal ? facts(personal) : [];
 
   return (
-    <Section id="about" title="Experience and background">
+    <Section id="about" title="About">
       {!personal && !education && !experience ? (
         <LoadError what="this section" />
       ) : (
-        <div className="space-y-16">
+        <div className="space-y-10 sm:space-y-12">
           {personal && (
-            <div className="grid gap-10 md:grid-cols-5">
-              <p className="max-w-prose leading-relaxed text-zinc-600 md:col-span-3 dark:text-zinc-400">
-                {personal.description}
-              </p>
+            <div className={`${card} grid gap-8 p-6 sm:p-10 md:grid-cols-5 md:gap-10`}>
+              <Bio text={personal.description} />
               {info.length > 0 && (
-                <dl className="grid grid-cols-[auto_1fr] content-start gap-x-6 gap-y-3 text-sm md:col-span-2">
+                <dl className="grid grid-flow-row-dense content-start gap-4 sm:grid-cols-2 md:col-span-2">
                   {info.map(([key, value]) => (
-                    <div key={key} className="contents">
-                      <dt className="text-zinc-500 dark:text-zinc-400">{key}</dt>
-                      <dd className="break-words font-medium">{value}</dd>
+                    <div key={key} className={`${insetTile} px-4 py-3`}>
+                      <dt className="text-xs font-medium text-muted">{key}</dt>
+                      <dd className="mt-1 break-words text-sm font-semibold">{value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -69,8 +80,8 @@ export default function About({ personal, education, experience }) {
             </div>
           )}
 
-          <div className="grid gap-12 md:grid-cols-2">
-            <Timeline title="Experience" items={experience} heading="company" sub="designation" />
+          <div className="grid gap-10 md:grid-cols-2 md:gap-8">
+            <Timeline title="Experience" items={experience} heading="designation" sub="company" />
             <Timeline title="Education" items={education} heading="institution" sub="course" />
           </div>
         </div>

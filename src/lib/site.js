@@ -1,8 +1,13 @@
 import { FaFacebookF, FaGithub, FaLinkedinIn } from "react-icons/fa";
 
 export const siteName = "Jamil";
+export const fullName = "Md. Jamil Hasan";
+export const role = "Full Stack Developer";
 
-// Order matches the page: the work comes first.
+// Where Jamil works from, for visitors in other timezones. The backend address gives only the city.
+export const homeBase = { country: "Bangladesh", timezone: "GMT+6" };
+
+// Order matches the page: the work comes first. Each label is the heading of the section it opens.
 export const navLinks = [
   { href: "#projects", label: "Projects" },
   { href: "#about", label: "About" },
@@ -19,3 +24,9 @@ export const socialLinks = [
 
 export const cvPath = "/jamil_full_stack_dev.pdf";
 export const cvLabel = "Download CV (PDF)";
+
+// Shown in the hero and Contact when the backend's freelance field says "Available".
+export const availabilityLabel = "Open to roles and freelance work";
+
+// Screen-reader suffix for links that open in a new tab.
+export const newTabNote = "(opens in new tab)";

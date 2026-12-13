@@ -3,8 +3,81 @@
 @tailwind utilities;
 
 @layer base {
+  /* Sage tokens. Light is the brief's palette; .dark is its twin in the same green family. */
+  :root {
+    --color-surface: #dce6e1;
+    --shade-dark: #afc1b9;
+    --shade-light: #f7fffb;
+    --shade-control: #9db1a7; /* deeper lower-right shade, so controls stand off the page more than slabs */
+    --color-well: #dce6e1; /* inputs */
+    --well-edge: 0 0 0 1px #6f847a; /* 3.1:1, so an empty field's boundary is visible */
+    --control-edge: 0 0 0 1px #6f847a; /* 3.1:1, so a control's boundary is visible without its shadow */
+    --color-plate: #f4f8f6; /* plate behind tech logos, so dark and light logos both read */
+    --color-ink: #15302a;
+    --color-muted: #40564d;
+    --color-hint: #54675e; /* 4.7:1 on the surface (the brief's #5C7067 is 4.1:1) */
+    --color-accent: #0f766e;
+    --color-accent-hover: #115e59;
+    --color-accent-ink: #115e59; /* 5.9:1; #0F766E is 4.3:1 as small text */
+    --color-focus: #0f766e;
+    --accent-deep: #0a5650;
+    --accent-glow: #169a90;
+    --color-success: #065f46;
+    --color-danger: #b91c1c;
+
+    /* Raised and pressed shadows list the same four layers (two outer, two inset), so a
+       button eases from raised to pressed instead of snapping. */
+    --shadow-raised-lg: 10px 10px 20px var(--shade-dark), -10px -10px 20px var(--shade-light);
+    /* Controls move between raised, pressed and pressed-deep (click), which share five layers. */
+    --shadow-raised: 5px 5px 10px var(--shade-control), -5px -5px 10px var(--shade-light),
+      inset 0 0 0 var(--shade-dark), inset 0 0 0 var(--shade-light), inset var(--control-edge);
+    --shadow-pressed: 0 0 0 var(--shade-control), 0 0 0 var(--shade-light),
+      inset 5px 5px 10px var(--shade-dark), inset -5px -5px 10px var(--shade-light), inset var(--control-edge);
+    --shadow-pressed-deep: 0 0 0 var(--shade-control), 0 0 0 var(--shade-light),
+      inset 7px 7px 14px var(--shade-control), inset -4px -4px 8px var(--shade-light), inset var(--control-edge);
+    --shadow-inset: 0 0 0 var(--shade-control), 0 0 0 var(--shade-light),
+      inset 5px 5px 10px var(--shade-dark), inset -5px -5px 10px var(--shade-light);
+    --shadow-field: inset 5px 5px 10px var(--shade-dark), inset -5px -5px 10px var(--shade-light),
+      inset var(--well-edge);
+    --shadow-inset-sm: inset 2px 2px 4px var(--shade-dark), inset -2px -2px 4px var(--shade-light);
+    /* The dialog floats over a dimmed backdrop, where the light half of a soft shadow would glow. */
+    --shadow-dialog: 0 25px 50px -12px rgb(10 24 20 / 0.45);
+    --shadow-raised-accent: 5px 5px 10px var(--shade-control), -5px -5px 10px var(--shade-light),
+      inset 0 0 0 var(--accent-deep), inset 0 0 0 var(--accent-glow);
+    --shadow-pressed-accent: 0 0 0 var(--shade-control), 0 0 0 var(--shade-light),
+      inset 3px 3px 6px var(--accent-deep), inset -3px -3px 6px var(--accent-glow);
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --color-surface: #1c2622;
+    --shade-dark: #121916;
+    --shade-light: #26332e;
+    --shade-control: #0d1310;
+    --color-well: #151d1a; /* fields sit deeper than the page in dark mode */
+    --well-edge: 0 0 0 1px #64786f; /* 3.6:1 against the well, so empty fields stay visible */
+    --control-edge: 0 0 0 1px #64786f; /* 3.3:1: dark shadows alone are about 1.15:1 */
+    --color-ink: #e2eee8;
+    --color-muted: #a9bdb4;
+    --color-hint: #8fa39a;
+    --color-accent-ink: #5ec9b8;
+    --color-focus: #5ec9b8;
+    --color-success: #6ee7b7;
+    --color-danger: #fca5a5;
+
+    color-scheme: dark;
+  }
+
+  @media (max-width: 639px) {
+    :root {
+      --shadow-raised-lg: 6px 6px 12px var(--shade-dark), -6px -6px 12px var(--shade-light);
+    }
+  }
+
   html {
     scroll-behavior: smooth;
+    scrollbar-color: var(--shade-dark) var(--color-surface);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -13,25 +86,28 @@
     }
   }
 
-  /* One focus ring for every interactive element, in Signal Indigo Bright. */
+  body {
+    caret-color: var(--color-accent);
+    accent-color: var(--color-accent);
+  }
+
+  /* One focus ring for every interactive element. */
   :focus-visible {
-    outline: 2px solid theme("colors.accent.500");
-    outline-offset: 2px;
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background-color: theme("colors.accent.100");
-    color: theme("colors.accent.900");
-  }
-
-  .dark ::selection {
-    background-color: theme("colors.accent.800");
-    color: theme("colors.white");
+    background-color: var(--color-accent);
+    color: #fff;
   }
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    font-weight: 700;
     text-wrap: balance;
   }
 
