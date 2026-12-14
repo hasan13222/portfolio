@@ -29,7 +29,7 @@ export const cvPath = "/jamil_full_stack_dev.pdf";
 export const cvLabel = "Download CV (PDF)";
 
 // Shown in the hero and Contact when the backend's freelance field says "Available".
-export const availabilityLabel = "Open to roles and freelance work";
+export const availabilityLabel = "Open to New Opportunities"
 
 // Screen-reader suffix for links that open in a new tab.
 export const newTabNote = "(opens in new tab)";
