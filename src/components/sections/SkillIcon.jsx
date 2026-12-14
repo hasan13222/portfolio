@@ -1,11 +1,13 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import { skillIconPath } from "@/lib/skills";
 
-// Shows /techs/<title>.png; falls back to an initials badge if that file doesn't exist.
+// Shows the skill's local icon (skillIconPath); falls back to an initials badge if that file doesn't exist.
 export default function SkillIcon({ title: rawTitle }) {
   const title = String(rawTitle ?? "");
-  const [failed, setFailed] = useState(!title);
+  const src = skillIconPath(title);
+  const [failed, setFailed] = useState(!src);
 
   if (failed) {
     const initials = title
@@ -29,7 +31,7 @@ export default function SkillIcon({ title: rawTitle }) {
   return (
     <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-plate">
       <Image
-        src={`/techs/${title.toLowerCase()}.png`}
+        src={src}
         alt=""
         width={20}
         height={20}

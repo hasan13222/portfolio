@@ -64,5 +64,28 @@ export function usesSkill(project, label) {
   return parseStack(project?.stack).some((tech) => skillInfo(tech).label.toLowerCase() === label.toLowerCase());
 }
 
+// Icons for skills whose backend title names several tools or isn't a file-safe name: each
+// shows its lead tool's logo, or a generic icon (ai, multitenant) for a skill with no logo. Keys are lowercased backend titles; values are /techs file names.
+const ICONS = {
+  "express.js & rest apis": "express",
+  "graphql & websocket": "graphql",
+  "aws serverless": "aws",
+  "tanstack query": "tanstack",
+  "shadcn/ui & ant design": "shadcnui",
+  "docker & nginx": "docker",
+  "git, github & ci/cd": "git",
+  "testing (jest & vitest)": "jest",
+  "ai agents & llm integration": "ai",
+  "multi-tenant architecture": "multitenant",
+};
+
+// The local icon for a skill: /techs/<name>.png, where <name> is the title in lowercase with
+// everything but letters and digits removed ("Next.js" -> nextjs), unless ICONS names one.
+// Returns null for a title with no letters or digits.
+export function skillIconPath(title) {
+  const name = ICONS[key(title)] ?? key(title).replace(/[^a-z0-9]/g, "");
+  return name ? `/techs/${name}.png` : null;
+}
+
 // Window event a skill chip sends to filter the project grid; `detail` is the skill label.
 export const FILTER_EVENT = "projects:filter";

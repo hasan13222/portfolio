@@ -17,6 +17,14 @@ describe("SkillIcon", () => {
   });
 
   it.each([
+    ["Next.js", "/techs/nextjs.png"],
+    ["Docker & Nginx", "/techs/docker.png"],
+  ])("finds the icon file for %p", (title, src) => {
+    const img = renderIcon(title).querySelector("img");
+    expect(decodedSrc(img)).toContain(src);
+  });
+
+  it.each([
     ["Node.js", "NJ"],
     ["HTML & CSS", "HC"],
     ["Tailwind", "T"],
@@ -27,7 +35,7 @@ describe("SkillIcon", () => {
     expect(screen.getByText(initials)).toBeInTheDocument();
   });
 
-  it.each(["", null, undefined])("shows '?' straight away for a title of %p", (title) => {
+  it.each(["", "&", null, undefined])("shows '?' straight away for a title of %p", (title) => {
     const container = renderIcon(title);
     expect(container.querySelector("img")).not.toBeInTheDocument();
     expect(screen.getByText("?")).toBeInTheDocument();
