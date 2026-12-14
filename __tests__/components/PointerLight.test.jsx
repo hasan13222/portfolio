@@ -160,6 +160,20 @@ describe("PointerLight", () => {
     document.body.innerHTML = "";
   });
 
+  it("keeps a lifted skill chip's face easing back down after the pointer leaves it", () => {
+    mockMedia(true);
+    document.body.innerHTML = `<a class="clay-lift-host"><span class="clay-lift" id="face"><span id="icon">R</span></span></a><p id="away">x</p>`;
+    render(<PointerLight />);
+    const face = document.getElementById("face");
+    act(() =>
+      document.getElementById("icon").dispatchEvent(
+        new MouseEvent("pointerout", { bubbles: true, relatedTarget: document.getElementById("away") })
+      )
+    );
+    expect(face).toHaveAttribute("data-press-easing");
+    document.body.innerHTML = "";
+  });
+
   it("ends the hover-out mark when the control's shadow transition ends", () => {
     mockMedia(true);
     document.body.innerHTML = `<a class="clay-press" id="pill"><span id="label">CV</span></a>`;

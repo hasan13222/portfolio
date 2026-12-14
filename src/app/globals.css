@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Decoration that reaches past the screen edge (the portrait's outer waves on phones) never makes the
+   page scroll sideways. clip, unlike hidden, makes no scroll container (hidden is the fallback). */
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
 @layer base {
   /* Sage tokens. Light is the brief's palette; .dark is its twin in the same green family. */
   :root {
@@ -32,10 +39,15 @@
     --lx: 0;
     --ly: 0;
     --lean: 0.4;
-    /* The portrait's breathing highlight: clay light, no colour. --glow-reach follows the disc's
-       own shadow size (raised on phones, raised-lg from 640px). */
+    /* The portrait: a steady clay highlight on its upper left (.clay-glow; --glow-reach follows the
+       disc's own shadow size, raised on phones and raised-lg from 640px), and the waves behind it
+       (.ripples), drawn from teal (--ripple-core), mint (--ripple-mint) and soft white light
+       (--ripple-sheen), given as RGB channels so each layer sets its own alpha. */
     --glow-light: #ffffff;
     --glow-reach: 6px;
+    --ripple-core: 22 154 144;
+    --ripple-mint: 128 208 190;
+    --ripple-sheen: 255 255 255;
     /* What raised controls ease on press. PointerLight drops box-shadow while the light moves. */
     --press-transition: box-shadow, background-color, color;
     --kx: calc(1 - var(--lean) * var(--lx));
@@ -73,6 +85,27 @@
     --shadow-dimple:
       inset calc(3px * var(--kx)) calc(3px * var(--ky)) 6px var(--shade-dark),
       inset calc(-3px * var(--kx)) calc(-3px * var(--ky)) 6px var(--shade-light);
+    /* A linked skill chip lifts out of the clay on hover: the five raised layers, about twice as
+       high. Raised, lifted and pressed-deep share their layers, so the chip eases between them. */
+    --shadow-lifted:
+      calc(9px * var(--kx)) calc(9px * var(--ky)) 18px var(--shade-control),
+      calc(-9px * var(--kx)) calc(-9px * var(--ky)) 18px var(--shade-light),
+      inset 0 0 0 var(--shade-dark), inset 0 0 0 var(--shade-light), inset var(--control-edge);
+    /* A plain skill chip rests sunk into the clay and rises out of it on hover: the same four
+       layers (two outer, two inset), so it eases from sunken to raised. */
+    --shadow-chip-rest: 0 0 0 var(--shade-dark), 0 0 0 var(--shade-light),
+      inset calc(2px * var(--kx)) calc(2px * var(--ky)) 4px var(--shade-dark),
+      inset calc(-2px * var(--kx)) calc(-2px * var(--ky)) 4px var(--shade-light);
+    --shadow-chip-lifted:
+      calc(6px * var(--kx)) calc(6px * var(--ky)) 12px var(--shade-dark),
+      calc(-6px * var(--kx)) calc(-6px * var(--ky)) 12px var(--shade-light),
+      inset 0 0 0 var(--shade-dark), inset 0 0 0 var(--shade-light);
+    /* The clay cursor's ring (ClayCursor.jsx): a dent pressed into the clay. */
+    --shadow-cursor-dent:
+      inset calc(3px * var(--kx)) calc(3px * var(--ky)) 6px var(--shade-dark),
+      inset calc(-3px * var(--kx)) calc(-3px * var(--ky)) 6px var(--shade-light),
+      inset 0 0 0 1px var(--cursor-edge);
+    --cursor-edge: rgb(111 132 122 / 0.35);
     /* The dialog floats over a dimmed backdrop, where the light half of a soft shadow would glow. */
     --shadow-dialog: 0 25px 50px -12px rgb(10 24 20 / 0.45);
     --shadow-raised-accent:
@@ -101,7 +134,11 @@
     --color-focus: #5ec9b8;
     --color-success: #6ee7b7;
     --color-danger: #fca5a5;
-    --glow-light: #34463f; /* a brighter night highlight: the same light, never a colour */
+    --cursor-edge: rgb(100 120 111 / 0.6);
+    --glow-light: #34463f; /* a brighter night highlight: the same light */
+    --ripple-core: 94 201 184;
+    --ripple-mint: 52 150 134;
+    --ripple-sheen: 190 240 228;
 
     color-scheme: dark;
   }
@@ -202,10 +239,7 @@
     transition-property: box-shadow, background-color, color;
   }
 
-  /* The portrait breathes: after the hero has moulded in, the light on the disc's upper-left edge
-     slowly swells and settles, one breath about every 7s. Only the opacity of this highlight-only
-     layer animates, so the loop runs on the compositor without repainting shadows. GlowPause.jsx
-     pauses it while the portrait is off screen or the tab is hidden. */
+  /* The portrait's steady clay highlight, leaning with the pointer light like every shadow. */
   .clay-glow {
     position: relative;
   }
@@ -218,25 +252,214 @@
     pointer-events: none;
     box-shadow: calc(-1 * var(--glow-reach) * var(--kx)) calc(-1 * var(--glow-reach) * var(--ky))
       calc(var(--glow-reach) * 2.4) var(--glow-light);
-    opacity: 0;
-    animation: clay-breathe 3.5s ease-in-out 1.4s infinite alternate;
+    opacity: 0.6;
   }
 
-  .clay-glow[data-glow-paused]::before {
-    animation-play-state: paused;
+  /* The portrait's ripples (Hero.jsx): soft waves of light flow out from behind the disc, which
+     never moves (its own surface hides everything inside it).
+     - Waves: six soft rings, each a radial gradient (clear inside, a mint-to-teal band toward its
+       rim, fading to nothing at the edge, so there is never a hard border). Each emerges at the
+       disc's edge, grows to --ripple-reach times the disc (1.35 on phones, 1.45 from 640px) and
+       fades out well before it gets there, decelerating like a ripple on water. All share one 7.2s loop, staggered evenly (a new wave every 1.2s,
+       started mid-flow by negative delays), so where they overlap the bands cascade and the loop
+       never shows a reset: a wave is invisible at both ends.
+     - Glow: a mint haze hugging the disc breathes in and out (6s, ease-in-out, alternating).
+     - Sheen: a conic band of soft white and mint light, masked to the wave zone, turns once every
+       24s, so light seems to slide around the rings.
+     - The whole group breathes very slightly (scale 0.985 to 1.02, 6s) and fades in once the disc
+       has been pressed out (from 450ms).
+     Only transform and opacity animate, so it all runs on the compositor. The outer waves can reach
+     past the screen edge on phones; body clips horizontal overflow. LoopPause pauses everything off
+     screen (data-loop on the wrapper). Reduced motion: still, evenly spaced rings with the glow and
+     a fixed sheen. */
+  .ripples {
+    --ripple-reach: 1.35;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation:
+      ripples-in 1.4s cubic-bezier(0.25, 1, 0.5, 1) 450ms backwards,
+      ripples-breathe 6s ease-in-out infinite alternate;
   }
 
-  @keyframes clay-breathe {
-    to {
-      opacity: 0.75;
+  @media (min-width: 640px) {
+    .ripples {
+      --ripple-reach: 1.45;
     }
   }
 
-  /* Reduced motion: no loop; the highlight rests softly lit. */
+  .ripples > * {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .ripple {
+    inset: 0;
+    background: radial-gradient(
+      circle closest-side,
+      rgb(var(--ripple-mint) / 0) 62%,
+      rgb(var(--ripple-mint) / 0.14) 80%,
+      rgb(var(--ripple-core) / 0.3) 93%,
+      rgb(var(--ripple-core) / 0) 100%
+    );
+    opacity: 0;
+    animation: ripple-wave 7.2s infinite;
+    animation-delay: calc(var(--i) * -1.2s);
+  }
+
+  .ripple-glow {
+    inset: -6%;
+    background: radial-gradient(
+      circle closest-side,
+      rgb(var(--ripple-core) / 0.26) 74%,
+      rgb(var(--ripple-mint) / 0.12) 86%,
+      rgb(var(--ripple-mint) / 0) 100%
+    );
+    animation: ripple-glow 6s ease-in-out infinite alternate;
+  }
+
+  .ripple-sheen {
+    inset: -20%;
+    background: conic-gradient(
+      from 0deg,
+      rgb(var(--ripple-sheen) / 0) 0deg,
+      rgb(var(--ripple-sheen) / 0.5) 55deg,
+      rgb(var(--ripple-sheen) / 0) 120deg,
+      rgb(var(--ripple-mint) / 0) 170deg,
+      rgb(var(--ripple-mint) / 0.28) 230deg,
+      rgb(var(--ripple-mint) / 0) 290deg
+    );
+    -webkit-mask-image: radial-gradient(circle closest-side, transparent 55%, #000 72%, transparent 100%);
+    mask-image: radial-gradient(circle closest-side, transparent 55%, #000 72%, transparent 100%);
+    animation: ripple-sheen 24s linear infinite;
+  }
+
+  [data-loop-paused] .ripples,
+  [data-loop-paused] .ripples > * {
+    animation-play-state: paused;
+  }
+
+  @keyframes ripples-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ripples-breathe {
+    from {
+      transform: scale(0.985);
+    }
+    to {
+      transform: scale(1.02);
+    }
+  }
+
+  /* Out from behind the disc, easing out as it spreads. It is brightest just after it emerges,
+     half as bright by mid-way, and gone well before it reaches its full size, so the outer edge of
+     the whole effect dissolves into the clay; it is invisible at both ends of the loop. */
+  @keyframes ripple-wave {
+    0% {
+      opacity: 0;
+      transform: scale(1);
+      animation-timing-function: cubic-bezier(0.3, 0.2, 0.5, 1);
+    }
+    15% {
+      opacity: 1;
+    }
+    45% {
+      opacity: 0.5;
+    }
+    70% {
+      opacity: 0.15;
+    }
+    85%,
+    100% {
+      opacity: 0;
+      transform: scale(var(--ripple-reach));
+    }
+  }
+
+  @keyframes ripple-glow {
+    from {
+      opacity: 0.6;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+  }
+
+  @keyframes ripple-sheen {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .clay-glow::before {
+    .ripples,
+    .ripples > * {
       animation: none;
-      opacity: 0.35;
+    }
+
+    .ripple {
+      opacity: calc(0.8 - var(--i) * 0.13);
+      transform: scale(calc(1.06 + var(--i) * 0.06));
+    }
+  }
+
+  /* The job title as a typewriter (Typewriter.jsx). The box stacks an invisible copy of the
+     longest role under the typed line, so the line keeps one width and nothing around it moves
+     (centred on tablets, it stays put instead of drifting as letters come and go). The caret is a
+     2px teal bar that blinks while the typewriter rests and holds solid while it types or deletes.
+     LoopPause pauses the blink off screen. Reduced motion: the first role shows still, no caret. */
+  .typewriter {
+    white-space: nowrap;
+  }
+
+  .tw-box {
+    display: inline-grid;
+    text-align: left;
+    vertical-align: bottom;
+  }
+
+  .tw-box > * {
+    grid-area: 1 / 1;
+  }
+
+  .tw-sizer {
+    visibility: hidden;
+    padding-right: 0.3em; /* room for the caret after the longest role */
+  }
+
+  .tw-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    border-radius: 1px;
+    background: var(--color-accent-ink);
+    animation: tw-blink 1.05s steps(1, end) infinite;
+  }
+
+  .typewriter[data-typing] .tw-caret {
+    animation: none;
+  }
+
+  .typewriter[data-loop-paused] .tw-caret {
+    animation-play-state: paused;
+  }
+
+  @keyframes tw-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tw-caret {
+      display: none;
     }
   }
 
@@ -364,7 +587,239 @@
     }
 
     .clay-dialog[open] {
-      animation: clay-fade 200ms ease-out;
+      animation: clay-fade 120ms ease-out;
     }
   }
+
+  /* Scroll reveal (RevealObserver.jsx, src/lib/reveal.js). Sections rise into place and their
+     shadows mould up out of the flat clay as they come into view, once each:
+     - card (default): rises 20px, fades in by 45% and moulds its shadow in, 600ms (quart
+       ease-out), 60ms apart (--reveal-i);
+     - item: a tile inside a card rides its card's fade and rises 10px, moulding its inset in, 450ms
+       from 60ms, 40ms apart;
+     - chip: a skill chip pops out of the clay (85% to full size), 380ms, 25ms apart, capped at
+       12 steps (300ms). Every revealed section's text is legible by about 300ms.
+     Elements hide only under html.reveal-ready (set before paint, only where this can run), so
+     without JavaScript, under reduced motion or in print, everything is simply there. */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-ready [data-reveal]:not([data-revealed]) {
+      opacity: 0;
+    }
+
+    .reveal-ready [data-reveal][data-revealed] {
+      animation: clay-reveal 600ms cubic-bezier(0.25, 1, 0.5, 1) backwards;
+      animation-delay: calc(min(var(--reveal-i, 0), 8) * 60ms);
+    }
+
+    .reveal-ready [data-reveal="item"][data-revealed] {
+      animation-name: clay-reveal-item;
+      animation-duration: 450ms;
+      animation-delay: calc(60ms + min(var(--reveal-i, 0), 10) * 40ms);
+    }
+
+    .reveal-ready [data-reveal="chip"][data-revealed] {
+      animation-name: clay-reveal-chip;
+      animation-duration: 380ms;
+      animation-delay: calc(min(var(--reveal-i, 0), 12) * 25ms);
+    }
+  }
+
+  @media print {
+    [data-reveal] {
+      opacity: 1 !important;
+      animation: none !important;
+    }
+  }
+
+  @keyframes clay-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+      box-shadow: none;
+    }
+    45% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes clay-reveal-item {
+    from {
+      transform: translateY(10px);
+      box-shadow: none;
+    }
+  }
+
+  @keyframes clay-reveal-chip {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.85);
+    }
+  }
+
+  /* Skill chips lift out of the clay (SkillChip.jsx). The host (the link, or the plain chip's
+     wrapper) stays still and is the hover target; its face carries the motion, so a chip never
+     slides out from under the pointer. On hover or keyboard focus the face rises 3px, grows 6%,
+     its shadow deepens (linked: raised to lifted; plain: sunken to raised), and it tilts toward the
+     mouse (--rx/--ry, up to 10 degrees). The logo and the count float above it (translateZ), so
+     they shift against the face as it tilts. A click dents a linked chip (pressed-deep). Like
+     .clay-press, idle faces follow the pointer light without easing their shadow; the hovered,
+     pressed or just-left one (data-press-easing) eases. */
+  .clay-lift-host {
+    position: relative;
+    display: inline-flex;
+    border-radius: 9999px;
+  }
+
+  .clay-lift-host:is(:hover, :focus-visible) {
+    z-index: 1;
+  }
+
+  .clay-lift {
+    --lift-y: 0px;
+    --lift-s: 1;
+    transform: perspective(500px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg))
+      translateY(var(--lift-y)) scale(var(--lift-s));
+    transform-style: preserve-3d;
+    transition-property: transform, var(--press-transition);
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .clay-lift-host:is(:hover, :focus-visible, :active) > .clay-lift,
+  .clay-lift[data-press-easing] {
+    transition-property: transform, box-shadow, background-color, color;
+  }
+
+  .clay-lift-host:is(:hover, :focus-visible) > .clay-lift {
+    --lift-y: -3px;
+    --lift-s: 1.06;
+  }
+
+  .clay-lift-host:active > .clay-lift {
+    --lift-y: 0px;
+    --lift-s: 0.98;
+    transition-duration: 120ms;
+  }
+
+  .clay-lift-float {
+    transform: translateZ(14px);
+  }
+
+  .clay-lift-float-sm {
+    transform: translateZ(8px);
+  }
+
+  .clay-lift-linked {
+    box-shadow: var(--shadow-raised);
+  }
+
+  .clay-lift-host:is(:hover, :focus-visible) > .clay-lift-linked {
+    box-shadow: var(--shadow-lifted);
+  }
+
+  .clay-lift-host:active > .clay-lift-linked {
+    box-shadow: var(--shadow-pressed-deep);
+  }
+
+  .clay-lift-plain {
+    box-shadow: var(--shadow-chip-rest);
+  }
+
+  .clay-lift-host:is(:hover, :focus-visible) > .clay-lift-plain {
+    box-shadow: var(--shadow-chip-lifted);
+  }
+
+  /* Reduced motion: no rise, growth or tilt; the shadow change alone shows the lift. */
+  @media (prefers-reduced-motion: reduce) {
+    .clay-lift,
+    .clay-lift-float,
+    .clay-lift-float-sm {
+      transform: none;
+    }
+  }
+
+  /* The clay cursor (ClayCursor.jsx). Only while html.clay-cursor is set (a mouse, motion allowed),
+     the native pointer hides over bare clay. Buttons, links and skill chips keep the native hand
+     pointer and fields the text cursor; the clay cursor fades out over them. The layer sits above
+     the page and, while the project dialog is open, inside it (the dialog is in the top layer). */
+  html.clay-cursor,
+  html.clay-cursor *,
+  html.clay-cursor dialog::backdrop {
+    cursor: none !important;
+  }
+
+  html.clay-cursor :is(a[href], button, summary, label, [role="button"], .clay-press, .clay-lift-host),
+  html.clay-cursor :is(a[href], button, summary, label, [role="button"], .clay-press, .clay-lift-host) *,
+  html.clay-cursor input:is([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="reset"]) {
+    cursor: pointer !important;
+  }
+
+  html.clay-cursor :is(button, input):disabled {
+    cursor: not-allowed !important;
+  }
+
+  html.clay-cursor
+    :is(
+      input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="reset"]),
+      textarea,
+      select,
+      [contenteditable]:not([contenteditable="false"])
+    ) {
+    cursor: auto !important;
+  }
+
+  .clay-cursor-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 200ms ease-out;
+  }
+
+  .clay-cursor-layer[data-hidden] {
+    opacity: 0;
+    transition-duration: 120ms;
+  }
+
+  /* Each piece is placed by a transform from JS; its child carries the look and the state. */
+  .clay-cursor-pos {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+  }
+
+  .clay-cursor-dot {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-surface);
+  }
+
+  .clay-cursor-ring {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border-radius: 9999px;
+    box-shadow: var(--shadow-cursor-dent);
+    transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .clay-cursor-trail {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 9999px;
+    box-shadow: var(--shadow-dimple);
+    transition: opacity 200ms ease-out;
+  }
+
+  .clay-cursor-layer[data-down] .clay-cursor-ring {
+    transform: scale(0.85);
+    transition-duration: 100ms;
+  }
+
 }

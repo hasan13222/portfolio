@@ -33,3 +33,24 @@ export function hasSettled(current, target, epsilon = 0.005) {
 // The light runs only for a precise pointer that can hover (a mouse or trackpad, not a phone),
 // and never under reduced motion.
 export const LIGHT_QUERY = "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
+// Fields where the visitor types: the native text cursor stays there (see ClayCursor.jsx).
+const FIELD = "input:not([type=checkbox], [type=radio], [type=button], [type=submit], [type=reset]), textarea, select, [contenteditable]:not([contenteditable=false])";
+// What a click acts on. Plain skill chips are spans, so they don't count: they do nothing.
+const INTERACTIVE = "a[href], button, input, summary, label, [role=button], .clay-press";
+
+export function isField(el) {
+  return el instanceof Element && Boolean(el.closest(FIELD));
+}
+
+// Whether the pointer over `el` is over something it can click. Fields are not: they get the
+// text cursor instead.
+export function isInteractive(el) {
+  return el instanceof Element && !isField(el) && Boolean(el.closest(INTERACTIVE));
+}
+
+// Where the native hand pointer shows instead of the clay cursor: anything clickable, and every
+// skill chip (.clay-lift-host), linked or not.
+export function wantsHand(el) {
+  return isInteractive(el) || (el instanceof Element && !isField(el) && Boolean(el.closest(".clay-lift-host")));
+}

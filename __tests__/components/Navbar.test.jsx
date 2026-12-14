@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import Navbar from "@/components/Navbar";
+import Navbar, { SETTLE_MS } from "@/components/Navbar";
 import Providers from "@/components/Providers";
 import { cvLabel, cvPath, navLinks } from "@/lib/site";
 
@@ -180,7 +180,9 @@ describe("Navbar active section", () => {
     renderNavbar();
     scrollTo({ [ids[0]]: -2000, [ids[1]]: -1000, [ids[2]]: 0 });
     await user.click(screen.getByRole("button", { name: "Open menu" }));
-    expect(within(mobileMenu()).getByRole("link", { name: navLinks[2].label })).toHaveAttribute("aria-current", "location");
+    const link = within(mobileMenu()).getByRole("link", { name: navLinks[2].label });
+    expect(link).toHaveAttribute("aria-current", "location");
+    expect(link).toHaveClass("bg-accent"); // the menu has no sliding pill: the link fills itself
   });
 
   it("only schedules one frame per burst of scrolls, and stops listening on unmount", () => {
@@ -194,5 +196,96 @@ describe("Navbar active section", () => {
     expect(window.requestAnimationFrame).toHaveBeenCalledTimes(1);
     unmount();
     expect(cancel).toHaveBeenCalledWith(7);
+  });
+
+  const navLink = (label) => within(screen.getByRole("navigation", { name: "Main" })).getAllByRole("link", { name: label })[0];
+  const click = (el) => act(() => el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })));
+
+  it("marks a clicked link's section at once and holds it while the smooth scroll runs", () => {
+    jest.useFakeTimers({ doNotFake: ["requestAnimationFrame", "cancelAnimationFrame"] });
+    renderNavbar();
+    scrollTo({ [ids[0]]: vh() * 0.1 });
+    expect(current()).toEqual([navLinks[0].label]);
+
+    click(navLink(navLinks[3].label));
+    expect(current()).toEqual([navLinks[3].label]);
+    // Mid-scroll, the page passes another section: the highlight doesn't flash through it.
+    scrollTo({ [ids[0]]: -900, [ids[1]]: vh() * 0.1 });
+    act(() => jest.advanceTimersByTime(SETTLE_MS - 10));
+    scrollTo({ [ids[0]]: -900, [ids[1]]: -500, [ids[2]]: vh() * 0.1 });
+    expect(current()).toEqual([navLinks[3].label]);
+
+    // The scroll settles: the scroll position decides again.
+    act(() => jest.advanceTimersByTime(SETTLE_MS));
+    expect(current()).toEqual([navLinks[2].label]);
+    jest.useRealTimers();
+  });
+
+  it("clears the highlight for an in-page link outside the sections, and ignores other clicks", () => {
+    jest.useFakeTimers({ doNotFake: ["requestAnimationFrame", "cancelAnimationFrame"] });
+    renderNavbar();
+    scrollTo({ [ids[0]]: vh() * 0.1 });
+    click(document.body);
+    expect(current()).toEqual([navLinks[0].label]);
+
+    click(screen.getByRole("link", { name: /Jamil/ }));
+    expect(current()).toEqual([]);
+    jest.useRealTimers();
+  });
+
+  it("glides one teal pill beneath the bar's links to the current one", () => {
+    renderNavbar();
+    const pill = document.querySelector("[data-nav-pill]");
+    expect(pill).toHaveAttribute("aria-hidden", "true");
+    scrollTo({ [ids[0]]: vh() * 0.6 }); // over the hero: no current section, no pill
+    expect(pill.style.opacity).toBe("0");
+
+    const place = (label, left, width) => {
+      const link = navLink(label);
+      Object.defineProperty(link, "offsetLeft", { configurable: true, value: left });
+      Object.defineProperty(link, "offsetWidth", { configurable: true, value: width });
+    };
+    place(navLinks[0].label, 0, 90);
+    place(navLinks[1].label, 94, 70);
+
+    // First appearance: fades in where it is, without sliding in from the left.
+    scrollTo({ [ids[0]]: vh() * 0.1 });
+    expect(pill.style.opacity).toBe("1");
+    expect(pill.style.transform).toBe("translateX(0px)");
+    expect(pill.style.width).toBe("90px");
+    expect(pill).toHaveClass("transition-opacity");
+    expect(pill).not.toHaveClass("transition-[transform,width,opacity]");
+
+    // From one link to the next it glides.
+    scrollTo({ [ids[0]]: -900, [ids[1]]: vh() * 0.1 });
+    expect(pill.style.transform).toBe("translateX(94px)");
+    expect(pill.style.width).toBe("70px");
+    expect(pill).toHaveClass("transition-[transform,width,opacity]");
+
+    // The bar's link shows white text over the pill; it has no fill of its own.
+    expect(navLink(navLinks[1].label)).toHaveClass("text-white", "delay-150");
+    expect(navLink(navLinks[1].label)).not.toHaveClass("bg-accent");
+
+    scrollTo({ [ids[0]]: vh() * 0.6 });
+    expect(pill.style.opacity).toBe("0");
+  });
+
+  it("re-measures the pill when the bar's size changes", () => {
+    const observed = [];
+    window.ResizeObserver = class {
+      constructor(cb) {
+        this.cb = cb;
+        observed.push(this);
+      }
+      observe() {}
+      disconnect() {}
+    };
+    renderNavbar();
+    scrollTo({ [ids[0]]: vh() * 0.1 });
+    const link = navLink(navLinks[0].label);
+    Object.defineProperty(link, "offsetWidth", { configurable: true, value: 120 });
+    act(() => observed.at(-1).cb());
+    expect(document.querySelector("[data-nav-pill]").style.width).toBe("120px");
+    delete window.ResizeObserver;
   });
 });

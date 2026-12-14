@@ -1,7 +1,9 @@
 "use client";
 import { ThemeProvider } from "next-themes";
+import ClayCursor from "./ClayCursor";
 import ClayDimples from "./ClayDimples";
-import GlowPause from "./GlowPause";
+import LoopPause from "./LoopPause";
+import RevealObserver from "./RevealObserver";
 import PointerLight from "./PointerLight";
 
 export default function Providers({ children }) {
@@ -9,7 +11,9 @@ export default function Providers({ children }) {
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <PointerLight />
       <ClayDimples />
-      <GlowPause />
+      <ClayCursor />
+      <LoopPause />
+      <RevealObserver />
       {children}
     </ThemeProvider>
   );

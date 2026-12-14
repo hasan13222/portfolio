@@ -2,6 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { FILTER_EVENT } from "@/lib/skills";
 import Projects from "@/components/sections/Projects";
+import { revealOrder } from "@/components/sections/ProjectGrid";
 import { projects } from "@tests/fixtures";
 
 describe("Projects", () => {
@@ -105,5 +106,37 @@ describe("Projects", () => {
     unmount();
     render(<Projects projects={five.slice(0, 4)} />);
     expect(screen.queryByRole("button", { name: /more project/ })).not.toBeInTheDocument();
+  });
+
+  it("rises the cards in as they scroll into view: the flagship, then each row's pair", () => {
+    const list = [0, 1, 2, 3, 4].map((i) => ({ _id: `p${i}`, name: `P${i}` }));
+    render(<Projects projects={list} />);
+    const cards = screen.getAllByRole("article");
+    for (const card of cards) expect(card).toHaveAttribute("data-reveal", "");
+    expect(cards.map((c) => c.style.getPropertyValue("--reveal-i"))).toEqual(["0", "0", "1", "0", "1"]);
+    // The transition name is kept alongside.
+    expect(cards[0].style.getPropertyValue("--vt-name")).toBe("project-p0");
+  });
+
+  it("stops waiting to reveal cards for good once the grid is filtered or expanded", async () => {
+    const user = userEvent.setup();
+    const list = [
+      { _id: "a", name: "Alpha", stack: "React" },
+      { _id: "b", name: "Beta", stack: "Vue" },
+    ];
+    render(<Projects projects={list} />);
+    act(() => window.dispatchEvent(new CustomEvent(FILTER_EVENT, { detail: "React" })));
+    expect(screen.getByRole("article")).not.toHaveAttribute("data-reveal");
+
+    await user.click(screen.getByRole("button", { name: "Show all projects" }));
+    for (const card of screen.getAllByRole("article")) {
+      expect(card).not.toHaveAttribute("data-reveal");
+      expect(card.style.getPropertyValue("--reveal-i")).toBe("");
+    }
+  });
+
+  it("orders the reveal stagger, or none once touched", () => {
+    expect([0, 1, 2, 3, 4].map((i) => revealOrder(i, false))).toEqual([0, 0, 1, 0, 1]);
+    expect(revealOrder(2, true)).toBeNull();
   });
 });

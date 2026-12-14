@@ -102,4 +102,22 @@ describe("About", () => {
     const school = within(screen.getByRole("heading", { level: 3, name: "Education" }).parentElement).getByRole("listitem");
     expect(school.querySelectorAll("p")[1]).toHaveTextContent(education[0].institution);
   });
+
+  it("rises each card in as it scrolls into view, the timeline tiles following", () => {
+    render(<About personal={personal} education={education} experience={experience} />);
+    const bio = screen.getByText(/./, { selector: "p.text-lg" }).closest("[data-reveal]");
+    expect(bio).toHaveAttribute("data-reveal", "");
+
+    const experienceCard = screen.getByRole("heading", { name: "Experience" }).parentElement;
+    const educationCard = screen.getByRole("heading", { name: "Education" }).parentElement;
+    expect(experienceCard).toHaveAttribute("data-reveal", "");
+    expect(experienceCard.style.getPropertyValue("--reveal-i")).toBe("0");
+    expect(educationCard.style.getPropertyValue("--reveal-i")).toBe("1");
+
+    const tiles = within(experienceCard).getAllByRole("listitem");
+    tiles.forEach((tile, i) => {
+      expect(tile).toHaveAttribute("data-reveal", "item");
+      expect(tile.style.getPropertyValue("--reveal-i")).toBe(String(i));
+    });
+  });
 });

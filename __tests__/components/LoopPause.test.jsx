@@ -1,5 +1,5 @@
 import { act, render } from "@testing-library/react";
-import GlowPause from "@/components/GlowPause";
+import LoopPause from "@/components/LoopPause";
 
 let observers;
 class FakeObserver {
@@ -23,7 +23,7 @@ beforeEach(() => {
   observers = [];
   window.IntersectionObserver = FakeObserver;
   glow = document.createElement("div");
-  glow.setAttribute("data-glow", "");
+  glow.setAttribute("data-loop", "");
   document.body.append(glow);
 });
 afterEach(() => {
@@ -31,16 +31,16 @@ afterEach(() => {
   glow.remove();
 });
 
-const paused = () => glow.hasAttribute("data-glow-paused");
+const paused = () => glow.hasAttribute("data-loop-paused");
 
-describe("GlowPause", () => {
+describe("LoopPause", () => {
   it("renders nothing", () => {
-    const { container } = render(<GlowPause />);
+    const { container } = render(<LoopPause />);
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("pauses the glow while it is off screen and resumes it when it returns", () => {
-    render(<GlowPause />);
+  it("pauses the loop while it is off screen and resumes it when it returns", () => {
+    render(<LoopPause />);
     const [observer] = observers;
     expect(observer.targets).toEqual([glow]);
     expect(paused()).toBe(false);
@@ -51,8 +51,8 @@ describe("GlowPause", () => {
     expect(paused()).toBe(false);
   });
 
-  it("pauses the glow while the tab is hidden", () => {
-    render(<GlowPause />);
+  it("pauses the loop while the tab is hidden", () => {
+    render(<LoopPause />);
     const hidden = jest.spyOn(document, "hidden", "get").mockReturnValue(true);
     act(() => document.dispatchEvent(new Event("visibilitychange")));
     expect(paused()).toBe(true);
@@ -64,21 +64,21 @@ describe("GlowPause", () => {
   });
 
   it("stops observing and un-pauses when unmounted", () => {
-    const { unmount } = render(<GlowPause />);
+    const { unmount } = render(<LoopPause />);
     observers[0].report(glow, false);
     unmount();
     expect(observers[0].disconnect).toHaveBeenCalled();
     expect(paused()).toBe(false);
   });
 
-  it("does nothing without a glowing element or IntersectionObserver support", () => {
+  it("does nothing without a looping element or IntersectionObserver support", () => {
     glow.remove();
-    render(<GlowPause />);
+    render(<LoopPause />);
     expect(observers).toHaveLength(0);
 
     document.body.append(glow);
     window.IntersectionObserver = undefined;
-    render(<GlowPause />);
+    render(<LoopPause />);
     expect(paused()).toBe(false);
   });
 });

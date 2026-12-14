@@ -3,6 +3,9 @@ import { FaFacebookF, FaGithub, FaLinkedinIn } from "react-icons/fa";
 export const siteName = "Jamil";
 export const fullName = "Md. Jamil Hasan";
 export const role = "Full Stack Developer";
+// The roles the hero's typewriter types and deletes in turn (Typewriter.jsx). The first one is
+// what shows without JavaScript and under reduced motion.
+export const rolePhrases = ["Software Engineer", "Full Stack Developer", "Node.js Developer"];
 
 // Where Jamil works from, for visitors in other timezones. The backend address gives only the city.
 export const homeBase = { country: "Bangladesh", timezone: "GMT+6" };

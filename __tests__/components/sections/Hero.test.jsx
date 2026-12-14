@@ -1,13 +1,12 @@
 import { render, screen } from "@testing-library/react";
-import Hero from "@/components/sections/Hero";
-import { availabilityLabel, cvLabel, cvPath, newTabNote, socialLinks } from "@/lib/site";
+import Hero, { RIPPLE_COUNT } from "@/components/sections/Hero";
+import { availabilityLabel, cvLabel, cvPath, newTabNote, rolePhrases, socialLinks } from "@/lib/site";
 import { projects, summary } from "@tests/fixtures";
 
 describe("Hero", () => {
-  it("shows the title, subtitle and description from the summary", () => {
+  it("shows the title and description from the summary", () => {
     render(<Hero summary={summary} />);
     expect(screen.getByRole("heading", { level: 1, name: summary.title })).toBeInTheDocument();
-    expect(screen.getByText(summary.subtitle)).toBeInTheDocument();
     expect(screen.getByText(summary.description)).toBeInTheDocument();
   });
 
@@ -35,11 +34,37 @@ describe("Hero", () => {
     expect(delays[0]).toBe(0);
   });
 
-  it("marks the portrait disc for the breathing clay-light glow", () => {
+  it("flows soft waves out from behind the stationary portrait, paused off screen", () => {
     render(<Hero summary={summary} />);
     const disc = screen.getByAltText("Portrait of Jamil").parentElement.parentElement;
-    expect(disc).toHaveClass("clay-glow");
-    expect(disc).toHaveAttribute("data-glow");
+    // The disc's own surface hides the waves inside it, and it keeps its clay highlight.
+    expect(disc).toHaveClass("clay-glow", "bg-surface");
+    const wrapper = disc.parentElement;
+    expect(wrapper).toHaveAttribute("data-loop");
+    const ripples = wrapper.querySelector(".ripples");
+    expect(ripples).toHaveAttribute("aria-hidden", "true");
+    // The waves come before the disc, so the disc paints over them.
+    expect(wrapper.firstElementChild).toBe(ripples);
+
+    // A breathing glow, the staggered waves, then the turning light on top.
+    expect(ripples.firstElementChild).toHaveClass("ripple-glow");
+    expect(ripples.lastElementChild).toHaveClass("ripple-sheen");
+    const waves = [...ripples.querySelectorAll(".ripple")];
+    expect(waves).toHaveLength(RIPPLE_COUNT);
+    expect(waves.map((wave) => wave.style.getPropertyValue("--i"))).toEqual(["0", "1", "2", "3", "4", "5"]);
+  });
+
+  it("draws no ripples without a portrait", () => {
+    const { container } = render(<Hero summary={{ ...summary, picture: undefined }} />);
+    expect(container.querySelector(".ripples")).not.toBeInTheDocument();
+  });
+
+  it("types the roles as the job title, starting fully typed on the first one", () => {
+    const { container } = render(<Hero summary={null} />);
+    expect(screen.getByText(rolePhrases.join(", "))).toHaveClass("sr-only");
+    expect(container.querySelector(".tw-text")).toHaveTextContent(rolePhrases[0]);
+    // The hero is the scope whose keyboard focus pauses the typing.
+    expect(container.querySelector("section")).toHaveAttribute("data-hero");
   });
 
   it("offers the CV as a labelled PDF download", () => {

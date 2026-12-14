@@ -1,18 +1,19 @@
 "use client";
 import { useEffect } from "react";
 
-// Pauses the breathing glow (`.clay-glow` in globals.css) on every [data-glow] element while it
-// is off screen or the tab is hidden: a decorative loop should never run where nobody can see it.
-export default function GlowPause() {
+// Pauses every decorative loop on the page ([data-loop]: the portrait's waves and the typewriter
+// title in the hero) while it is off screen or the tab is hidden, by setting data-loop-paused,
+// which globals.css maps to animation-play-state: paused. A loop nobody can see should never run.
+export default function LoopPause() {
   useEffect(() => {
-    const elements = [...document.querySelectorAll("[data-glow]")];
+    const elements = [...document.querySelectorAll("[data-loop]")];
     if (!elements.length || typeof IntersectionObserver === "undefined") return undefined;
 
     const onScreen = new Map(elements.map((el) => [el, true]));
     const apply = () => {
       for (const [el, visible] of onScreen) {
-        if (visible && !document.hidden) el.removeAttribute("data-glow-paused");
-        else el.setAttribute("data-glow-paused", "");
+        if (visible && !document.hidden) el.removeAttribute("data-loop-paused");
+        else el.setAttribute("data-loop-paused", "");
       }
     };
 
@@ -26,7 +27,7 @@ export default function GlowPause() {
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", apply);
-      elements.forEach((el) => el.removeAttribute("data-glow-paused"));
+      elements.forEach((el) => el.removeAttribute("data-loop-paused"));
     };
   }, []);
 

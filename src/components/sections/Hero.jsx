@@ -2,7 +2,8 @@ import Image from "next/image";
 import { FiArrowDown, FiDownload } from "react-icons/fi";
 import { isAvailable } from "@/lib/format";
 import Tooltip from "@/components/Tooltip";
-import { availabilityLabel, cvLabel, cvPath, newTabNote, socialLinks } from "@/lib/site";
+import Typewriter from "./Typewriter";
+import { availabilityLabel, cvLabel, cvPath, newTabNote, rolePhrases, socialLinks } from "@/lib/site";
 import { accentPill, raisedCircle, raisedPill } from "@/lib/ui";
 
 // The hero is pressed out of the clay on load: the portrait disc rises, its ring sinks, the badge
@@ -12,6 +13,11 @@ const mould = (delay) => ({
   className: "animate-mould motion-reduce:animate-none",
   style: { animationDelay: `${delay}ms` },
 });
+
+// The portrait's ripples (.ripples in globals.css): soft teal waves that keep emerging from behind
+// the disc and flowing outward, fading as they grow, over a breathing mint glow, with a slow band of
+// light turning through them. RIPPLE_COUNT waves share one loop, evenly staggered.
+export const RIPPLE_COUNT = 6;
 
 function liveCount(projects) {
   return Array.isArray(projects) ? projects.filter((project) => project?.live_link).length : 0;
@@ -25,6 +31,7 @@ export default function Hero({ summary, projects, freelance }) {
     // phones put a small portrait beside the name so the work starts on the first screen; tablets
     // stack a large portrait above centred text; desktops put it to the right.
     <section
+      data-hero=""
       className="grid grid-cols-[auto_1fr] items-center gap-x-4 pb-6 pt-6 [grid-template-areas:'badge_badge'_'pic_title'_'rest_rest'] sm:grid-cols-1 sm:justify-items-center sm:gap-x-0 sm:pt-12 sm:text-center sm:[grid-template-areas:'pic'_'badge'_'title'_'rest'] lg:grid-cols-[1fr_auto] lg:justify-items-start lg:gap-x-14 lg:pb-10 lg:pt-20 lg:text-left lg:[grid-template-areas:'badge_pic'_'title_pic'_'rest_pic']"
     >
       {isAvailable(freelance) && (
@@ -40,9 +47,10 @@ export default function Hero({ summary, projects, freelance }) {
         <h1 className="text-4xl leading-[1.04] tracking-[-0.03em] sm:text-6xl lg:text-[4.25rem]">
           {summary?.title ?? "Hi, I'm Jamil"}
         </h1>
-        {summary?.subtitle && (
-          <p className="mt-2 text-base font-semibold text-accent-ink sm:mt-4 sm:text-lg">{summary.subtitle}</p>
-        )}
+        {/* The job title types and deletes each role in turn (Typewriter.jsx). */}
+        <p className="mt-2 text-base font-semibold text-accent-ink sm:mt-4 sm:text-lg">
+          <Typewriter phrases={rolePhrases} />
+        </p>
       </div>
 
       <div className="max-w-2xl [grid-area:rest] lg:self-start">
@@ -102,22 +110,32 @@ export default function Hero({ summary, projects, freelance }) {
       </div>
 
       {summary?.picture && (
-        <div
-          // clay-glow: the disc's highlight breathes slowly (globals.css; paused off screen by GlowPause).
-          data-glow=""
-          className={`clay-glow shrink-0 rounded-full p-2 shadow-raised [grid-area:pic] sm:mb-10 sm:p-5 sm:shadow-raised-lg lg:mb-0 ${mould(0).className}`}
-          style={mould(0).style}
-        >
-          <div className={`rounded-full p-1.5 shadow-inset sm:p-3.5 ${mould(200).className}`} style={mould(200).style}>
-            <Image
-              src={summary.picture}
-              alt="Portrait of Jamil"
-              width={320}
-              height={320}
-              priority
-              sizes="(min-width: 1024px) 240px, (min-width: 640px) 208px, 72px"
-              className="h-[72px] w-[72px] rounded-full object-cover sm:h-52 sm:w-52 lg:h-60 lg:w-60"
-            />
+        // The ripples sit behind the disc, whose own surface hides them inside it, so the portrait
+        // itself never moves; LoopPause pauses them off screen (data-loop). clay-glow is the disc's
+        // steady clay highlight.
+        <div data-loop="" className="relative shrink-0 [grid-area:pic] sm:mb-10 lg:mb-0">
+          <span aria-hidden="true" className="ripples">
+            <span className="ripple-glow" />
+            {Array.from({ length: RIPPLE_COUNT }, (_, i) => (
+              <span key={i} className="ripple" style={{ "--i": i }} />
+            ))}
+            <span className="ripple-sheen" />
+          </span>
+          <div
+            className={`clay-glow rounded-full bg-surface p-2 shadow-raised sm:p-5 sm:shadow-raised-lg ${mould(0).className}`}
+            style={mould(0).style}
+          >
+            <div className={`rounded-full p-1.5 shadow-inset sm:p-3.5 ${mould(200).className}`} style={mould(200).style}>
+              <Image
+                src={summary.picture}
+                alt="Portrait of Jamil"
+                width={320}
+                height={320}
+                priority
+                sizes="(min-width: 1024px) 240px, (min-width: 640px) 208px, 72px"
+                className="h-[72px] w-[72px] rounded-full object-cover sm:h-52 sm:w-52 lg:h-60 lg:w-60"
+              />
+            </div>
           </div>
         </div>
       )}
