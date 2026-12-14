@@ -177,6 +177,11 @@ describe("ContactForm", () => {
     expect(screen.getByRole("link", { name: "hello@example.com" })).toHaveAttribute("href", "mailto:hello@example.com");
   });
 
+  it("shows a placeholder in the name field", () => {
+    render(<ContactForm />);
+    expect(screen.getByLabelText("Name")).toHaveAttribute("placeholder", "Your full name");
+  });
+
   it("prompts for what to write in the message", () => {
     render(<ContactForm />);
     expect(screen.getByLabelText("Message")).toHaveAttribute("placeholder", expect.stringMatching(/What are you building/));
