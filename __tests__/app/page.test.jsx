@@ -65,7 +65,6 @@ describe("generateMetadata", () => {
         title: "Jamil Hasan — Full Stack Developer",
         description: summary.description,
         type: "website",
-        images: [summary.picture],
       },
     });
   });
@@ -76,9 +75,10 @@ describe("generateMetadata", () => {
     expect(metadata.title).toBe("Jamil Hasan — Web Developer");
   });
 
-  it("leaves out images when there is no picture", async () => {
-    getData.mockResolvedValue({ ...summary, picture: undefined });
+  it("leaves images to opengraph-image.jsx, even when the summary has a picture", async () => {
+    getData.mockResolvedValue(summary);
     const metadata = await generateMetadata();
+    expect(summary.picture).toBeTruthy();
     expect(metadata.openGraph).not.toHaveProperty("images");
   });
 
