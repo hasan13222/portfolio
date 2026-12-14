@@ -4,20 +4,22 @@ import { FiX } from "react-icons/fi";
 import { CARDS_SCOPE, withViewTransition } from "@/lib/motion";
 import { FILTER_EVENT, usesSkill } from "@/lib/skills";
 import { raisedPill } from "@/lib/ui";
+import CardStack, { StackItem } from "./CardStack";
 import ProjectCard from "./ProjectCard";
 
 // How many cards a phone shows before "Show more": the flagship plus three.
 const PHONE_LIMIT = 4;
 
-// Each card's place in the scroll-reveal stagger: the full-width flagship first, then the two cards
-// of each row 90ms apart. Null once the grid has been filtered or expanded.
+// Each card's place in the scroll-reveal stagger. The cards are one column and each rises in
+// on its own as it scrolls into view, so none waits on another. Null once the list has been
+// filtered or expanded.
 export function revealOrder(index, touched) {
-  if (touched) return null;
-  return index === 0 ? 0 : (index - 1) % 2;
+  return touched ? null : 0;
 }
 
-// The first project is the flagship and gets a full-width card. A skill chip can narrow the
-// grid to the projects built with that skill; "Show all projects" undoes it. On phones the
+// The first project is the flagship. The cards are a sticky stack (CardStack): each slides up
+// over the one before as you scroll. A skill chip can narrow the
+// list to the projects built with that skill; "Show all projects" undoes it. On phones the
 // list stops after PHONE_LIMIT cards until the visitor asks for the rest.
 export default function ProjectGrid({ projects }) {
   const [skill, setSkill] = useState(null);
@@ -33,7 +35,7 @@ export default function ProjectGrid({ projects }) {
   useEffect(() => {
     if (firstRevealed.current < 0) return;
     // The card's title is its first h3; the details dialog inside the card has its own.
-    gridRef.current?.querySelectorAll(":scope > article")[firstRevealed.current]?.querySelector("h3")?.focus();
+    gridRef.current?.querySelectorAll("[data-vt-card]")[firstRevealed.current]?.querySelector("h3")?.focus();
     firstRevealed.current = -1;
   }, [expanded]);
 
@@ -64,16 +66,14 @@ export default function ProjectGrid({ projects }) {
           </button>
         </div>
       )}
-      <div ref={gridRef} className="grid gap-10 sm:grid-cols-2 sm:gap-8">
-        {shown.map((project, index) => (
-          <ProjectCard
-            key={project._id}
-            project={project}
-            featured={!skill && index === 0}
-            hiddenOnPhone={!expanded && index >= PHONE_LIMIT}
-            reveal={revealOrder(index, touched)}
-          />
-        ))}
+      <div ref={gridRef}>
+        <CardStack>
+          {shown.map((project, index) => (
+            <StackItem key={project._id} index={index} className={!expanded && index >= PHONE_LIMIT ? "max-sm:hidden" : ""}>
+              <ProjectCard project={project} featured={!skill && index === 0} reveal={revealOrder(index, touched)} />
+            </StackItem>
+          ))}
+        </CardStack>
       </div>
       {hiddenCount > 0 && (
         <div className="mt-10 flex justify-center sm:hidden">

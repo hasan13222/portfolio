@@ -90,7 +90,10 @@ function ProjectLinks({ project, primary }) {
   );
 }
 
-export default function ProjectCard({ project, featured = false, hiddenOnPhone = false, reveal = null }) {
+// Every card lays out the same way, so the cards stack edge to edge (CardStack): screenshot over
+// text on narrow screens, side by side from lg. `featured` (the flagship) adds three feature
+// highlights and the teal Live site button.
+export default function ProjectCard({ project, featured = false, reveal = null }) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const titleId = useId();
@@ -115,9 +118,7 @@ export default function ProjectCard({ project, featured = false, hiddenOnPhone =
 
   return (
     <article
-      className={`group flex flex-col p-4 sm:p-5 ${card} ${featured ? "sm:col-span-2 lg:flex-row lg:gap-4" : ""} ${
-        hiddenOnPhone ? "max-sm:hidden" : ""
-      }`}
+      className={`group flex flex-col p-4 sm:p-5 lg:flex-row lg:gap-4 ${card}`}
       // Names the card for a View Transition when the grid changes (applied under .vt-cards only).
       data-vt-card=""
       // Rises in as it scrolls into view (RevealObserver), staggered across its row. Null once the
@@ -126,8 +127,8 @@ export default function ProjectCard({ project, featured = false, hiddenOnPhone =
       style={{ "--vt-name": projectTransitionName(project._id), ...(reveal === null ? {} : revealIndex(reveal)) }}
     >
       {project.picture && (
-        <div className={`w-full shrink-0 rounded-tile p-2.5 shadow-inset ${featured ? "lg:w-3/5 lg:self-center" : "self-start"}`}>
-          <div className="aspect-[16/10] overflow-hidden rounded-well" {...pan}>
+        <div className="w-full shrink-0 self-start rounded-tile p-2.5 shadow-inset lg:w-3/5 lg:self-center">
+          <div className="aspect-[16/10] overflow-hidden rounded-well sm:aspect-[2/1] lg:aspect-[16/10]" {...pan}>
             <Image
               src={project.picture}
               alt={`Screenshot of ${project.name}`}
@@ -139,7 +140,7 @@ export default function ProjectCard({ project, featured = false, hiddenOnPhone =
           </div>
         </div>
       )}
-      <div className={`flex flex-1 flex-col px-2 pb-2 pt-6 ${featured ? "lg:p-6" : ""}`}>
+      <div className="flex flex-1 flex-col px-2 pb-2 pt-6 lg:p-6">
         {/* tabIndex -1: "Show more projects" moves focus here, to the first card it reveals. */}
         <h3 tabIndex={-1} className={`tracking-tight ${featured ? "text-2xl" : "text-xl"}`}>
           {project.name}
