@@ -15,7 +15,7 @@ export async function generateMetadata() {
       title: title ?? "Jamil — Full Stack Web Developer",
       description: summary?.description,
       type: "website",
-      ...(summary?.picture && { images: [summary.picture] }),
+      // No images here: opengraph-image.jsx draws the 1200×630 preview card.
     },
   };
 }
