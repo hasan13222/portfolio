@@ -11,22 +11,32 @@ afterEach(() => {
 
 describe("Home", () => {
   it("requests every section's data and renders it", async () => {
-    getData.mockImplementation(async (path) => apiData[path]);
+    getData.mockImplementation(async (path) => apiData[path])
 
-    const { container } = render(await Home());
+    const { container } = render(await Home())
 
-    expect(getData.mock.calls.map(([path]) => path).sort()).toEqual(Object.keys(apiData).sort());
-    expect(screen.getByRole("heading", { level: 1, name: summary.title })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "About" })).toBeInTheDocument();
-    expect(screen.getByText("React")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: "Shop App" })).toBeInTheDocument();
-    const email = apiData["about/personal-details"].email;
-    expect(container.querySelector(`section#contact a[href="mailto:${email}"]`)).toBeInTheDocument();
+    expect(getData.mock.calls.map(([path]) => path).sort()).toEqual(
+      Object.keys(apiData).sort(),
+    )
+    expect(
+      screen.getByRole("heading", { level: 1, name: summary.title }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole("heading", { level: 2, name: "About" }),
+    ).toBeInTheDocument()
+    expect(screen.getByText("React")).toBeInTheDocument()
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Shop App" }),
+    ).toBeInTheDocument()
+    const email = apiData["about/personal-details"].email
+    expect(
+      container.querySelector(`section#contact a[href="mailto:${email}"]`),
+    ).toBeInTheDocument()
     for (const id of ["about", "skills", "projects", "contact"]) {
-      expect(container.querySelector(`section#${id}`)).toBeInTheDocument();
+      expect(container.querySelector(`section#${id}`)).toBeInTheDocument()
     }
-    expect(screen.getAllByText("Open to roles and freelance work")).toHaveLength(2); // hero and Contact
-    expect(screen.queryByText(/Couldn.t load/)).not.toBeInTheDocument();
+    expect(screen.getAllByText("Open to New Opportunities")).toHaveLength(2) // hero and Contact
+    expect(screen.queryByText(/Couldn.t load/)).not.toBeInTheDocument()
   });
 
   it("still renders, with fallbacks, when every request fails", async () => {
