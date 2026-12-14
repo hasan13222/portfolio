@@ -11,6 +11,14 @@ describe("Contact", () => {
     );
   });
 
+  it("puts a decorative mail icon before the email", () => {
+    render(<Contact email="hello@example.com" />);
+    const link = screen.getByRole("link", { name: "hello@example.com" });
+    const icon = link.firstElementChild;
+    expect(icon.tagName.toLowerCase()).toBe("svg");
+    expect(icon).toHaveAttribute("aria-hidden", "true");
+  });
+
   it.each([undefined, null, ""])("leaves out the mailto link for %p", (email) => {
     render(<Contact email={email} />);
     expect(screen.queryByRole("link", { name: /@/ })).not.toBeInTheDocument();

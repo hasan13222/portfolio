@@ -1,4 +1,4 @@
-import { FiDownload } from "react-icons/fi";
+import { FiDownload, FiMail } from "react-icons/fi";
 import Section from "@/components/Section";
 import { isAvailable } from "@/lib/format";
 import { availabilityLabel, cvLabel, cvPath } from "@/lib/site";
@@ -22,8 +22,8 @@ export default function Contact({ email, freelance }) {
           <ul className="mt-5 space-y-1">
             {email && (
               <li>
-                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center rounded font-semibold text-accent-ink underline-offset-4 hover:underline">
-                  {email}
+                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center gap-2 rounded font-semibold text-accent-ink underline-offset-4 hover:underline">
+                  <FiMail aria-hidden="true" /> {email}
                 </a>
               </li>
             )}

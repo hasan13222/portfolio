@@ -136,6 +136,7 @@ export default function ContactForm({ email }) {
           label="Name"
           type="text"
           autoComplete="name"
+          placeholder="Your full name"
           error={errors.name}
           onChange={recheck}
           onBlur={recheck}
