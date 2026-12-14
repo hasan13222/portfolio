@@ -25,8 +25,8 @@ export const socialLinks = [
   { href: "https://www.facebook.com/jamil.butex42/", label: "Facebook", Icon: FaFacebookF, inHero: false },
 ];
 
-export const cvPath = "/jamil_full_stack_dev.pdf";
-export const cvLabel = "Download CV (PDF)";
+export const cvPath = "/Jamil_Hasan_Full_Stack_Developer.pdf";
+export const cvLabel = "Download Resume (PDF)";
 
 // Shown in the hero and Contact when the backend's freelance field says "Available".
 export const availabilityLabel = "Open to New Opportunities"
