@@ -73,4 +73,13 @@ describe("Skills", () => {
     expect(onFilter.mock.calls[0][0].detail).toBe("React");
     window.removeEventListener(FILTER_EVENT, onFilter);
   });
+
+  it("rises the card in, then pops the chips out of it one by one", () => {
+    render(<Skills skills={skills} />);
+    const list = screen.getByRole("list");
+    expect(list).toHaveAttribute("data-reveal", "");
+    const items = screen.getAllByRole("listitem");
+    for (const item of items) expect(item).toHaveAttribute("data-reveal", "chip");
+    expect(items.map((li) => li.style.getPropertyValue("--reveal-i"))).toEqual(["0", "1"]);
+  });
 });

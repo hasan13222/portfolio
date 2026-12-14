@@ -194,17 +194,17 @@ Elevation:
 - Control edge: --control-edge
 - Small inset: inset 2px 2px 4px
 - Dialog: 0 25px 50px -12px
-- (+6 more)
+- (+10 more)
 Don't:
 - Don't add borders, hairlines, or tinted or white panel backgrounds to separate content.
 - Don't set small text in #0F766E on the clay; it is 4.3:1.
 - Don't introduce a second accent colour or use gradients on surfaces.
-- Don't rest a button in the inset state, raise a form field, or raise a chip that does nothing.
+- Don't rest a button in the inset state, raise a form field, or rest a chip that does nothing in the raised state.
 - Don't use a plain drop shadow anywhere except the dialog over its dimmed backdrop.
 - Don't add an accent dot to skill chips; the logo is the marker.
 - Don't set skill group labels in the display face.
 - Don't display the phone number, home address, age, nationality or interests, even though the API returns them.
 Components (17): Buttons, Navigation, Cards, Inset tiles, Inputs, Chips and badges, Footer, Focus, Primary Button, Secondary Button, Icon Circle, Navigation Bar, Text Field, Skill Chip, Linked Skill Chip, Text Button, Availability Badge
-Motion: relief, not travel; the pointer is the lamp (shadows lean ±40%, never flip), a click dents the clay, the portrait's light breathes, screenshots pan under the mouse. Every effect has a reduced-motion path. Details: the Motion section of the full file.
-Map: src/lib/motion.js, src/lib/pointer.js, src/components/PointerLight.jsx, src/components/ClayDimples.jsx, src/components/GlowPause.jsx
+Motion: relief; the pointer is the lamp (shadows lean ±40%, never flip) and is pressed into the clay (a trailing dented ring and a short trail of dents), a click dents the clay, soft teal waves flow out from behind the portrait under a slowly turning light, the job title types and deletes each role like a typewriter, sections rise in once as they scroll into view, skill chips lift and tilt out of the surface, screenshots pan under the mouse. Every effect has a reduced-motion path; every loop pauses off screen. Details: the Motion section of the full file.
+Map: src/lib/motion.js, src/lib/pointer.js, src/lib/cursor.js, src/lib/reveal.js, src/components/PointerLight.jsx, src/components/ClayCursor.jsx, src/components/ClayDimples.jsx, src/components/LoopPause.jsx, src/components/RevealObserver.jsx
 Full: .impeccable/design-full.md (read a section when you need its detail)

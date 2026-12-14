@@ -1,4 +1,4 @@
-import { cvLabel, cvPath, navLinks, socialLinks } from "@/lib/site";
+import { cvLabel, cvPath, navLinks, rolePhrases, socialLinks } from "@/lib/site";
 
 describe("site config", () => {
   it("links every nav item to an in-page anchor, with Projects first", () => {
@@ -27,5 +27,9 @@ describe("site config", () => {
   it("serves the CV from the site root and says it is a PDF", () => {
     expect(cvPath).toMatch(/^\/.+\.pdf$/);
     expect(cvLabel).toMatch(/PDF/);
+  });
+
+  it("lists the roles the hero types, Software Engineer first", () => {
+    expect(rolePhrases).toEqual(["Software Engineer", "Full Stack Developer", "Node.js Developer"]);
   });
 });

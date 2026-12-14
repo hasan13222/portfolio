@@ -1,5 +1,6 @@
 import Section, { LoadError } from "@/components/Section";
 import { groupSkills, usesSkill } from "@/lib/skills";
+import { revealIndex } from "@/lib/reveal";
 import { card } from "@/lib/ui";
 import SkillChip from "./SkillChip";
 
@@ -17,9 +18,10 @@ export default function Skills({ skills, projects }) {
       {!Array.isArray(skills) ? (
         <LoadError what="skills" />
       ) : (
-        <ul className={`${card} flex flex-wrap gap-3 p-6 sm:gap-4 sm:p-10`}>
-          {ordered.map((skill) => (
-            <li key={skill._id}>
+        // The card rises in as it scrolls into view, then the chips pop out of it one by one.
+        <ul data-reveal="" className={`${card} flex flex-wrap gap-3 p-6 sm:gap-4 sm:p-10`}>
+          {ordered.map((skill, index) => (
+            <li key={skill._id} data-reveal="chip" style={revealIndex(index)}>
               <SkillChip skill={skill} count={countFor(skill.label)} />
             </li>
           ))}

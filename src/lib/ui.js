@@ -19,3 +19,13 @@ export const card = "rounded-card bg-surface shadow-raised-lg";
 
 // Inset tile or well inside a card.
 export const insetTile = "rounded-tile shadow-inset";
+
+// Skill chip that lifts out of the clay on hover (.clay-lift in globals.css). The host is the
+// still hover target; the face moves. `linked` rests raised and lifts higher; `plain` rests sunk
+// in and rises out.
+export const liftChip = {
+  host: "clay-lift-host",
+  face: "clay-lift inline-flex items-center rounded-full text-sm font-semibold text-ink",
+  linked: "clay-lift-linked",
+  plain: "clay-lift-plain",
+};

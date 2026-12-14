@@ -81,7 +81,7 @@ export default function PointerLight() {
       aim(light.x, light.y);
     };
     // A control the pointer leaves keeps its shadow transition long enough to ease back to
-    // raised, even while the light is moving (see .clay-press in globals.css).
+    // raised, even while the light is moving (see .clay-press and .clay-lift in globals.css).
     // Removing the mark mid-transition would cancel it and snap the shadow, so it ends with the
     // box-shadow transition (or the fallback timer). Not on transitioncancel: a light step
     // re-targeting the ease cancels the old transition and starts a new one.
@@ -110,7 +110,7 @@ export default function PointerLight() {
     // relatedTarget is null when the pointer leaves the window: ease back to the default light.
     const onOut = (e) => {
       if (!e.relatedTarget) aim(0, 0);
-      const control = e.target instanceof Element ? e.target.closest(".clay-press") : null;
+      const control = e.target instanceof Element ? e.target.closest(".clay-press, .clay-lift") : null;
       if (control && !(e.relatedTarget instanceof Node && control.contains(e.relatedTarget))) markHoverOut(control);
     };
     const onScroll = () => {

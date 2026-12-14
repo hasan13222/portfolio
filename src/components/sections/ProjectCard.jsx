@@ -3,6 +3,7 @@ import { useId, useRef } from "react";
 import Image from "next/image";
 import { FiArrowUpRight, FiChevronRight, FiGithub, FiX } from "react-icons/fi";
 import { projectTransitionName } from "@/lib/motion";
+import { revealIndex } from "@/lib/reveal";
 import { LIGHT_QUERY } from "@/lib/pointer";
 import { newTabNote } from "@/lib/site";
 import { parseStack } from "@/lib/skills";
@@ -89,7 +90,7 @@ function ProjectLinks({ project, primary }) {
   );
 }
 
-export default function ProjectCard({ project, featured = false, hiddenOnPhone = false }) {
+export default function ProjectCard({ project, featured = false, hiddenOnPhone = false, reveal = null }) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const titleId = useId();
@@ -119,7 +120,10 @@ export default function ProjectCard({ project, featured = false, hiddenOnPhone =
       }`}
       // Names the card for a View Transition when the grid changes (applied under .vt-cards only).
       data-vt-card=""
-      style={{ "--vt-name": projectTransitionName(project._id) }}
+      // Rises in as it scrolls into view (RevealObserver), staggered across its row. Null once the
+      // visitor has filtered or expanded the grid: View Transitions animate those changes.
+      data-reveal={reveal === null ? undefined : ""}
+      style={{ "--vt-name": projectTransitionName(project._id), ...(reveal === null ? {} : revealIndex(reveal)) }}
     >
       {project.picture && (
         <div className={`w-full shrink-0 rounded-tile p-2.5 shadow-inset ${featured ? "lg:w-3/5 lg:self-center" : "self-start"}`}>

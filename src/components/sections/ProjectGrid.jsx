@@ -9,12 +9,22 @@ import ProjectCard from "./ProjectCard";
 // How many cards a phone shows before "Show more": the flagship plus three.
 const PHONE_LIMIT = 4;
 
+// Each card's place in the scroll-reveal stagger: the full-width flagship first, then the two cards
+// of each row 90ms apart. Null once the grid has been filtered or expanded.
+export function revealOrder(index, touched) {
+  if (touched) return null;
+  return index === 0 ? 0 : (index - 1) % 2;
+}
+
 // The first project is the flagship and gets a full-width card. A skill chip can narrow the
 // grid to the projects built with that skill; "Show all projects" undoes it. On phones the
 // list stops after PHONE_LIMIT cards until the visitor asks for the rest.
 export default function ProjectGrid({ projects }) {
   const [skill, setSkill] = useState(null);
   const [expanded, setExpanded] = useState(false);
+  // Once the visitor filters or expands the grid, cards stop waiting to be revealed, for good:
+  // View Transitions animate those changes, and a newly shown card should never start hidden.
+  const [touched, setTouched] = useState(false);
   const gridRef = useRef(null);
   const firstRevealed = useRef(-1);
 
@@ -28,7 +38,10 @@ export default function ProjectGrid({ projects }) {
   }, [expanded]);
 
   useEffect(() => {
-    const onFilter = (e) => setSkill(e.detail || null);
+    const onFilter = (e) => {
+      setTouched(true);
+      setSkill(e.detail || null);
+    };
     window.addEventListener(FILTER_EVENT, onFilter);
     return () => window.removeEventListener(FILTER_EVENT, onFilter);
   }, []);
@@ -58,6 +71,7 @@ export default function ProjectGrid({ projects }) {
             project={project}
             featured={!skill && index === 0}
             hiddenOnPhone={!expanded && index >= PHONE_LIMIT}
+            reveal={revealOrder(index, touched)}
           />
         ))}
       </div>
@@ -67,7 +81,10 @@ export default function ProjectGrid({ projects }) {
             type="button"
             onClick={() => {
               firstRevealed.current = PHONE_LIMIT;
-              withViewTransition(() => setExpanded(true), CARDS_SCOPE);
+              withViewTransition(() => {
+                setTouched(true);
+                setExpanded(true);
+              }, CARDS_SCOPE);
             }}
             className={`${raisedPill} min-h-11 px-6 text-sm`}>
             Show {hiddenCount} more {hiddenCount === 1 ? "project" : "projects"}
