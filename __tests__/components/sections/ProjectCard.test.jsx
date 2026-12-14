@@ -167,11 +167,19 @@ describe("parseStack", () => {
     expect(live(container)).not.toHaveClass("bg-accent");
   });
 
-  it("can be hidden on phones", () => {
-    const { container, rerender } = render(<ProjectCard project={full} hiddenOnPhone />);
-    expect(container.querySelector("article")).toHaveClass("max-sm:hidden");
+  it("lays out the same way featured or not, so stacked cards line up", () => {
+    const { container, rerender } = render(<ProjectCard project={full} featured />);
+    const layout = () => container.querySelector("article").className;
+    const featured = layout();
     rerender(<ProjectCard project={full} />);
-    expect(container.querySelector("article")).not.toHaveClass("max-sm:hidden");
+    expect(layout()).toBe(featured);
+    expect(layout()).toContain("lg:flex-row");
+  });
+
+  it("shows a wider, shorter screenshot on tablets, where it sits above the text", () => {
+    const { container } = render(<ProjectCard project={full} />);
+    const well = container.querySelector("article img").parentElement;
+    expect(well).toHaveClass("aspect-[16/10]", "sm:aspect-[2/1]", "lg:aspect-[16/10]");
   });
 });
 

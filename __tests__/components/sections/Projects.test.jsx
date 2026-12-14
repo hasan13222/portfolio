@@ -14,11 +14,22 @@ describe("Projects", () => {
     }
   });
 
-  it("features the first project across the full width", () => {
-    render(<Projects projects={projects} />);
+  it("stacks the cards in order, each in its own sticky slot a step above the next", () => {
+    const { container } = render(<Projects projects={projects} />);
+    const items = [...container.querySelectorAll("[data-stack] > [data-stack-item]")];
+    expect(items).toHaveLength(projects.length);
+    items.forEach((item, i) => {
+      expect(item.style.zIndex).toBe(String(i + 1));
+      expect(item.querySelector("h3")).toHaveTextContent(projects[i].name);
+    });
+  });
+
+  it("features the first project: its highlights and the teal Live site", () => {
+    const list = [0, 1].map((i) => ({ _id: `p${i}`, name: `P${i}`, live_link: "https://x.dev", features: "One_bTwo" }));
+    render(<Projects projects={list} />);
     const [first, second] = screen.getAllByRole("article");
-    expect(first).toHaveClass("sm:col-span-2");
-    expect(second).not.toHaveClass("sm:col-span-2");
+    expect(first.querySelector("a[href='https://x.dev']")).toHaveClass("bg-accent");
+    expect(second.querySelector("a[href='https://x.dev']")).not.toHaveClass("bg-accent");
   });
 
   it("renders no cards for an empty list", () => {
@@ -47,7 +58,7 @@ describe("Projects", () => {
     const names = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
     expect(names).toEqual(expect.arrayContaining(["Alpha", "Gamma"]));
     expect(names).not.toContain("Beta");
-    for (const article of screen.getAllByRole("article")) expect(article).not.toHaveClass("sm:col-span-2");
+    for (const article of screen.getAllByRole("article")) expect(article.querySelector("a.bg-accent")).toBeNull();
 
     act(() => window.dispatchEvent(new CustomEvent(FILTER_EVENT, { detail: "Vue" })));
     expect(screen.getByRole("status")).toHaveTextContent("Showing 1 project built with Vue");
@@ -89,7 +100,8 @@ describe("Projects", () => {
     const many = Array.from({ length: 6 }, (_, i) => ({ ...projects[0], _id: `m${i}`, name: `App ${i}` }));
     const user = userEvent.setup();
     render(<Projects projects={many} />);
-    const hidden = () => screen.getAllByRole("article").filter((card) => card.classList.contains("max-sm:hidden"));
+    // The card's stack slot is what hides, so no empty slot is left behind.
+    const hidden = () => screen.getAllByRole("article").filter((card) => card.closest("[data-stack-item]").classList.contains("max-sm:hidden"));
     expect(hidden()).toHaveLength(2);
 
     await user.click(screen.getByRole("button", { name: "Show 2 more projects" }));
@@ -108,12 +120,12 @@ describe("Projects", () => {
     expect(screen.queryByRole("button", { name: /more project/ })).not.toBeInTheDocument();
   });
 
-  it("rises the cards in as they scroll into view: the flagship, then each row's pair", () => {
+  it("rises each card in on its own as it scrolls into view", () => {
     const list = [0, 1, 2, 3, 4].map((i) => ({ _id: `p${i}`, name: `P${i}` }));
     render(<Projects projects={list} />);
     const cards = screen.getAllByRole("article");
     for (const card of cards) expect(card).toHaveAttribute("data-reveal", "");
-    expect(cards.map((c) => c.style.getPropertyValue("--reveal-i"))).toEqual(["0", "0", "1", "0", "1"]);
+    expect(cards.map((c) => c.style.getPropertyValue("--reveal-i"))).toEqual(["0", "0", "0", "0", "0"]);
     // The transition name is kept alongside.
     expect(cards[0].style.getPropertyValue("--vt-name")).toBe("project-p0");
   });
@@ -136,7 +148,7 @@ describe("Projects", () => {
   });
 
   it("orders the reveal stagger, or none once touched", () => {
-    expect([0, 1, 2, 3, 4].map((i) => revealOrder(i, false))).toEqual([0, 0, 1, 0, 1]);
+    expect([0, 1, 2, 3, 4].map((i) => revealOrder(i, false))).toEqual([0, 0, 0, 0, 0]);
     expect(revealOrder(2, true)).toBeNull();
   });
 });
