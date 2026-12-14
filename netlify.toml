@@ -1,0 +1,4 @@
+# Netlify Image CDN (/.netlify/images) only fetches remote images from these hosts.
+# Keep in step with images.domains in next.config.js.
+[images]
+  remote_images = ["https://i\\.ibb\\.co\\.com/.*", "https://admirable-douhua-9246c6\\.netlify\\.app/.*"]
