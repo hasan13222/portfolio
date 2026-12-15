@@ -12,7 +12,7 @@ async function fillForm(page) {
 
 test("shows the thank-you message when sending succeeds", async ({ page }) => {
   let body;
-  await page.route("**/send-email", async (route) => {
+  await page.route("**/api/contact", async (route) => {
     body = route.request().postDataJSON();
     await route.fulfill({ json: { success: true } });
   });
@@ -22,11 +22,11 @@ test("shows the thank-you message when sending succeeds", async ({ page }) => {
   await form.getByRole("button", { name: "Send message" }).click();
 
   await expect(page.getByText(/Thanks! Your message was sent/)).toBeVisible();
-  expect(body).toEqual({ name: "Playwright", email: "e2e@example.com", message: "Automated test message" });
+  expect(body).toEqual({ name: "Playwright", email: "e2e@example.com", message: "Automated test message", website: "" });
 });
 
 test("shows an error when sending fails", async ({ page }) => {
-  await page.route("**/send-email", (route) => route.fulfill({ json: { success: false } }));
+  await page.route("**/api/contact", (route) => route.fulfill({ json: { success: false } }));
   await page.goto("/");
 
   const form = await fillForm(page);
@@ -37,7 +37,7 @@ test("shows an error when sending fails", async ({ page }) => {
 
 test("an empty submission shows inline errors, focuses the first field and sends nothing", async ({ page }) => {
   let requests = 0;
-  await page.route("**/send-email", (route) => {
+  await page.route("**/api/contact", (route) => {
     requests += 1;
     return route.fulfill({ json: { success: true } });
   });

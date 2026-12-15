@@ -2,7 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ContactForm, { validate } from "@/components/sections/ContactForm";
 
-const SEND_EMAIL_URL = "https://portfolio-server-indol-omega.vercel.app/send-email";
+const SEND_EMAIL_URL = "https://portfolio-project-server.vercel.app/api/contact";
 const ERROR = /Couldn.t send your message/;
 
 const jsonResponse = (body) => ({ json: async () => body });
@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 describe("ContactForm", () => {
-  it("POSTs the name, email and message as JSON to the send-email endpoint", async () => {
+  it("POSTs the name, email, message and empty honeypot as JSON to the portfolio server's contact endpoint", async () => {
     fetch.mockResolvedValue(jsonResponse({ success: true }));
     const user = userEvent.setup();
     render(<ContactForm />);
@@ -38,7 +38,7 @@ describe("ContactForm", () => {
     expect(url).toBe(SEND_EMAIL_URL);
     expect(options.method).toBe("POST");
     expect(options.headers).toEqual({ "Content-Type": "application/json" });
-    expect(JSON.parse(options.body)).toEqual({ name: "Ada", email: "ada@example.com", message: "Hello there" });
+    expect(JSON.parse(options.body)).toEqual({ name: "Ada", email: "ada@example.com", message: "Hello there", website: "" });
     expect(options.signal).toBeInstanceOf(AbortSignal);
   });
 
@@ -175,6 +175,39 @@ describe("ContactForm", () => {
 
     expect(await screen.findByText(ERROR)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "hello@example.com" })).toHaveAttribute("href", "mailto:hello@example.com");
+  });
+
+  it("hides the honeypot field from visitors, keyboards and screen readers", () => {
+    const { container } = render(<ContactForm />);
+    const honeypot = container.querySelector('input[name="website"]');
+    expect(honeypot).toHaveAttribute("tabindex", "-1");
+    expect(honeypot).toHaveAttribute("autocomplete", "off");
+    expect(honeypot).not.toBeRequired();
+    expect(honeypot.closest('[aria-hidden="true"]')).toHaveClass("absolute", "-left-[9999px]");
+    expect(screen.queryByRole("textbox", { name: "Website" })).not.toBeInTheDocument();
+  });
+
+  it("sends whatever a bot typed into the honeypot, so the server can drop it", async () => {
+    fetch.mockResolvedValue(jsonResponse({ success: true }));
+    const user = userEvent.setup();
+    const { container } = render(<ContactForm />);
+
+    await fillForm(user);
+    container.querySelector('input[name="website"]').value = "https://spam.example";
+    await submit(user);
+
+    expect(JSON.parse(fetch.mock.calls[0][1].body).website).toBe("https://spam.example");
+  });
+
+  it("shows an error when the server rate-limits the visitor", async () => {
+    fetch.mockResolvedValue(jsonResponse({ success: false, message: "Too many messages. Please try again later." }));
+    const user = userEvent.setup();
+    render(<ContactForm />);
+
+    await fillForm(user);
+    await submit(user);
+
+    expect(await screen.findByText(ERROR)).toBeInTheDocument();
   });
 
   it("shows a placeholder in the name field", () => {
