@@ -57,3 +57,9 @@ The contact form (`src/components/sections/ContactForm.jsx`) POSTs to a differen
 ## Plans
 
 Implementation plans live in `plan.md` at the repo root while they are in progress. Never move, rename, archive or delete `plan.md` on your own, even when the plan is fully implemented or merged. Archive it only when the user explicitly says so in the current conversation. When the work looks done, you may ask once whether to archive it. To archive, move it to `docs/plans/archive/YYYY-MM-DD-<slug>.md`, using today's date.
+
+## Git workflow
+
+- **Never commit or push automatically.** Before any `git commit`, `git push` or `gh pr create`, stop, show what will be committed or pushed, and ask the user for explicit consent. Approval for one commit or push does not carry over to the next.
+- **Never merge.** Do not run `git merge`, `gh pr merge`, or any API/MCP call that merges a branch or pull request. The user merges themselves. When work is ready, say so and leave the merge to them.
+- A global PreToolUse hook (`~/.claude/hooks/block-merge.sh`) enforces the no-merge rule, and the user-level `~/.claude/settings.json` requires a permission prompt for `git commit`, `git push` and `gh pr create`.
