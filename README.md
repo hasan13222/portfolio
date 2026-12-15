@@ -64,7 +64,7 @@ The site stores no content itself. It reads everything from these endpoints:
 | Education / experience | `GET .../api/education`, `GET .../api/experience` |
 | Skills | `GET .../api/skills` |
 | Projects | `GET .../api/projects` |
-| Contact form | `POST https://portfolio-server-indol-omega.vercel.app/send-email` |
+| Contact form | `POST .../api/contact` (saves the message, emails it, auto-replies) |
 
 Every read goes through `getData()` in `src/lib/api.js`. It returns `null` instead of throwing when a request fails.
 
@@ -82,7 +82,7 @@ npm run test:e2e       # end-to-end tests (Playwright, Chromium)
 
 - **Unit and component tests** live in the top-level `__tests__/` folder, which mirrors `src/`, with shared fixtures in `__tests__/fixtures.js`. They never touch the network: `getData` and `fetch` are mocked, and Jest runs with `TZ=UTC`, so results are the same on every machine.
 - **Coverage:** Jest enforces a minimum (`coverageThreshold` in `jest.config.js`), so code added without tests fails the run.
-- **End-to-end tests** live in `e2e/`. Playwright starts the dev server for you, and the tests read the live content backend. They only check page structure, so content changes don't break them. The contact form's send-email request is intercepted, so no real email is sent. Before the first run, install the browser with `npx playwright install chromium`.
+- **End-to-end tests** live in `e2e/`. Playwright starts the dev server for you, and the tests read the live content backend. They only check page structure, so content changes don't break them. The contact form's POST to `/api/contact` is intercepted, so no real email is sent. Before the first run, install the browser with `npx playwright install chromium`.
 - **CI** (`.github/workflows/ci.yml`) runs lint, the tests with coverage and the build on every pull request and every push to `main`. It then runs the E2E tests against the production build.
 
 ## Project structure

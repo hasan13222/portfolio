@@ -1,4 +1,4 @@
-const API_BASE = "https://portfolio-project-server.vercel.app/api";
+export const API_BASE = "https://portfolio-project-server.vercel.app/api";
 
 // Fetches `${API_BASE}/${path}` and returns the response's `data` field.
 // Returns null on any failure so a backend outage never breaks the build or a page.

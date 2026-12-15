@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import { FiCheck } from "react-icons/fi";
+import { API_BASE } from "@/lib/api";
 import { accentPill, raisedPill } from "@/lib/ui";
 
-const SEND_EMAIL_URL = "https://portfolio-server-indol-omega.vercel.app/send-email";
+const SEND_EMAIL_URL = `${API_BASE}/contact`;
 const TIMEOUT_MS = 15000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -73,8 +74,8 @@ export default function ContactForm({ email }) {
     const form = e.currentTarget;
     // FormData rather than form.name/form.email: `form.name` is the form's own name attribute,
     // and only resolves to the input because browsers let named controls override it.
-    const { name, email: from, message } = Object.fromEntries(new FormData(form));
-    const body = { name, email: from, message };
+    const { name, email: from, message, website = "" } = Object.fromEntries(new FormData(form));
+    const body = { name, email: from, message, website };
 
     const found = validate(body);
     setErrors(found);
@@ -129,6 +130,13 @@ export default function ContactForm({ email }) {
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <p className="text-sm text-muted">All fields are required.</p>
+      {/* Honeypot: off screen and out of the tab order and the accessibility tree, so only bots fill it.
+          The server drops any message that has it filled. Off screen rather than display:none,
+          which some bots skip. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor={`${id}-website`}>Website</label>
+        <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field
           id={`${id}-name`}
