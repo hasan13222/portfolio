@@ -3,6 +3,7 @@ import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SkipLink from "@/components/SkipLink";
+import ChatWidget from "@/components/ChatWidget";
 import { REVEAL_BOOT } from "@/lib/reveal";
 import { HEAD_TIDY } from "@/lib/headTidy";
 import "./globals.css";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }) {
             {children}
           </main>
           <Footer />
+          <ChatWidget />
         </Providers>
       </body>
     </html>
