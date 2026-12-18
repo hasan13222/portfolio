@@ -1,6 +1,6 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import ChatWidget, { CHAT_URL, Linkified, MAX_CHARS, STARTERS } from "@/components/ChatWidget";
+import ChatWidget, { CHAT_URL, Linkified, MAX_CHARS, STARTERS, THINKING_STEPS, TypingIndicator } from "@/components/ChatWidget";
 
 const reply = (text, status = 200) => ({ ok: status < 400, status, json: async () => ({ success: true, data: { reply: text } }) });
 const failure = (status) => ({ ok: false, status, json: async () => ({ success: false, message: "nope" }) });
@@ -255,5 +255,22 @@ describe("Linkified", () => {
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
     expect(screen.getByTestId("out")).toHaveTextContent("See https://shop.example/app. Or <b>this</b>.");
     expect(screen.getByTestId("out").querySelector("b")).toBeNull();
+  });
+});
+
+describe("TypingIndicator", () => {
+  it("moves the thinking line on while a slow reply is on its way", () => {
+    jest.useFakeTimers();
+    try {
+      render(<TypingIndicator />);
+      const status = screen.getByRole("status");
+      expect(status).toHaveTextContent(`${THINKING_STEPS[0].text}…`);
+      act(() => jest.advanceTimersByTime(THINKING_STEPS[1].after));
+      expect(status).toHaveTextContent(`${THINKING_STEPS[1].text}…`);
+      act(() => jest.advanceTimersByTime(THINKING_STEPS[2].after - THINKING_STEPS[1].after));
+      expect(status).toHaveTextContent(`${THINKING_STEPS[2].text}…`);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 });
