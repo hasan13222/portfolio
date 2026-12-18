@@ -1,6 +1,6 @@
 "use client";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
-import { FiMessageCircle, FiSend, FiX } from "react-icons/fi";
+import { FiMessageCircle, FiRotateCcw, FiSend, FiX } from "react-icons/fi";
 import { API_BASE } from "@/lib/api";
 import { accentPill, card, raisedCircle, raisedPill } from "@/lib/ui";
 
@@ -41,6 +41,8 @@ export default function ChatWidget() {
   const inputRef = useRef(null);
   const listRef = useRef(null);
   const wasOpen = useRef(false);
+  // The request in flight, so clearing can cancel it and its reply can't land in the new session.
+  const requestRef = useRef(null);
   const panelId = useId();
 
   // Focus moves into the panel when it opens and back to the bubble when it closes.
@@ -76,6 +78,7 @@ export default function ChatWidget() {
     setLoading(true);
 
     const controller = new AbortController();
+    requestRef.current = controller;
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
       const res = await fetch(CHAT_URL, {
@@ -88,16 +91,35 @@ export default function ChatWidget() {
       const json = await res.json();
       const reply = json?.data?.reply;
       if (!res.ok || typeof reply !== "string") throw new Error(FAILED);
+      if (requestRef.current !== controller) return;
       setMessages((current) => [...current, { role: "assistant", content: reply }]);
     } catch (err) {
+      if (requestRef.current !== controller) return;
       setError(err.message === BUSY ? BUSY : FAILED);
     } finally {
       clearTimeout(timer);
-      setLoading(false);
-      // Ready for the next question.
-      inputRef.current?.focus();
+      // Skip this if the chat was cleared while waiting: that request no longer matters.
+      if (requestRef.current === controller) {
+        requestRef.current = null;
+        setLoading(false);
+        // Ready for the next question.
+        inputRef.current?.focus();
+      }
     }
   };
+
+  // Start over: forget the conversation and cancel any question still waiting for a reply.
+  const clear = () => {
+    const pending = requestRef.current;
+    requestRef.current = null;
+    pending?.abort();
+    setMessages([]);
+    setInput("");
+    setError("");
+    setLoading(false);
+    inputRef.current?.focus();
+  };
+  const canClear = messages.length > 0 || loading || Boolean(error);
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -118,9 +140,16 @@ export default function ChatWidget() {
               <h2 className="text-lg">Ask about Jamil</h2>
               <p className="text-xs text-muted">Answers come from this portfolio&apos;s data.</p>
             </div>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className={`${raisedCircle} h-10 w-10`}>
-              <FiX aria-hidden="true" size={18} />
-            </button>
+            <div className="flex shrink-0 items-center gap-2">
+              {canClear && (
+                <button type="button" onClick={clear} aria-label="Clear chat" title="Clear chat" className={`${raisedCircle} h-10 w-10`}>
+                  <FiRotateCcw aria-hidden="true" size={16} />
+                </button>
+              )}
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className={`${raisedCircle} h-10 w-10`}>
+                <FiX aria-hidden="true" size={18} />
+              </button>
+            </div>
           </header>
 
           <div ref={listRef} aria-live="polite" className="flex-1 space-y-3 overflow-y-auto px-5 py-3 text-sm">
