@@ -11,7 +11,7 @@ const nextConfig = {
   },
   images: {
     ...(onNetlify ? { loader: 'custom', loaderFile: './src/lib/imageLoader.js' } : {}),
-    domains: ['admirable-douhua-9246c6.netlify.app', 'i.ibb.co.com'],
+    domains: ['admirable-douhua-9246c6.netlify.app', 'i.ibb.co.com', 'res.cloudinary.com'],
   },
   async redirects() {
     return [
