@@ -5,7 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev     # dev server on http://localhost:3000
+npm run dev     # dev server on http://localhost:3000, talking to the live API
+npm run dev:local # same, talking to the local backend (http://localhost:5000/api)
 npm run build   # production build
 npm run lint    # next lint (extends next/core-web-vitals)
 npm test          # Jest unit + component tests (fast, offline)
@@ -31,7 +32,7 @@ Next.js 13.4 App Router, React 18, plain JavaScript (no TypeScript), Tailwind CS
 
 **The site is one page.** `src/app/page.js` is an async server component. It fetches everything in parallel with `getData()` and renders the section components in `src/components/sections/` (Hero, About, Skills, Projects, Contact). Each section is an anchor (`#about` and so on) that `Navbar` links to. The old routes (`/about`, `/skills`, `/projects`, `/contact`, `/services`) exist only as permanent redirects in `next.config.js`.
 
-**Content comes from an external API.** Projects, skills, about details, education and experience live in a separate backend at `https://portfolio-project-server.vercel.app/api/...`, so change content there, not in this repo. Always fetch through `getData(path, revalidate)` in `src/lib/api.js`:
+**Content comes from an external API.** Projects, skills, about details, education and experience live in a separate backend at `https://portfolio-project-server.vercel.app/api/...`, so change content there, not in this repo. `API_BASE` in `src/lib/api.js` is the live API unless `NEXT_PUBLIC_API_TARGET=local` (what `npm run dev:local` sets) or `NEXT_PUBLIC_API_URL` says otherwise; see `.env.example`. The backend's CORS only allows the local site on port 3000. Always fetch through `getData(path, revalidate)` in `src/lib/api.js`:
 - It returns the response's `data` field.
 - On any failure it returns `null` instead of throwing, so every section must handle `null`. Use `LoadError` from `src/components/Section.jsx`.
 - The page refreshes every 600 seconds (ISR).
