@@ -16,6 +16,35 @@ const GREETING = "Hi! Ask me anything about Jamil's projects, skills or experien
 const BUSY = "Too many questions for now. Please try again later, or use the contact form below.";
 const FAILED = "Sorry, I couldn't answer just now. Please try again, or use the contact form below.";
 
+// What the typing indicator says while a reply is on its way. Replies can take up to ~25 s on the
+// free model tier, so the line moves on after a few seconds instead of sitting still.
+export const THINKING_STEPS = [
+  { after: 0, text: "Thinking" },
+  { after: 4000, text: "Looking through Jamil's work" },
+  { after: 12000, text: "Still on it, almost there" },
+];
+
+// Three clay dots that rise out of the bubble in a wave, beside a line that moves on over time.
+export function TypingIndicator() {
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const timers = THINKING_STEPS.slice(1).map((s, i) => setTimeout(() => setStep(i + 1), s.after));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+  return (
+    <p role="status" className="flex max-w-[85%] items-center gap-3 rounded-tile px-4 py-3 text-muted shadow-inset">
+      <span className="chat-dots" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </span>
+      <span key={step} className="chat-thinking-text">
+        {THINKING_STEPS[step].text}…
+      </span>
+    </p>
+  );
+}
+
 const URL_PATTERN = /(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])/g;
 
 // Replies are plain text: URLs become links, everything else stays text (no HTML is injected).
@@ -174,11 +203,7 @@ export default function ChatWidget() {
                 </p>
               ),
             )}
-            {loading && (
-              <p role="status" className="max-w-[85%] rounded-tile px-4 py-3 text-muted shadow-inset">
-                Thinking…
-              </p>
-            )}
+            {loading && <TypingIndicator />}
             {error && (
               <p role="alert" className="text-danger">
                 {error}
