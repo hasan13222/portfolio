@@ -2,7 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ContactForm, { validate } from "@/components/sections/ContactForm";
 
-const SEND_EMAIL_URL = "https://portfolio-project-server.vercel.app/api/contact";
+const SEND_EMAIL_URL = "https://api.test/api/contact";
 const ERROR = /Couldn.t send your message/;
 
 const jsonResponse = (body) => ({ json: async () => body });

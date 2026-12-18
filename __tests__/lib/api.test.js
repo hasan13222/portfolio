@@ -1,6 +1,6 @@
-import { API_BASE, LIVE_API, LOCAL_API, getData, resolveApiBase } from "@/lib/api";
+import { API_BASE, getData } from "@/lib/api";
 
-const BASE = "https://portfolio-project-server.vercel.app/api";
+const BASE = "https://api.test/api";
 
 const response = ({ ok = true, status = 200, json = async () => ({}) } = {}) => ({ ok, status, json });
 
@@ -14,27 +14,9 @@ afterEach(() => {
   delete global.fetch;
 });
 
-describe("resolveApiBase", () => {
-  it("uses the live backend by default", () => {
-    expect(resolveApiBase()).toBe(LIVE_API);
-    expect(resolveApiBase({ url: "", target: "" })).toBe(LIVE_API);
-    expect(resolveApiBase({ target: "live" })).toBe(LIVE_API);
-    expect(resolveApiBase({ target: "something-else" })).toBe(LIVE_API);
-  });
-
-  it("uses the local backend when the target is local", () => {
-    expect(LOCAL_API).toBe("http://localhost:5000/api");
-    expect(resolveApiBase({ target: "local" })).toBe(LOCAL_API);
-    expect(resolveApiBase({ target: " LOCAL " })).toBe(LOCAL_API);
-  });
-
-  it("prefers a full URL over the target and drops trailing slashes", () => {
-    expect(resolveApiBase({ url: " https://preview.example/api/ ", target: "local" })).toBe("https://preview.example/api");
-  });
-
-  it("is the live backend in tests, where no variable is set", () => {
-    expect(API_BASE).toBe(LIVE_API);
-    expect(BASE).toBe(LIVE_API);
+describe("API_BASE", () => {
+  it("comes from NEXT_PUBLIC_API_URL", () => {
+    expect(API_BASE).toBe(BASE);
   });
 });
 
