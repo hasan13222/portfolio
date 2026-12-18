@@ -161,6 +161,70 @@ describe("ChatWidget", () => {
     expect(screen.getByText("Hi there")).toBeInTheDocument();
   });
 
+  it("has no clear button before the first question", async () => {
+    const user = userEvent.setup();
+    render(<ChatWidget />);
+    await openChat(user);
+    expect(screen.queryByRole("button", { name: "Clear chat" })).not.toBeInTheDocument();
+  });
+
+  it("clear starts a new session: messages, starters and history reset", async () => {
+    fetch.mockResolvedValueOnce(reply("First answer")).mockResolvedValueOnce(reply("Fresh answer"));
+    const user = userEvent.setup();
+    render(<ChatWidget />);
+    await openChat(user);
+    await ask(user, "one");
+    await screen.findByText("First answer");
+
+    await user.click(screen.getByRole("button", { name: "Clear chat" }));
+    expect(screen.queryByText("one")).not.toBeInTheDocument();
+    expect(screen.queryByText("First answer")).not.toBeInTheDocument();
+    expect(screen.getByText(/Ask me anything about Jamil/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: STARTERS[0] })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Clear chat" })).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Your question")).toHaveFocus();
+
+    // The next question goes out without the old turns.
+    await ask(user, "two");
+    await screen.findByText("Fresh answer");
+    expect(JSON.parse(fetch.mock.calls[1][1].body).messages).toEqual([{ role: "user", content: "two" }]);
+  });
+
+  it("clear removes an error", async () => {
+    fetch.mockResolvedValueOnce(failure(503));
+    const user = userEvent.setup();
+    render(<ChatWidget />);
+    await openChat(user);
+    await ask(user, "Hi");
+    await screen.findByRole("alert");
+
+    await user.click(screen.getByRole("button", { name: "Clear chat" }));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("clear while waiting cancels the request and drops its late reply", async () => {
+    let resolve;
+    let signal;
+    fetch.mockImplementationOnce((_url, options) => {
+      signal = options.signal;
+      return new Promise((r) => (resolve = r));
+    });
+    const user = userEvent.setup();
+    render(<ChatWidget />);
+    await openChat(user);
+    await ask(user, "Hi");
+    expect(screen.getByRole("status")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Clear chat" }));
+    expect(signal.aborted).toBe(true);
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+
+    await act(async () => resolve(reply("Too late")));
+    expect(screen.queryByText("Too late")).not.toBeInTheDocument();
+    expect(screen.queryByText("Hi")).not.toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
   it("gives up after 30 seconds", async () => {
     jest.useFakeTimers();
     fetch.mockImplementationOnce(
