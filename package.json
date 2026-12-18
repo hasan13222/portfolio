@@ -4,7 +4,6 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "dev:local": "NEXT_PUBLIC_API_TARGET=local next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

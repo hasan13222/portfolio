@@ -1,5 +1,8 @@
 import "@testing-library/jest-dom";
 
+// A fixed fake backend for every test, whatever .env says; tests never call a real API.
+process.env.NEXT_PUBLIC_API_URL = "https://api.test/api";
+
 // jsdom does not implement <dialog>. These stubs mirror the browser closely enough
 // for ProjectCard: showModal opens it, close closes it and fires the `close` event.
 if (typeof HTMLDialogElement !== "undefined") {

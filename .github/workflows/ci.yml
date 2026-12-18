@@ -13,6 +13,10 @@ concurrency:
 permissions:
   contents: read
 
+# .env isn't in the repo, so the build and E2E get the backend URL here.
+env:
+  NEXT_PUBLIC_API_URL: https://portfolio-project-server.vercel.app/api
+
 jobs:
   check:
     runs-on: ubuntu-latest
