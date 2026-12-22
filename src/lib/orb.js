@@ -1,27 +1,21 @@
-// Pure maths for the chat orb's magnetic pull (src/components/ChatOrb.jsx). Within MAGNET_RADIUS
-// of the orb's centre the orb leans toward the pointer: the pull grows as the pointer comes in
-// and fades back to nothing at the edge, so the orb never jumps when the pointer crosses it.
+// Pure maths for the chat orb (src/components/ChatOrb.jsx). The orb itself never moves: within
+// LEAN_RADIUS of its centre the energy inside the glass leans toward the pointer. The lean is
+// nothing at the edge of the field and on the centre, and strongest halfway between, so it never
+// jumps when the pointer crosses either.
 
-export const MAGNET_RADIUS = 150; // px from the orb's centre where the pull starts
-export const MAGNET_PULL = 0.4; // share of the pointer's offset the orb follows, at full strength
-export const MAGNET_MAX = 14; // px the orb may travel from home
+export const LEAN_RADIUS = 150; // px from the orb's centre where the lean starts
 
-// Where the orb leans for a pointer at (px, py) and an orb centred at (cx, cy): an offset in px,
-// capped at `max`, and `near`, from 0 at the edge of the field to 1 on the centre, which the glow
-// uses to brighten as the pointer closes in.
-export function magnetOffset(px, py, cx, cy, { radius = MAGNET_RADIUS, pull = MAGNET_PULL, max = MAGNET_MAX } = {}) {
-  const dx = px - cx;
-  const dy = py - cy;
+// The canvas is drawn at 2 to 3 device pixels per CSS pixel: enough to keep hairlines clean on a
+// standard screen, without the cost of a very dense phone screen.
+export const canvasSize = (cssSize, dpr) => Math.round(cssSize * Math.min(3, Math.max(2, dpr || 1)));
+
+// How far the insides lean for a pointer at (px, py) and an orb centred at (cx, cy): x and y from
+// -1 to 1, with y pointing up as it does in WebGL.
+export function leanToward(px, py, cx, cy, radius = LEAN_RADIUS) {
+  const dx = (px - cx) / radius;
+  const dy = (cy - py) / radius;
   const distance = Math.hypot(dx, dy);
-  if (!(distance < radius)) return { x: 0, y: 0, near: 0 };
-
-  const near = 1 - distance / radius;
-  let x = dx * pull * near;
-  let y = dy * pull * near;
-  const length = Math.hypot(x, y);
-  if (length > max) {
-    x = (x / length) * max;
-    y = (y / length) * max;
-  }
-  return { x, y, near };
+  if (!(distance < 1)) return { x: 0, y: 0 };
+  const strength = 4 * (1 - distance);
+  return { x: dx * strength, y: dy * strength };
 }

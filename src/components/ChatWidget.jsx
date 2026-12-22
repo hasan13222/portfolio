@@ -2,6 +2,7 @@
 import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { FiRotateCcw, FiSend, FiX } from "react-icons/fi";
 import ChatOrb from "@/components/ChatOrb";
+import Tooltip from "@/components/Tooltip";
 import { API_BASE } from "@/lib/api";
 import { accentPill, card, raisedCircle, raisedPill } from "@/lib/ui";
 
@@ -238,15 +239,18 @@ export default function ChatWidget() {
         </section>
       )}
 
-      <ChatOrb
-        ref={toggleRef}
-        open={open}
-        busy={loading}
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls={open ? panelId : undefined}
-        aria-label={open ? "Close chat" : "Ask about Jamil"}
-      />
+      <div className="group relative flex">
+        <ChatOrb
+          ref={toggleRef}
+          open={open}
+          busy={loading}
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls={open ? panelId : undefined}
+          aria-label={open ? "Close chat" : "Ask about Jamil"}
+        />
+        {!open && <Tooltip label="Ask about Jamil" before />}
+      </div>
     </div>
   );
 }

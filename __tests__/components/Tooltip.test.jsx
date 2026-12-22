@@ -8,4 +8,10 @@ describe("Tooltip", () => {
     rerender(<Tooltip label="GitHub" above />);
     expect(screen.getByText("GitHub")).toHaveClass("bottom-full");
   });
+
+  it("sits to the left when asked, hidden on touch screens", () => {
+    render(<Tooltip label="GitHub" before />);
+    expect(screen.getByText("GitHub")).toHaveClass("right-full", "[@media(hover:none)]:hidden");
+    expect(screen.getByText("GitHub")).not.toHaveClass("left-1/2");
+  });
 });
