@@ -1,6 +1,7 @@
 "use client";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
-import { FiMessageCircle, FiRotateCcw, FiSend, FiX } from "react-icons/fi";
+import { FiRotateCcw, FiSend, FiX } from "react-icons/fi";
+import ChatOrb from "@/components/ChatOrb";
 import { API_BASE } from "@/lib/api";
 import { accentPill, card, raisedCircle, raisedPill } from "@/lib/ui";
 
@@ -237,17 +238,15 @@ export default function ChatWidget() {
         </section>
       )}
 
-      <button
+      <ChatOrb
         ref={toggleRef}
-        type="button"
+        open={open}
+        busy={loading}
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         aria-label={open ? "Close chat" : "Ask about Jamil"}
-        className={`${raisedCircle} h-14 w-14 bg-surface text-accent-ink`}
-      >
-        {open ? <FiX aria-hidden="true" size={22} /> : <FiMessageCircle aria-hidden="true" size={24} />}
-      </button>
+      />
     </div>
   );
 }
