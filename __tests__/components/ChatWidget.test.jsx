@@ -62,6 +62,21 @@ describe("ChatWidget", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("names the orb in a tooltip beside it, only while the panel is closed", async () => {
+    const user = userEvent.setup();
+    render(<ChatWidget />);
+    const orb = screen.getByRole("button", { name: "Ask about Jamil" });
+    const tip = screen.getByText("Ask about Jamil");
+    expect(tip).toHaveAttribute("aria-hidden", "true");
+    expect(orb.parentElement).toContainElement(tip);
+    expect(orb.parentElement).toHaveClass("group");
+
+    await user.click(orb);
+    expect(orb.parentElement).not.toHaveTextContent("Ask about Jamil");
+    await user.click(orb);
+    expect(orb.parentElement).toHaveTextContent("Ask about Jamil");
+  });
+
   it("launches from the orb, which swirls busy while a reply is on its way", async () => {
     let answer;
     fetch.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));

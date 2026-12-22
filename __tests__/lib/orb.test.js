@@ -1,31 +1,29 @@
-import { MAGNET_MAX, MAGNET_RADIUS, magnetOffset } from "@/lib/orb";
+import { canvasSize, LEAN_RADIUS, leanToward } from "@/lib/orb";
 
-describe("magnetOffset", () => {
-  it("does not pull from outside the field or exactly on its edge", () => {
-    expect(magnetOffset(500, 500, 0, 0)).toEqual({ x: 0, y: 0, near: 0 });
-    expect(magnetOffset(MAGNET_RADIUS, 0, 0, 0)).toEqual({ x: 0, y: 0, near: 0 });
+describe("leanToward", () => {
+  it("does not lean for a pointer outside the field, on its edge, or that is not a number", () => {
+    expect(leanToward(500, 500, 0, 0)).toEqual({ x: 0, y: 0 });
+    expect(leanToward(LEAN_RADIUS, 0, 0, 0)).toEqual({ x: 0, y: 0 });
+    expect(leanToward(NaN, 0, 0, 0)).toEqual({ x: 0, y: 0 });
   });
 
-  it("leans toward the pointer, stronger as it comes in", () => {
-    const far = magnetOffset(120, 0, 0, 0);
-    const mid = magnetOffset(60, 0, 0, 0);
-    expect(far.x).toBeGreaterThan(0);
-    expect(far.y).toBe(0);
-    expect(mid.near).toBeGreaterThan(far.near);
-    expect(magnetOffset(0, -60, 0, 0).y).toBeLessThan(0);
+  it("leans toward the pointer, with y pointing up", () => {
+    expect(leanToward(60, 0, 0, 0).x).toBeGreaterThan(0);
+    expect(leanToward(0, -60, 0, 0).y).toBeGreaterThan(0);
   });
 
-  it("rests on the centre and reports full nearness there", () => {
-    expect(magnetOffset(10, 10, 10, 10)).toEqual({ x: 0, y: 0, near: 1 });
+  it("is strongest halfway out, at 1, and fades to nothing at the centre and the edge", () => {
+    expect(leanToward(LEAN_RADIUS / 2, 0, 0, 0).x).toBeCloseTo(1);
+    expect(leanToward(LEAN_RADIUS * 0.99, 0, 0, 0).x).toBeLessThan(0.05);
+    expect(leanToward(1, 0, 0, 0).x).toBeLessThan(0.05);
   });
+});
 
-  it("never travels further than the cap", () => {
-    const { x, y } = magnetOffset(100, 100, 0, 0, { radius: 1000, pull: 1 });
-    expect(Math.hypot(x, y)).toBeCloseTo(MAGNET_MAX);
-    expect(x).toBeCloseTo(y);
-  });
-
-  it("ignores a pointer position that is not a number", () => {
-    expect(magnetOffset(NaN, 0, 0, 0)).toEqual({ x: 0, y: 0, near: 0 });
+describe("canvasSize", () => {
+  it("draws at 2 to 3 device pixels per CSS pixel", () => {
+    expect(canvasSize(56, 1)).toBe(112);
+    expect(canvasSize(56, undefined)).toBe(112);
+    expect(canvasSize(56, 2.5)).toBe(140);
+    expect(canvasSize(56, 4)).toBe(168);
   });
 });
