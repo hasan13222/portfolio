@@ -62,6 +62,25 @@ describe("ChatWidget", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("launches from the orb, which swirls busy while a reply is on its way", async () => {
+    let answer;
+    fetch.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    const user = userEvent.setup();
+    render(<ChatWidget />);
+    const orb = screen.getByRole("button", { name: "Ask about Jamil" });
+    expect(orb).toHaveClass("chat-orb");
+    expect(orb).toHaveAttribute("data-state", "idle");
+
+    await openChat(user);
+    expect(orb).toHaveAttribute("data-state", "open");
+    await ask(user, "Hi");
+    expect(orb).toHaveAttribute("data-state", "busy");
+
+    await act(async () => answer(reply("Hello!")));
+    expect(await screen.findByText("Hello!")).toBeInTheDocument();
+    expect(orb).toHaveAttribute("data-state", "open");
+  });
+
   it("POSTs the conversation to the chat endpoint and shows the reply", async () => {
     fetch.mockResolvedValueOnce(reply("Jamil built Shop."));
     const user = userEvent.setup();
