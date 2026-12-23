@@ -1,7 +1,7 @@
 "use client";
 import { useId, useRef } from "react";
 import Image from "next/image";
-import { FiArrowUpRight, FiChevronRight, FiGithub, FiX } from "react-icons/fi";
+import { FiArrowUpRight, FiChevronRight, FiX } from "react-icons/fi";
 import { projectTransitionName } from "@/lib/motion";
 import { revealIndex } from "@/lib/reveal";
 import { LIGHT_QUERY } from "@/lib/pointer";
@@ -77,12 +77,6 @@ function ProjectLinks({ project, primary }) {
           className={primary ? `${accentPill} ${size}` : `${raisedPill} ${size}`}
         >
           Live site <FiArrowUpRight aria-hidden="true" className={primary ? undefined : "text-accent-ink"} />
-          <span className="sr-only"> {newTabNote}</span>
-        </a>
-      )}
-      {project.code_link && (
-        <a href={project.code_link} target="_blank" rel="noreferrer" className={`${raisedPill} ${size}`}>
-          <FiGithub aria-hidden="true" /> Source code
           <span className="sr-only"> {newTabNote}</span>
         </a>
       )}
@@ -163,7 +157,7 @@ export default function ProjectCard({ project, featured = false, reveal = null }
         )}
         <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-7">
           <ProjectLinks project={project} primary={featured} />
-          {/* Opens the details panel, so it reads as a quieter in-page action than the two links. */}
+          {/* Opens the details panel, so it reads as a quieter in-page action than the Live site link. */}
           <button
             type="button"
             onClick={open}
