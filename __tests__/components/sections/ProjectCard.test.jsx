@@ -117,14 +117,15 @@ describe("ProjectCard", () => {
     expect(description().className).not.toMatch(/line-clamp|flex-1/);
   });
 
-  it("shows the live site and source code on the card and in the dialog", () => {
+  it("shows the live site, and never a source code link, on the card and in the dialog", () => {
     const { container } = render(<ProjectCard project={full} />);
     const card = container.querySelector("article > div:not(:first-child)");
     expect(within(card).getByRole("link", { name: "Live site (opens in new tab)" })).toHaveAttribute("href", full.live_link);
-    expect(within(card).getByRole("link", { name: "Source code (opens in new tab)" })).toHaveAttribute("href", full.code_link);
+    expect(within(card).queryByRole("link", { name: /source code/i })).toBeNull();
     const dialog = within(getDialog(container));
     expect(dialog.getByRole("link", { name: "Live site (opens in new tab)", hidden: true })).toHaveAttribute("href", full.live_link);
-    expect(dialog.getByRole("link", { name: "Source code (opens in new tab)", hidden: true })).toHaveAttribute("href", full.code_link);
+    expect(dialog.queryByRole("link", { name: /source code/i, hidden: true })).toBeNull();
+    expect(container.querySelector(`a[href="${full.code_link}"]`)).toBeNull();
   });
 
   it("shows the stack when the project has one", () => {

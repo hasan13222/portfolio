@@ -23,7 +23,7 @@ Success is a visitor who leaves convinced he can deliver a whole product, and wh
 
 ## Positioning
 
-**Ships complete apps** (confirmed). Jamil builds whole products end to end, not just screens: authentication, booking and payment flows, coupons, filtering, and admin dashboards for managing data. The projects (Bike Rental Service, Fairmarriage, and others) show this, and each one links to a live site and its source code.
+**Ships complete apps** (confirmed). Jamil builds whole products end to end, not just screens: authentication, booking and payment flows, coupons, filtering, and admin dashboards for managing data. The projects (Bike Rental Service, Fairmarriage, and others) show this, and each one links to its live site.
 
 ## Operating Context
 
@@ -58,7 +58,7 @@ Success is a visitor who leaves convinced he can deliver a whole product, and wh
 
 ## Product Principles
 
-1. **Prove it with shipped work.** Every claim of "full stack" is backed by a live project, its source code, and the features it implements.
+1. **Prove it with shipped work.** Every claim of "full stack" is backed by a live project and the features it implements.
 2. **Serve both audiences with one page.** Recruiters can reach the CV and experience quickly, and clients can reach projects and contact quickly. Neither path hides the other.
 3. **Make the next step obvious.** Contact, the CV download, and the project links are always within easy reach.
 4. **Degrade gracefully.** Content comes from an external API, so every section has to read well when data is missing or fails to load.
