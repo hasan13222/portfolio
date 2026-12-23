@@ -91,15 +91,15 @@ function ProjectLinks({ project, primary }) {
 }
 
 // Every card lays out the same way, so the cards stack edge to edge (CardStack): screenshot over
-// text on narrow screens, side by side from lg. `featured` (the flagship) adds three feature
-// highlights and the teal Live site button.
+// text on narrow screens, side by side from lg. Every card shows its full description and up to
+// three feature highlights; `featured` (the flagship) adds a larger title and the teal Live site button.
 export default function ProjectCard({ project, featured = false, reveal = null }) {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
   const titleId = useId();
   const features = parseFeatures(project.features);
   const stack = parseStack(project.stack);
-  const highlights = featured ? features.slice(0, 3) : [];
+  const highlights = features.slice(0, 3);
   const pan = usePan();
 
   // Lock page scroll while the dialog is open; onClose also fires for Esc.
@@ -145,13 +145,9 @@ export default function ProjectCard({ project, featured = false, reveal = null }
         <h3 tabIndex={-1} className={`tracking-tight ${featured ? "text-2xl" : "text-xl"}`}>
           {project.name}
         </h3>
-        <p
-          className={`mt-2 text-sm leading-relaxed text-muted ${featured ? "" : "line-clamp-3 flex-1"}`}
-        >
-          {project.description}
-        </p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{project.description}</p>
         {highlights.length > 0 && (
-          <ul className="mt-5 flex-1 space-y-2 text-sm text-ink">
+          <ul className="mt-5 space-y-2 text-sm text-ink">
             {highlights.map((feature) => (
               <li key={feature} className="flex gap-3">
                 <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
@@ -165,7 +161,7 @@ export default function ProjectCard({ project, featured = false, reveal = null }
             <StackList stack={stack} />
           </div>
         )}
-        <div className="mt-7 flex flex-wrap items-center gap-2.5">
+        <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-7">
           <ProjectLinks project={project} primary={featured} />
           {/* Opens the details panel, so it reads as a quieter in-page action than the two links. */}
           <button

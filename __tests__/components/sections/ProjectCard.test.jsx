@@ -95,7 +95,7 @@ describe("ProjectCard", () => {
     ]);
   });
 
-  it("shows up to three feature highlights on a featured card only", () => {
+  it("shows up to three feature highlights on every card, featured or not", () => {
     const many = { ...full, features: "a_b b_b c_b d_b e" };
     const { container, rerender } = render(<ProjectCard project={many} featured />);
     const card = container.querySelector("article");
@@ -103,7 +103,18 @@ describe("ProjectCard", () => {
     expect(outsideDialog()).toEqual(["a", "b", "c"]);
 
     rerender(<ProjectCard project={many} />);
-    expect(outsideDialog()).toEqual([]);
+    expect(outsideDialog()).toEqual(["a", "b", "c"]);
+  });
+
+  it("shows the full description on every card, never clamped", () => {
+    const { container, rerender } = render(<ProjectCard project={full} featured />);
+    const description = () => container.querySelector("article > div:not(:first-child) p");
+    expect(description()).toHaveTextContent(full.description);
+    expect(description().className).not.toMatch(/line-clamp|flex-1/);
+
+    rerender(<ProjectCard project={full} />);
+    expect(description()).toHaveTextContent(full.description);
+    expect(description().className).not.toMatch(/line-clamp|flex-1/);
   });
 
   it("shows the live site and source code on the card and in the dialog", () => {
